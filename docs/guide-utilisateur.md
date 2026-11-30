@@ -205,3 +205,12 @@ sélecteur de période et ouverture directe utilisables.
 Les couleurs et la navigation sont harmonisées entre les six écrans.
 Les chiffres des maquettes étaient illustratifs ; les interfaces
 présentent les résultats des données et filtres réellement utilisés.
+
+## Logs en direct (SCRUM-28)
+
+La navigation comporte désormais une septième page, « Logs en direct ». Elle propose
+le démarrage/arrêt d’une simulation commune, des filtres niveau/service, la pause/reprise
+de l’affichage et un buffer limité. Les événements générés sont conservés dans Elasticsearch
+sans créer de fichiers importés fictifs. Les métriques portent sur la simulation courante.
+Les notifications desktop et le son restent soumis à une activation explicite.
+Voir [le fonctionnement, les limites et les contrôles à réaliser](temps-reel.md).

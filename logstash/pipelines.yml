@@ -1,0 +1,7 @@
+- pipeline.id: main
+  path.config: /usr/share/logstash/pipeline/*.conf
+- pipeline.id: live
+  path.config: /usr/share/logstash/live/*.conf
+  pipeline.workers: 1
+  pipeline.batch.size: 20
+  pipeline.batch.delay: 5

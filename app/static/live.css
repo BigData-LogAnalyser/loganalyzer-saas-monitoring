@@ -1,0 +1,31 @@
+.live-controls { display:flex; align-items:end; flex-wrap:wrap; gap:14px; }
+.live-controls label { flex:1 1 150px; }
+.live-check { display:flex; flex-direction:row; align-items:center; gap:8px; }
+.live-check input { width:18px; min-height:18px; flex:none; }
+.live-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.live-metrics strong { font-size:2rem; }
+.live-state { border-radius:20px; background:#fff1cc; padding:8px 14px; }
+.live-state[data-state="open"] { background:#e7f6ef; color:#146544; }
+.live-state[data-state="closed"] { background:#fde8eb; color:#a82339; }
+.live-heading { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.live-chart { position:relative; height:240px; }
+.live-tail { max-height:520px; overflow:auto; border:1px solid var(--border); border-radius:8px; }
+.live-tail table { width:100%; border-collapse:collapse; font-size:.85rem; }
+.live-tail th { position:sticky; top:0; background:#eef3f9; z-index:1; text-align:left; }
+.live-tail td,.live-tail th { padding:10px; border-bottom:1px solid var(--border); vertical-align:top; }
+.live-tail td:nth-child(4) { min-width:220px; overflow-wrap:anywhere; }
+.live-tail td:nth-child(1) { white-space:nowrap; }
+.live-level { font-weight:700; padding:3px 6px; border-radius:4px; }
+.live-level[data-level="ERROR"],.live-level[data-level="CRITICAL"] { color:#a4142e; background:#ffe8ec; }
+.live-level[data-level="WARNING"] { color:#775800; background:#fff3cb; }
+.live-level[data-level="INFO"] { color:#1652a4; background:#eaf1ff; }
+.live-level[data-level="DEBUG"] { color:#536071; background:#edf0f5; }
+.live-notice { margin-top:12px; margin-bottom:0; color:#8b3c00; }
+#detail { width:min(90vw,900px); max-height:85vh; border:1px solid var(--border); border-radius:12px; padding:24px; }
+#detail pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:60vh; overflow:auto; font-size:.8rem; }
+#detail::backdrop { background:#14243b88; }
+.live-flash { animation:live-flash 1s ease-out; }
+@keyframes live-flash { 0% { box-shadow:inset 0 -8px #c52e42; } 100% { box-shadow:inset 0 0 transparent; } }
+@media(max-width:1100px) { .live-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .live-metrics { grid-template-columns:1fr; } .live-controls>* { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .live-flash { animation:none; border-bottom:4px solid #c52e42; } }

@@ -94,3 +94,10 @@ et des vérifications correspondantes.
 - [Parcours de démonstration](docs/parcours-demonstration.md)
 
 - [Défauts et écarts priorisés](docs/defauts-socle.md)
+
+## Module temps réel (SCRUM-28)
+
+Une septième page, « Logs en direct », et un huitième service Docker, `live_worker`,
+complètent le socle. Source Faker continue, indexation Logstash/Elasticsearch et
+diffusion WebSocket native. Voir [la configuration et les validations](docs/temps-reel.md).
+La validation réelle du module reste à enregistrer après exécution.

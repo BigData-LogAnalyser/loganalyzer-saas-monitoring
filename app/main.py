@@ -630,3 +630,12 @@ else:
     from kibana import register_kibana
 
 register_kibana(app)
+
+
+# Module temps réel : commandes HTTP et WebSocket natif.
+if __package__:
+    from .live import register_live
+else:
+    from live import register_live
+
+register_live(app)

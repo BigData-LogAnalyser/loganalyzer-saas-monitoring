@@ -15,6 +15,22 @@ def filter(event)
     "business" => "saas.business"
   }
 
+  live = context["source_kind"] == "live" ? context.fetch("live") : nil
+  log_fields = { "level" => source.fetch("level") }
+  if live
+    event_id = "stream:#{live.fetch('stream_id')}:#{live.fetch('sequence')}"
+    metadata = { "schema_version" => "1.0", "source_kind" => "live", "live" => live }
+  else
+    event_id = "#{context.fetch('upload_id')}:#{context.fetch('source_line')}"
+    log_fields["file"] = { "path" => context.fetch("source_path") }
+    metadata = {
+      "upload_id" => context.fetch("upload_id"),
+      "source_line" => context.fetch("source_line"),
+      "original_filename" => context.fetch("original_filename"),
+      "schema_version" => "1.0"
+    }
+  end
+
   document = {
     "@timestamp" => LogStash::Timestamp.new(
       Time.iso8601(source.fetch("timestamp")).utc
@@ -22,12 +38,7 @@ def filter(event)
     "ecs" => {
       "version" => "8.17.0"
     },
-    "log" => {
-      "level" => source.fetch("level"),
-      "file" => {
-        "path" => context.fetch("source_path")
-      }
-    },
+    "log" => log_fields,
     "service" => {
       "name" => source.fetch("service")
     },
@@ -35,14 +46,9 @@ def filter(event)
     "event" => {
       "dataset" => datasets.fetch(source.fetch("event_type")),
       "kind" => "event",
-      "id" => "#{context.fetch('upload_id')}:#{context.fetch('source_line')}"
+      "id" => event_id
     },
-    "loganalyzer" => {
-      "upload_id" => context.fetch("upload_id"),
-      "source_line" => context.fetch("source_line"),
-      "original_filename" => context.fetch("original_filename"),
-      "schema_version" => "1.0"
-    }
+    "loganalyzer" => metadata
   }
 
   if source.key?("user_id")
@@ -186,5 +192,31 @@ test "Métier : date convertie en UTC" do
       result.get("[event][action]") == "task-created" &&
       result.get("[saas][feature]") == "tasks" &&
       result.get("[event][duration]").nil?
+  end
+end
+
+
+test "Live : identité de flux sans faux fichier importé" do
+  in_event do
+    {
+      "source" => {
+        "timestamp" => "2026-11-29T12:00:00.000Z", "level" => "INFO",
+        "service" => "task-service", "message" => "Session synthétique",
+        "event_type" => "application", "action" => "session_started"
+      },
+      "context" => { "source_kind" => "live", "live" => {
+        "stream_id" => "2e739304-c3b9-45be-9cfe-3b86f38b9e64", "sequence" => 1,
+        "generated_at" => "2026-11-29T12:00:00.000Z", "phase" => "session_started",
+        "session_id" => "484543b4-ccbf-429a-8afb-907ccfa514f0"
+      }}
+    }
+  end
+  expect("identifiant stable, données d'import absentes") do |events|
+    doc = events.first
+    events.length == 1 &&
+      doc.get("[event][id]") == "stream:2e739304-c3b9-45be-9cfe-3b86f38b9e64:1" &&
+      doc.get("[loganalyzer][upload_id]").nil? &&
+      doc.get("[log][file]").nil? &&
+      doc.get("[loganalyzer][live][phase]") == "session_started"
   end
 end
