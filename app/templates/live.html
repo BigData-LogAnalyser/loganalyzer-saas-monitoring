@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logs en direct — LogAnalyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='live.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='live.js') }}"></script>
+</head>
+{% macro navigation(label) %}
+<nav aria-label="{{ label }}">
+  <a href="/dashboard">Tableau de bord</a><a href="/">Importer des logs</a>
+  <a href="/logs">Rechercher des logs</a><a href="/files">Fichiers importés</a>
+  <a href="/search-history">Historique des recherches</a>
+  <a href="/kibana">Visualisations Kibana</a><a href="/live" aria-current="page">Logs en direct</a>
+</nav>
+{% endmacro %}
+<body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
+<div class="app-shell">
+  <aside class="sidebar"><a class="brand" href="/dashboard">LogAnalyzer<span>Monitoring SaaS</span></a>
+    {{ navigation('Navigation principale') }}<p class="sidebar-note">Analyse des logs et de l’activité SaaS</p>
+  </aside>
+  <div class="workspace">
+    <header class="topbar" id="live-topbar"><div><p class="eyebrow">ACTIVITÉ EN DIRECT</p><h1>Logs en direct</h1></div>
+      <div class="actions"><span id="connection" class="live-state" role="status">Connexion…</span>
+        <button type="button" id="reconnect" class="button button-outline">Reconnecter</button></div>
+    </header>
+    <details class="mobile-navigation"><summary>Menu de navigation</summary>{{ navigation('Navigation mobile') }}</details>
+    <main id="main-content">
+      <section class="panel"><h2>Simulation du SaaS</h2>
+        <p class="hint">Les événements synthétiques sont envoyés à Logstash et conservés dans Elasticsearch. Une seule simulation est partagée entre les navigateurs.</p>
+        <form id="simulation" class="live-controls">
+          <label>Scénario<select id="scenario"><option value="normal">Activité normale</option><option value="erreurs">Davantage d’erreurs</option><option value="lenteurs">Requêtes lentes</option></select></label>
+          <label>Événements/s (cible)<input id="rate" type="number" min="1" max="20" value="5" required></label>
+          <label>Durée (secondes)<input id="duration" type="number" min="10" max="600" value="120" required></label>
+          <button class="button" id="start" type="submit" disabled>Démarrer la simulation</button>
+          <button class="button button-secondary" id="stop" type="button" disabled>Arrêter</button>
+        </form>
+        <p id="simulation-status" class="hint" role="status">En attente de connexion.</p>
+        <p id="notice" class="live-notice" role="status" aria-live="polite"></p>
+      </section>
+      <section class="live-metrics" aria-label="Indicateurs de la simulation">
+        <article class="panel"><h2>Logs / seconde</h2><strong id="logs-rate">—</strong><p class="hint">Confirmés sur la dernière seconde.</p></article>
+        <article class="panel"><h2>Erreurs / minute</h2><strong id="errors-rate">—</strong><p class="hint">ERROR et CRITICAL sur 60 secondes.</p></article>
+        <article class="panel"><h2>Requêtes actives</h2><strong id="requests">—</strong><p class="hint">Cycles synthétiques début / fin confirmés.</p></article>
+        <article class="panel"><h2>Utilisateurs connectés</h2><strong id="users">—</strong><p class="hint">Sessions du SaaS simulé, distinctes des onglets live.</p></article>
+      </section>
+      <section class="panel"><h2>Évolution du flux</h2><p class="hint">Simulation courante ; les filtres de la liste ne changent pas ces métriques.</p>
+        <div class="live-chart"><canvas id="live-chart" role="img" aria-label="Évolution des logs par seconde et des erreurs par minute"></canvas></div>
+        <p id="totals" class="hint"></p><p id="latency" class="hint"></p><p id="display-latency" class="hint"></p>
+      </section>
+      <section class="panel"><h2>Notifications visuelles</h2>
+        <p class="hint">ERROR, CRITICAL ou réponse HTTP de plus de 3 secondes. Au plus une notification toutes les 5 secondes ; aucun envoi externe.</p>
+        <div class="actions">
+          <button type="button" id="desktop" class="button button-secondary">Activer les notifications desktop</button>
+          <label class="live-check"><input id="sound" type="checkbox"> Son d’alerte</label>
+          <span id="alerts" role="status">0 alerte reçue</span>
+        </div>
+      </section>
+      <section class="panel"><div class="live-heading"><h2>Flux des logs indexés</h2>
+        <div class="actions"><button type="button" id="pause" class="button button-secondary" aria-pressed="false">Mettre en pause</button>
+          <button type="button" id="clear" class="button button-outline">Vider l’affichage</button></div></div>
+        <div class="live-controls">
+          <label>Niveau<select id="level"><option value="">Tous les niveaux</option><option>DEBUG</option><option>INFO</option><option>WARNING</option><option>ERROR</option><option>CRITICAL</option></select></label>
+          <label>Service<select id="service"><option value="">Tous les services</option><option>api-gateway</option><option>task-service</option></select></label>
+          <label>Lignes conservées<select id="limit"><option>100</option><option selected>300</option><option>1000</option></select></label>
+          <label class="live-check"><input id="autoscroll" type="checkbox" checked> Défilement automatique</label>
+        </div>
+        <p id="buffer-status" class="hint" role="status"></p>
+        <p class="hint">La pause fige la liste, les graphiques et les compteurs visibles. La réception et l’indexation continuent ; seules les dernières lignes du buffer sont conservées.</p>
+        <div id="tail" class="live-tail" tabindex="0" aria-label="Liste défilante des événements">
+          <table><thead><tr><th>Date</th><th>Niveau</th><th>Service</th><th>Message</th><th>Détail</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+      </section>
+      <dialog id="detail"><h2>Détail du log indexé</h2><pre id="detail-json"></pre><button type="button" id="close-detail" class="button">Fermer</button></dialog>
+      <footer class="hint">Projet Big Data · LogAnalyzer · Module temps réel SCRUM-28</footer>
+    </main>
+  </div>
+</div>
+</body></html>

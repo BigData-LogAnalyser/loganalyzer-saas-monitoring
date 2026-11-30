@@ -1,0 +1,538 @@
+{
+  "started_at": "20261129T205155Z",
+  "scope": "simulation synthétique ; WebSocket natif ; indexation confirmée par GET temps réel, pas visibilité search",
+  "latency": {
+    "samples": 117,
+    "p50_ms": 70.04,
+    "p95_ms": 138.89,
+    "max_ms": 1618.16,
+    "target_ms": 1000,
+    "below_target": 116,
+    "all_below_target": false
+  },
+  "result": "FUNCTIONAL_OK_PERFORMANCE_FAIL",
+  "stream_id": "85fedc99-41cf-4959-a35f-f008246a6e21",
+  "tests": [
+    {
+      "test": "worker disponible",
+      "ok": true
+    },
+    {
+      "test": "pas de simulation déjà active",
+      "ok": true
+    },
+    {
+      "test": "paramètre invalide refusé",
+      "ok": true
+    },
+    {
+      "test": "connexion WebSocket établie",
+      "ok": true
+    },
+    {
+      "test": "simulation démarrée",
+      "ok": true
+    },
+    {
+      "test": "double démarrage refusé",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 1",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 2",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 3",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 4",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 5",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 6",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 7",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 8",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 9",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 10",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 11",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 12",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 13",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 14",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 15",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 16",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 17",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 18",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 19",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 20",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 21",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 22",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 23",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 24",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 25",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 26",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 27",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 28",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 29",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 30",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 31",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 32",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 33",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 34",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 35",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 36",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 37",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 38",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 39",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 40",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 41",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 42",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 43",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 44",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 45",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 46",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 47",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 48",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 49",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 50",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 51",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 52",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 53",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 54",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 55",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 56",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 57",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 58",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 59",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 60",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 61",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 62",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 63",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 64",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 65",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 66",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 67",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 68",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 69",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 70",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 71",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 72",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 73",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 74",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 75",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 76",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 77",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 78",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 79",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 80",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 81",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 82",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 83",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 84",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 85",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 86",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 87",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 88",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 89",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 90",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 91",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 92",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 93",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 94",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 95",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 96",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 97",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 98",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 99",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 100",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 101",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 102",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 103",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 104",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 105",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 106",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 107",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 108",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 109",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 110",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 111",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 112",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 113",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 114",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 115",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 116",
+      "ok": true
+    },
+    {
+      "test": "événement distinct : 117",
+      "ok": true
+    },
+    {
+      "test": "simulation terminée",
+      "ok": true
+    },
+    {
+      "test": "reconnexion avec rattrapage",
+      "ok": true
+    },
+    {
+      "test": "aucun événement non confirmé",
+      "ok": true
+    },
+    {
+      "test": "tous les événements reçus",
+      "ok": true
+    },
+    {
+      "test": "cycles de sessions et requêtes terminés",
+      "ok": true
+    },
+    {
+      "test": "événements présents dans Elasticsearch",
+      "ok": true
+    },
+    {
+      "test": "aucun faux contexte de fichier importé",
+      "ok": true
+    }
+  ],
+  "received": 117
+}
