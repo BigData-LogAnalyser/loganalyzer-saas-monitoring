@@ -216,8 +216,10 @@ def main():
                 tracker.ES_URL, upload_id, range(1, expected + 1)
             )
             require(not indexed, "Documents inattendus dans Elasticsearch.")
-            require(database.import_rejections.count_documents({"upload_id": upload_id}) == 0, "Faux rejet conservé dans MongoDB.")
-            require(not tracker.read_rejections(tracker.REJECTIONS, upload_id), "Faux rejet conservé dans le fichier Logstash.")
+            require(database.import_rejections.count_documents(
+                {"upload_id": upload_id}) == 0, "Faux rejet conservé dans MongoDB.")
+            require(not tracker.read_rejections(tracker.REJECTIONS, upload_id),
+                    "Faux rejet conservé dans le fichier Logstash.")
             report["elasticsearch_indexed_lines"] = sorted(indexed)
             print("OK : absence d'indexation et de faux rejet vérifiée.", flush=True)
 

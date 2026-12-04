@@ -92,17 +92,22 @@ class Preparation(unittest.TestCase):
             def sleep(self, seconds): self.now += seconds
         clock = Clock()
         measures, generated = [], []
+
         class Source:
             def __init__(self, _): self.sessions, self.requests = {}, {}
+
             def event(self, stopping):
                 generated.append(clock.now)
                 clock.now += .01
                 return {'timestamp': '2026-11-30T20:00:00.000Z'}, {'phase': 'event'}
+
         class Metrics:
             unconfirmed = 0
             def add(self, doc, elapsed): measures.append(elapsed)
             def snapshot(self): return {'latency_samples': len(measures)}
+
         def prepare(es, index): clock.now += 2
+
         def http(url, body=None, **kwargs):
             if url.endswith('/_mget'):
                 clock.now += .03

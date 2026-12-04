@@ -1,0 +1,86 @@
+# CI/CD — SCRUM-29
+
+## État du premier lot
+
+Configuration locale de pytest et premier lot de tests unitaires.
+Aucun workflow GitHub Actions, déploiement staging, publication GHCR ou quality gate
+Sonar n'est encore créé par ce lot. SCRUM-29 reste en cours.
+
+## Outils
+
+- pytest : exécution des tests et gestion des fixtures.
+- pytest-cov et coverage.py : mesure du code et des branches exécutés ; rapports HTML/XML.
+- Flake8 : installé pour la future étape de lint ; politique de lint à définir.
+- Dépendances de développement dans requirements-dev.txt, séparées des images de production.
+
+## Installation et exécution locale
+
+Depuis la racine du dépôt :
+
+```bash
+python3 -m venv .venv-ci
+.venv-ci/bin/python -m pip install -r requirements-dev.txt
+.venv-ci/bin/python -m pytest -q
+```
+
+Les tests de ce lot n'utilisent pas Docker et n'accèdent pas aux bases réelles.
+Les accès réseau sont interdits par une fixture dans les tests unitaires.
+Les fichiers de test sont créés dans les répertoires temporaires de pytest.
+Le cache est testé via une route Flask de test, avec horloge contrôlée et Redis simulé.
+Cela ne remplace pas les tests des services réels ni le scénario complet du dashboard.
+
+## Contenu du premier lot
+
+- Validation : familles HTTP, application, SQL, business ; dates et fuseaux ;
+  champs manquants, types, booléens, durées, tailles, niveaux et incompatibilités.
+- Lecture : équivalence JSON/JSONL/CSV/TXT, diagnostics, encodage et limites de fichier,
+  numéros de lignes et aperçu borné à dix événements.
+- Cache KPI : MISS/HIT, TTL, séparation des filtres, données corrompues,
+  panne Redis en lecture/écriture, désactivation, non-cache des erreurs et expiration à minuit.
+
+## Périmètre de couverture
+
+Tous les fichiers Python de production de `app`, `tracker`, `generator` et `live_worker`
+sont inclus, y compris ceux qui n'ont pas encore de tests.
+Seuls les répertoires `checks` de ces sources sont exclus car ils contiennent des tests.
+Les templates, JavaScript, scripts Ruby et configurations ne sont pas mesurés par
+la couverture Python ; ils nécessitent leurs propres contrôles.
+Les tests ne chargent pas artificiellement des fonctions extraites par AST.
+
+La mesure inclut les branches. Le seuil est fixé à **71 %** pour dépasser strictement
+70 %. La réussite des tests n'implique pas que ce seuil global est déjà atteint.
+
+```bash
+.venv-ci/bin/python -m pytest -q --cov \
+  --cov-report=term-missing --cov-report=html --cov-report=xml
+```
+
+Avec seulement ce premier lot, cette commande échoue volontairement sur le seuil
+insuffisant et génère quand même les rapports. Le seuil n'est pas abaissé pour
+faire passer le contrôle. Les rapports locaux sont exclus de Git ; ils seront
+conservés comme artifacts des exécutions CI.
+
+Rapport visuel : `reports/coverage-html/index.html`.
+Rapport pour Sonar : `reports/coverage.xml`.
+
+## Résultats locaux de préparation du lot
+
+Sur une copie des sources de la révision `8c390e2d22637e135a883a7025f081717ba169a5`,
+avec Python 3.12.16 : **135 tests réussis** ; couverture globale lignes + branches
+**17,63 %**. Résultats des trois modules ciblés : validation **100 %**, lecture
+**96,94 %**, cache **89,87 %**. Ces pourcentages ne sont pas une couverture globale
+supérieure à 70 %. L'application Docker utilise Python 3.11 ; une exécution avec
+cette version fera partie de la validation CI.
+
+## Étapes suivantes
+
+1. Étendre les tests aux API, recherche, export, historique, KPI, santé,
+   tracker, générateur et worker live.
+2. Atteindre le seuil global sans retirer les modules non testés du périmètre.
+3. Mettre en place lint, CI GitHub Actions et tests d'intégration isolés.
+4. Configurer Sonar et les protections de branche.
+5. Construire/publier les images, préparer staging et tester déploiement/rollback.
+6. Rattacher les tests d'intégration de SCRUM-30 et les performances de SCRUM-31.
+
+Les résultats de performance historiques restent des preuves de leurs scénarios
+et révisions, pas un test de charge complet du module K.

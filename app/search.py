@@ -187,7 +187,6 @@ def parse_parameters(args):
     }
 
 
-
 def build_general_query(value):
     terms = []
 

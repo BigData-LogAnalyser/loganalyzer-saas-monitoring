@@ -16,24 +16,34 @@ def main():
     parser.add_argument("--output", default="/results")
     args = parser.parse_args()
     api = args.api_url.rstrip("/")
-    es = "http://{}:{}".format(os.getenv("ELASTICSEARCH_HOST", "elasticsearch"), os.getenv("ELASTICSEARCH_PORT", "9200"))
+    es = "http://{}:{}".format(os.getenv("ELASTICSEARCH_HOST", "elasticsearch"),
+                               os.getenv("ELASTICSEARCH_PORT", "9200"))
     results, messages, ws = [], {}, None
     run_id = None
+
     def call(url, payload=None):
-        req = Request(url, data=None if payload is None else json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+        req = Request(url, data=None if payload is None else json.dumps(
+            payload).encode(), headers={"Content-Type": "application/json"})
         try:
-            with urlopen(req, timeout=5) as res: return res.status, json.load(res)
-        except HTTPError as err: return err.code, json.load(err)
+            with urlopen(req, timeout=5) as res:
+                return res.status, json.load(res)
+        except HTTPError as err:
+            return err.code, json.load(err)
+
     def check(name, ok):
         results.append({"test": name, "ok": bool(ok)})
         print(("OK : " if ok else "ECHEC : ") + name, flush=True)
-        if not ok: raise AssertionError(name)
+        if not ok:
+            raise AssertionError(name)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    report = {"started_at": stamp, "scope": "simulation synthétique ; WebSocket natif ; indexation confirmée par GET temps réel, pas visibilité search"}
+    report = {"started_at": stamp,
+              "scope": ("simulation synthétique ; WebSocket natif ; "
+                        "indexation confirmée par GET temps réel, pas visibilité search")}
     try:
         code, state = call(api + "/api/v1/live/status")
         check("worker disponible", code == 200 and state["worker_available"])
-        check("pas de simulation déjà active", state["simulation"].get("status") not in ("starting", "running", "draining"))
+        check("pas de simulation déjà active", state["simulation"].get(
+            "status") not in ("starting", "running", "draining"))
         code, _ = call(api + "/api/v1/live/start", {"rate": True})
         check("paramètre invalide refusé", code == 400)
         base_ws = api.replace("http://", "ws://").replace("https://", "wss://") + "/ws/live"
@@ -48,13 +58,15 @@ def main():
         finished_at = None
         while time.monotonic() < deadline:
             raw = ws.receive(timeout=2)
-            if raw is None: continue
+            if raw is None:
+                continue
             msg = json.loads(raw)
             if msg["type"] == "snapshot":
                 last_snapshot = msg
                 if msg["simulation"].get("stream_id") == run_id and msg["simulation"].get("status") == "finished":
                     finished_at = finished_at or time.monotonic()
-                    if len(messages) == int(msg["simulation"]["sent"]): break
+                    if len(messages) == int(msg["simulation"]["sent"]):
+                        break
             elif msg["type"] == "log" and msg["document"]["loganalyzer"]["live"]["stream_id"] == run_id:
                 event_id = msg["document"]["event"]["id"]
                 check("événement distinct : " + event_id.rsplit(":", 1)[-1], event_id not in messages)
@@ -70,34 +82,46 @@ def main():
         metrics = last_snapshot["metrics"]
         check("reconnexion avec rattrapage", reconnected and had_replay)
         check("aucun événement non confirmé", metrics["unconfirmed"] == 0)
-        check("tous les événements reçus", len(messages) == int(last_snapshot["simulation"]["sent"]) == metrics["indexed"])
-        check("cycles de sessions et requêtes terminés", metrics["active_requests"] == 0 and metrics["connected_users"] == 0)
+        check("tous les événements reçus", len(messages) == int(
+            last_snapshot["simulation"]["sent"]) == metrics["indexed"])
+        check("cycles de sessions et requêtes terminés",
+              metrics["active_requests"] == 0 and metrics["connected_users"] == 0)
         docs = [{"_index": m["index"], "_id": key} for key, m in messages.items()]
         code, found = call(es + "/_mget", {"docs": docs})
         check("événements présents dans Elasticsearch", code == 200 and all(d.get("found") for d in found["docs"]))
-        check("aucun faux contexte de fichier importé", all("upload_id" not in d["_source"]["loganalyzer"] and "file" not in d["_source"]["log"] for d in found["docs"]))
+        check("aucun faux contexte de fichier importé", all(
+            "upload_id" not in d["_source"]["loganalyzer"]
+            and "file" not in d["_source"]["log"] for d in found["docs"]))
         values = sorted(m["latency_index_observed_ms"] for m in messages.values())
         def pct(q): return values[max(0, int(len(values) * q + .99999) - 1)]
         report["latency"] = {"samples": len(values), "p50_ms": pct(.5), "p95_ms": pct(.95), "max_ms": max(values),
-                             "target_ms": 1000, "below_target": sum(v < 1000 for v in values), "all_below_target": all(v < 1000 for v in values)}
+                             "target_ms": 1000, "below_target": sum(v < 1000 for v in values),
+                             "all_below_target": all(v < 1000 for v in values)}
         report["result"] = "OK" if report["latency"]["all_below_target"] else "FUNCTIONAL_OK_PERFORMANCE_FAIL"
         print("Latence : " + json.dumps(report["latency"]), flush=True)
         print("Interface, notifications desktop et pause/reprise : à vérifier manuellement séparément.")
     except Exception as err:
         report.update(result="FAIL", error=str(err))
         if run_id:
-            try: call(api + "/api/v1/live/stop", {})
-            except Exception: pass
+            try:
+                call(api + "/api/v1/live/stop", {})
+            except Exception:
+                pass
     finally:
         if ws:
-            try: ws.close()
-            except Exception: pass
+            try:
+                ws.close()
+            except Exception:
+                pass
         report.update(stream_id=run_id, tests=results, received=len(messages))
-        folder = Path(args.output); folder.mkdir(parents=True, exist_ok=True)
+        folder = Path(args.output)
+        folder.mkdir(parents=True, exist_ok=True)
         dest = folder / ("live-" + stamp + ".json")
         dest.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         print("Bilan : " + str(dest), flush=True)
-    if report["result"] != "OK": raise SystemExit(1)
+    if report["result"] != "OK":
+        raise SystemExit(1)
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()

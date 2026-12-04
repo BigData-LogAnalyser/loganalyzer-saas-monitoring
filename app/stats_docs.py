@@ -260,7 +260,6 @@ def extend_stats_spec(spec):
         }
     }
 
-
     # Contrat du cache Redis des KPI.
     operation = spec["paths"]["/api/v1/stats"]["get"]
 
@@ -300,7 +299,6 @@ def extend_stats_spec(spec):
             "schema": {"type": "string", "enum": ["no-store"]},
         },
     }
-
 
     # Ajouts SCRUM-25 : graphiques et contrôles des services.
     cards = schemas["DashboardCards"]

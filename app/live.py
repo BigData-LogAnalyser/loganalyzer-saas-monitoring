@@ -81,7 +81,10 @@ def register_live(app):
         rate, duration, scenario = body.get("rate", 5), body.get("duration", 120), body.get("scenario", "normal")
         if (type(rate) is not int or not 1 <= rate <= 20 or type(duration) is not int
                 or not 10 <= duration <= 600 or scenario not in ("normal", "erreurs", "lenteurs")):
-            return jsonify(error={"code": "LIVE_INPUT", "message": "Débit 1–20, durée 10–600 s, scénario normal/erreurs/lenteurs."}), 400
+            return jsonify(error={
+                "code": "LIVE_INPUT",
+                "message": "Débit 1–20, durée 10–600 s, scénario normal/erreurs/lenteurs.",
+            }), 400
         r = client()
         if not r.exists(PREFIX + "heartbeat"):
             return jsonify(error={"code": "LIVE_WORKER", "message": "Worker live indisponible."}), 503
@@ -132,7 +135,8 @@ def register_live(app):
             connected_tail = last[0][0] if last else "0-0"
             cursor = cursor or connected_tail
             first = r.xrange(EVENTS, count=1)
-            if first and tuple(map(int, cursor.split('-'))) < tuple(map(int, first[0][0].split('-'))) and cursor != "0-0":
+            if (first and tuple(map(int, cursor.split('-')))
+                    < tuple(map(int, first[0][0].split('-'))) and cursor != "0-0"):
                 ws.send(json.dumps({"type": "gap", "message": "Reprise partielle : rétention du flux dépassée."}))
                 cursor = "0-0"
             last_snapshot = 0
@@ -148,7 +152,8 @@ def register_live(app):
                     try:
                         ping = json.loads(incoming)
                         if ping.get("type") == "ping" and isinstance(ping.get("client_ms"), (int, float)):
-                            ws.send(json.dumps({"type": "pong", "client_ms": ping["client_ms"], "server_ms": time.time() * 1000}))
+                            ws.send(json.dumps(
+                                {"type": "pong", "client_ms": ping["client_ms"], "server_ms": time.time() * 1000}))
                     except (ValueError, AttributeError):
                         ws.close(reason=1008, message="Message invalide")
                         return
@@ -157,7 +162,8 @@ def register_live(app):
                     for entry_id, fields in entries:
                         value = json.loads(fields["data"])
                         value["cursor"] = entry_id
-                        value["replayed"] = tuple(map(int, entry_id.split('-'))) <= tuple(map(int, connected_tail.split('-')))
+                        value["replayed"] = tuple(map(int, entry_id.split('-'))
+                                                  ) <= tuple(map(int, connected_tail.split('-')))
                         ws.send(json.dumps(value, ensure_ascii=False))
                         cursor = entry_id
         except ConnectionClosed:
@@ -170,5 +176,7 @@ def register_live(app):
             except Exception:
                 pass
         finally:
-            try: r.zrem(PREFIX + "viewers", peer)
-            except RedisError: pass
+            try:
+                r.zrem(PREFIX + "viewers", peer)
+            except RedisError:
+                pass

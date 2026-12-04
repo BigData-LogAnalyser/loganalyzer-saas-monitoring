@@ -64,9 +64,6 @@ else:
 register_log_export(app)
 
 
-
-
-
 @app.get("/")
 def home():
     return render_template(
@@ -207,6 +204,7 @@ def create_preview():
             }
         ), 503
 
+
 def valid_upload_id(upload_id):
     try:
         return str(UUID(upload_id)) == upload_id
@@ -268,6 +266,7 @@ def cancel_import(upload_id):
                 "message": "Impossible de supprimer complètement le brouillon.",
             }
         ), 503
+
 
 @app.post("/api/imports/<upload_id>/confirm")
 def confirm_import(upload_id):
@@ -418,6 +417,7 @@ def confirm_import(upload_id):
                 ),
             },
         ), 503
+
 
 def tracking_client():
     return MongoClient(
@@ -587,6 +587,7 @@ def get_import_rejections(upload_id):
                 "Les diagnostics sont momentanément indisponibles."
             ),
         }), 503
+
 
 # Liste des fichiers : réutilisation du suivi MongoDB existant.
 if __package__:
