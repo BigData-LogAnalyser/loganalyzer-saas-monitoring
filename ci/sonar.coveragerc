@@ -10,6 +10,7 @@ include =
     tracker/*.py
     generator/*.py
     live_worker/*.py
+    ci/*.py
 omit =
     */checks/*
 precision = 2

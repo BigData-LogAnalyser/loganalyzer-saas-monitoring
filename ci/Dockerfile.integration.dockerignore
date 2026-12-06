@@ -1,5 +1,5 @@
 **
-!requirements-dev.txt
+!requirements-ci.lock
 !pytest.ini
 !app
 !app/requirements.txt

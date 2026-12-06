@@ -1,11 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /suite
-COPY requirements-dev.txt ./
-COPY app/requirements.txt app/requirements.txt
-COPY tracker/requirements.txt tracker/requirements.txt
-COPY generator/requirements.txt generator/requirements.txt
-COPY live_worker/requirements.txt live_worker/requirements.txt
-RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY requirements-ci.lock ./
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements-ci.lock
 COPY pytest.ini ./
 COPY tests/conftest.py tests/conftest.py
 COPY tests/integration/ tests/integration/
@@ -13,4 +9,5 @@ COPY checks/validate_ingestion.py checks/validate_ingestion.py
 COPY ci/bootstrap_integration.py ci/bootstrap_integration.py
 COPY samples/ samples/
 COPY elasticsearch/ elasticsearch/
+USER 10001:10001
 CMD ["python", "-m", "pytest", "-q", "-s", "-m", "integration", "tests/integration", "--junitxml=/reports/integration.xml", "-o", "cache_dir=/tmp/pytest-cache"]

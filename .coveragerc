@@ -6,6 +6,7 @@ source =
     tracker
     generator
     live_worker
+    ci
 omit =
     */checks/*
 

@@ -43,7 +43,7 @@ La valeur Sonar réellement obtenue doit être lue après exécution, pas promis
 
 Chaque job de tests produit aussi sonar-coverage.xml depuis les mêmes mesures
 .coverage avec ci/sonar.coveragerc. Cette configuration de rapport utilise la
-racine du dépôt et les mêmes quatre répertoires Python : les chemins sont ainsi
+racine du dépôt et les répertoires Python couverts : les chemins sont ainsi
 app/main.py, tracker/main.py, live_worker/main.py, au lieu de plusieurs main.py
 ambigus. Aucun test n'est relancé et aucun module de la couverture initiale
 n'est retiré. coverage.xml et le rapport HTML existants restent conservés.
@@ -88,3 +88,20 @@ restent à réaliser. SCRUM-29 reste en cours.
 - https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans
 - https://github.com/SonarSource/sonarqube-scan-action
 - https://github.com/actions/download-artifact
+
+
+## Corrections après le premier quality gate — 6 décembre 2026
+
+La PR 20 au commit 88c58e4 a exécuté Sonar avec succès jusqu'au verdict, puis a
+échoué sur la sécurité (C au lieu de A) et la couverture du nouveau code
+(46,81 % au lieu de 80 %). Le journal confirme l'import du XML ; Validation CI
+est également passée au rouge. Le mécanisme de refus fonctionne, mais cela
+ne constitue pas un blocage de fusion tant que main n'est pas protégée.
+
+Voir `ci-cd-sonar-corrections.md` pour le lot de correction. Le fichier
+ci/bootstrap_integration.py est maintenant inclus dans les deux configurations
+de couverture, avec des tests dédiés de son comportement. La dépendance ci
+fait partie du périmètre mesuré ; il ne s'agit pas d'une exclusion Sonar.
+Le fichier *.dockerignore est exclu de l'analyse : c'est une liste de chemins
+Docker, pas un Dockerfile ; le scanner le classait à tort comme tel.
+Le Dockerfile.integration reste analysé.
