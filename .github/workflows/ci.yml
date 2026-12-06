@@ -97,6 +97,8 @@ jobs:
           python -m pytest -q -m "not integration and not e2e" \
             --junitxml=reports/tests.xml --cov \
             --cov-report=term-missing --cov-report=html --cov-report=xml
+      - name: Générer le rapport XML avec chemins complets pour Sonar
+        run: python -m coverage xml --rcfile=ci/sonar.coveragerc
       - name: Conserver les résultats et la couverture
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -135,10 +137,47 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  sonar:
+    name: Qualité SonarQube
+    needs: [lint, tests]
+    # Offre Free : main et PR ciblant main ; aucun scan de branche de travail.
+    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le code et son historique
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Récupérer la couverture Python 3.11 du même workflow
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
+        with:
+          name: tests-python-3.11-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/
+      - name: Vérifier les préconditions du scan
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          test -s reports/sonar-coverage.xml
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "Secret SONAR_TOKEN absent : analyse refusée."
+            exit 1
+          fi
+      - name: Analyser et attendre le quality gate
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >-
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
+
   validation:
     name: Validation CI
     if: ${{ always() }}
-    needs: [lint, tests, integration]
+    needs: [lint, tests, integration, sonar]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
@@ -147,7 +186,14 @@ jobs:
           LINT_RESULT: ${{ needs.lint.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
           INTEGRATION_RESULT: ${{ needs.integration.result }}
+          SONAR_RESULT: ${{ needs.sonar.result }}
+          SONAR_REQUIRED: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
         run: |
           test "$LINT_RESULT" = success
           test "$TESTS_RESULT" = success
           test "$INTEGRATION_RESULT" = success
+          if [ "$SONAR_REQUIRED" = true ]; then
+            test "$SONAR_RESULT" = success
+          else
+            test "$SONAR_RESULT" = skipped
+          fi

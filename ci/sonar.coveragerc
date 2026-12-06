@@ -1,0 +1,19 @@
+# Rapport Sonar, généré depuis les mêmes mesures .coverage ; aucun test relancé.
+[run]
+branch = True
+relative_files = True
+source = .
+
+[report]
+include =
+    app/*.py
+    tracker/*.py
+    generator/*.py
+    live_worker/*.py
+omit =
+    */checks/*
+precision = 2
+fail_under = 71
+
+[xml]
+output = reports/sonar-coverage.xml

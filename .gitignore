@@ -226,3 +226,6 @@ __marimo__/
 htmlcov/
 reports/
 .pytest_cache/
+
+# SonarScanner : fichiers temporaires locaux
+.scannerwork/
