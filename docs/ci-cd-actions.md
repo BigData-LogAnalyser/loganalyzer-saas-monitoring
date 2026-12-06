@@ -33,7 +33,7 @@ test en échec fait échouer son job ; une couverture insuffisante fait aussi
 échouer les tests. Aucun continue-on-error ne masque ces résultats.
 
 Les tests marqués integration ou e2e sont explicitement exclus de ces jobs :
-ils nécessiteront un environnement de services réels isolé, ajouté séparément.
+ils sont exécutés dans le job Intégration Docker, avec ses services réels isolés.
 Les tests actuels gardent leur protection contre les accès réseau aux bases.
 
 ## Rapports
@@ -79,8 +79,9 @@ le contrôle **Validation CI** obligatoire dans les règles de protection de mai
 après son premier résultat disponible. Cette règle n'est pas configurée par
 l'installateur et sera vérifiée séparément.
 
-Ce premier workflow ne construit ni ne publie encore d'images et ne déploie pas.
-Tests d'intégration, Sonar/quality gate, GHCR, staging et rollback restent à réaliser,
+Le workflow construit les images locales nécessaires à l'intégration, sans les
+publier ni déployer une version en staging.
+Sonar/quality gate, GHCR, staging et rollback restent à réaliser,
 ainsi que les performances coordonnées avec SCRUM-31. SCRUM-29 reste en cours.
 
 Documentation officielle consultée :
@@ -89,3 +90,30 @@ Documentation officielle consultée :
 - https://github.com/actions/checkout
 - https://github.com/actions/setup-python
 - https://github.com/actions/upload-artifact
+
+
+## Extension : intégration réelle avec Docker
+
+Après succès du lint et des tests unitaires 3.11/3.12, le job **Intégration Docker**
+exécute `python checks/run_ci_integration.py`. Le lanceur utilise le fichier
+Compose autonome CI, prépare les bases vides, exécute les tests puis nettoie
+le projet à nom unique. Aucun secret du poste de développement n'est requis.
+
+L'image de test, la webapp et le tracker utilisent Python 3.11 ; la matrice de
+tests unitaires 3.11/3.12 reste conservée. Le lint inclut aussi le dossier ci.
+Les 12 nouveaux tests unitaires de protection d'isolation portent la suite
+unitaire à 421 tests, sans changer son périmètre de couverture.
+
+L'artifact `integration-docker-...` conserve les bilans d'ingestion, le JUnit,
+les logs, le modèle Compose et run.json pendant 14 jours. Si le lancement échoue
+avant la création de rapports, les logs de l'étape Docker restent la référence.
+
+**Validation CI** attend désormais aussi ce job et refuse de réussir si
+l'intégration échoue ou est ignorée. Le blocage effectif de la fusion nécessite
+toujours la règle de protection de main, qui reste à configurer séparément.
+
+L'essai local du 6 décembre 2026 a réussi : 12 scénarios d'ingestion et 5 tests
+pytest, puis suppression des six conteneurs, quatre volumes et réseau CI.
+Voir `docs/validation-ci/integration-local-2026-12-06.md` pour la preuve résumée.
+L'exécution de cette extension sur GitHub doit encore être vérifiée après push.
+Sonar, publication GHCR, staging, rollback et performances restent à réaliser.

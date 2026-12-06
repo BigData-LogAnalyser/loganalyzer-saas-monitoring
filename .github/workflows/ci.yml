@@ -49,7 +49,7 @@ jobs:
           python -m pip freeze > reports/dependencies.txt
       - name: Contrôler le code
         run: |
-          python -m flake8 app tracker generator live_worker tests checks \
+          python -m flake8 app tracker generator live_worker tests checks ci \
             --count --statistics --tee --output-file=reports/flake8.txt
       - name: Conserver le rapport de lint
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
@@ -106,10 +106,39 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  integration:
+    name: Intégration Docker
+    needs: [lint, tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Installer Python pour le lanceur
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Vérifier Docker
+        run: |
+          docker version
+          docker compose version
+      - name: Exécuter la stack et les tests isolés
+        run: python checks/run_ci_integration.py
+      - name: Conserver les rapports et les logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: integration-docker-${{ github.run_id }}-${{ github.run_attempt }}
+          path: reports/integration-*/
+          if-no-files-found: warn
+          retention-days: 14
+
   validation:
     name: Validation CI
     if: ${{ always() }}
-    needs: [lint, tests]
+    needs: [lint, tests, integration]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
@@ -117,6 +146,8 @@ jobs:
         env:
           LINT_RESULT: ${{ needs.lint.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
+          INTEGRATION_RESULT: ${{ needs.integration.result }}
         run: |
           test "$LINT_RESULT" = success
           test "$TESTS_RESULT" = success
+          test "$INTEGRATION_RESULT" = success
