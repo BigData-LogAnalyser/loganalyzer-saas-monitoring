@@ -1,4 +1,4 @@
-"""Routes live et logique de diffusion ; sockets et Redis simulés, aucun réseau."""
+"""Routes live et logique de diffusion ; sockets, Kafka et Redis simulés, aucun réseau."""
 from datetime import datetime, timezone
 import json
 from types import SimpleNamespace
@@ -33,12 +33,19 @@ def live_api(monkeypatch):
     backend.exists.return_value = True
     backend.eval.return_value = 1
     backend.zcard.return_value = 1
-    backend.xrevrange.return_value = []
-    backend.xrange.return_value = []
-    backend.xread.return_value = []
     monkeypatch.setattr(live, 'client', lambda: backend)
     live.register_live(app)
     return app, app.test_client(), backend, handlers['/ws/live']
+
+
+@pytest.fixture
+def reader(monkeypatch):
+    consumer = MagicMock()
+    consumer.beginning_offsets.return_value = {live.PARTITION: 10}
+    consumer.end_offsets.return_value = {live.PARTITION: 21}
+    consumer.poll.return_value = {}
+    monkeypatch.setattr(live, 'kafka_reader', lambda: consumer)
+    return consumer
 
 
 def test_live_status_and_stop(live_api):
@@ -150,13 +157,13 @@ def test_legacy_finished_snapshot_expires(monkeypatch):
     ('/ws/live', {'Origin': 'http://other.example'}, 'Origine refusée'),
     ('/ws/live?after=invalid', {}, 'Curseur invalide'),
 ])
-def test_socket_rejects_invalid_origin_or_cursor(live_api, url, headers, message):
+def test_socket_rejects_invalid_origin_or_cursor(live_api, reader, url, headers, message):
     app, _, backend, handler = live_api
     ws = MagicMock()
     with app.test_request_context(url, headers=headers):
         handler(ws)
     ws.close.assert_called_once_with(reason=1008, message=message)
-    backend.xread.assert_not_called()
+    reader.poll.assert_not_called()
 
 
 def test_socket_connection_limit(live_api):
@@ -170,55 +177,62 @@ def test_socket_connection_limit(live_api):
     backend.zrem.assert_called_once()
 
 
-def test_socket_replays_and_advances_cursor(live_api):
+def test_socket_replays_and_advances_cursor(live_api, reader):
     app, _, backend, handler = live_api
-    backend.xrevrange.return_value = [('20-0', {})]
-    backend.xrange.return_value = [('10-0', {})]
-    backend.xread.return_value = [(live.EVENTS, [
-        ('16-0', {'data': json.dumps({'type': 'log', 'id': 'old'})}),
-        ('21-0', {'data': json.dumps({'type': 'log', 'id': 'new'})}),
-    ])]
+    reader.poll.return_value = {live.PARTITION: [
+        SimpleNamespace(offset=16, value=b'{"type":"log","id":"old"}'),
+        SimpleNamespace(offset=21, value=b'{"type":"log","id":"new"}'),
+    ]}
     ws = MagicMock()
     ws.receive.side_effect = [json.dumps({'type': 'ping', 'client_ms': 12}), ConnectionClosed()]
-    with app.test_request_context('/ws/live?after=15-0'):
+    with app.test_request_context('/ws/live?after=k0-15'):
         handler(ws)
     sent = [json.loads(call.args[0]) for call in ws.send.call_args_list]
     logs = [value for value in sent if value['type'] == 'log']
-    assert [(value['cursor'], value['replayed']) for value in logs] == [('16-0', True), ('21-0', False)]
+    assert [(value['cursor'], value['replayed']) for value in logs] == [('k0-16', True), ('k0-21', False)]
     assert any(value['type'] == 'pong' and value['client_ms'] == 12 for value in sent)
-    backend.xread.assert_called_once_with({live.EVENTS: '15-0'}, count=50, block=500)
+    reader.seek.assert_called_once_with(live.PARTITION, 16)
+    reader.close.assert_called_once_with(autocommit=False)
     backend.zrem.assert_called_once()
 
 
-def test_socket_warns_if_cursor_older_than_retention(live_api):
+def test_socket_warns_if_cursor_older_than_retention(live_api, reader):
     app, _, backend, handler = live_api
-    backend.xrange.return_value = [('10-0', {})]
     ws = MagicMock()
     ws.receive.side_effect = [None, ConnectionClosed()]
-    with app.test_request_context('/ws/live?after=5-0'):
+    with app.test_request_context('/ws/live?after=k0-5'):
         handler(ws)
     assert json.loads(ws.send.call_args_list[0].args[0])['type'] == 'gap'
-    backend.xread.assert_called_once_with({live.EVENTS: '0-0'}, count=50, block=500)
+    reader.seek.assert_called_once_with(live.PARTITION, 10)
 
 
 @pytest.mark.parametrize('incoming', ['not-json', '[]'])
-def test_socket_invalid_message_closes_connection(live_api, incoming):
+def test_socket_invalid_message_closes_connection(live_api, reader, incoming):
     app, _, backend, handler = live_api
     ws = MagicMock()
     ws.receive.return_value = incoming
     with app.test_request_context('/ws/live'):
         handler(ws)
     ws.close.assert_called_once_with(reason=1008, message='Message invalide')
-    backend.xread.assert_not_called()
+    reader.poll.assert_not_called()
 
 
-def test_socket_redis_failure_reports_interruption(live_api):
+def test_socket_kafka_failure_reports_interruption(live_api, reader):
     app, _, backend, handler = live_api
     ws = MagicMock()
     ws.receive.return_value = None
-    backend.xread.side_effect = RedisError('test unavailable')
+    reader.poll.side_effect = live.KafkaError('test unavailable')
     with app.test_request_context('/ws/live'):
         handler(ws)
     assert json.loads(ws.send.call_args.args[0])['type'] == 'error'
     ws.close.assert_called_once()
     backend.zrem.assert_called_once()
+
+
+@pytest.mark.parametrize('cursor,expected', [
+    ('', (9010, False)), ('k0-9009', (9010, False)),
+    ('k0-4009', (4010, False)), ('k0-4008', (4010, True)),
+    ('1700000000000-0', (4010, True)), ('k0-9900', (4010, True)),
+])
+def test_resume_window(cursor, expected):
+    assert live.resume_position(cursor, 10, 9010) == expected

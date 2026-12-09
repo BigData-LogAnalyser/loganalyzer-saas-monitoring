@@ -200,11 +200,46 @@ def build_sort(parameters):
     return result
 
 
+def file_statistics(collection, query):
+    # source_relative_path conserve l’extension réelle même si le nom a été tronqué.
+    filename = {"$ifNull": [
+        "$source_relative_path", {"$ifNull": ["$original_filename", ""]},
+    ]}
+    suffix = {"$toLower": {"$arrayElemAt": [{"$split": [filename, "."]}, -1]}}
+    format_name = {"$switch": {
+        "branches": [
+            {"case": {"$in": [suffix, ["json", "jsonl"]]}, "then": "JSON / JSONL"},
+            {"case": {"$eq": [suffix, "csv"]}, "then": "CSV"},
+            {"case": {"$eq": [suffix, "txt"]}, "then": "TXT"},
+        ],
+        "default": "Autre",
+    }}
+    pipeline = [
+        {"$match": query},
+        {"$facet": {
+            "formats": [
+                {"$group": {
+                    "_id": format_name, "count": {"$sum": 1},
+                    "indexed": {"$sum": "$indexed_count"},
+                    "rejected": {"$sum": "$rejected_count"},
+                }},
+                {"$sort": {"_id": 1}},
+            ],
+            "statuses": [
+                {"$group": {"_id": "$status", "count": {"$sum": 1}}},
+                {"$sort": {"_id": 1}},
+            ],
+        }},
+    ]
+    return next(collection.aggregate(pipeline, maxTimeMS=5000))
+
+
 def register_files(app, client_factory, serialize_row):
     files = Blueprint("files", __name__)
 
-    @files.get("/api/v1/files")
-    def list_files():
+    @files.get("/api/v1/files", defaults={"statistics": False})
+    @files.get("/api/v1/files/statistics", defaults={"statistics": True})
+    def list_files(statistics):
         try:
             parameters = parse_parameters(request.args)
         except InvalidFilter as error:
@@ -228,6 +263,9 @@ def register_files(app, client_factory, serialize_row):
                 collection = client[
                     os.environ.get("MONGODB_DATABASE", "loganalyzer")
                 ].imports
+
+                if statistics:
+                    return json_response(file_statistics(collection, query))
 
                 total = collection.count_documents(
                     query, maxTimeMS=5000

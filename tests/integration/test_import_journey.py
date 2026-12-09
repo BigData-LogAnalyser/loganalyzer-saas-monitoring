@@ -10,6 +10,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from elasticsearch import Elasticsearch
 from pymongo import MongoClient
 import pytest
 from redis import Redis
@@ -117,6 +118,25 @@ def test_file_list_matches_confirmed_imports(dataset):
         assert row['rejected_count'] == case['import_record']['rejected_count']
 
 
+def test_activity_statistics(dataset):
+    _, database = dataset
+    status, files, _ = request('/api/v1/files/statistics', query={'status': 'PARTIEL', 'page': 2})
+    assert status == 200
+    assert files['formats'] == [{'_id': 'JSON / JSONL', 'count': 1, 'indexed': 10, 'rejected': 2}]
+    assert files['statuses'] == [{'_id': 'PARTIEL', 'count': 1}]
+    status, empty, _ = request('/api/v1/files/statistics', query={'filename': 'zz-no-match-zz'})
+    assert status == 200 and empty == {'formats': [], 'statuses': []}
+    for upload_id in (valid_cases(dataset[0])[0]['upload_id'], str(uuid4())):
+        assert request('/api/v1/logs', query={'upload_id': upload_id})[0] == 200
+    status, history, _ = request('/api/v1/search-history/statistics')
+    assert status == 200
+    days = history['days']
+    assert sum(row['count'] for row in days) == database.search_history.count_documents({})
+    assert sum(row['empty'] for row in days) == database.search_history.count_documents({'result_count': 0})
+    positive = database.search_history.count_documents({'result_count': {'$gt': 0}})
+    assert sum(row['with_results'] for row in days) == positive
+
+
 def test_dashboard_reference_and_real_redis_cache(dataset):
     suite, _ = dataset
     query = {'start': '2026-11-04T00:00:00Z', 'end': '2026-11-05T00:00:00Z'}
@@ -165,3 +185,31 @@ def test_cancellation_and_http_errors(dataset):
     assert request('/api/v1/logs/ci-no-such-log')[0] == 404
     status, empty, _ = request('/api/v1/logs', query={'upload_id': str(uuid4())})
     assert status == 200 and empty['total'] == 0
+
+
+def test_general_search_compound_words(dataset):
+    suite, _ = dataset
+    case = valid_cases(suite)[0]
+    upload_id = case['upload_id']
+    # Le jeu de référence contient REPORT_TIMEOUT dans un seul des quatre logs.
+    for query, total in [('timout', 1), ('REPORT_TIMEOUT', 1), ('zzzzzzzzzz', 0)]:
+        status, data, _ = request('/api/v1/logs', query={'general': query, 'upload_id': upload_id})
+        assert status == 200 and data['total'] == total
+        if total:
+            assert data['items'][0]['document']['error']['code'] == 'REPORT_TIMEOUT'
+
+    # Tester le cas de la démo via l'API sur deux événements isolés par upload_id.
+    fixture_id = str(uuid4())
+    index = 'loganalyzer-logs-2099.12.31'
+    with Elasticsearch([{'scheme': 'http', 'host': 'elasticsearch', 'port': 9200}]) as es:
+        for phase in ('session_ended', 'request_ended'):
+            es.index(index=index, id=fixture_id + phase, refresh='wait_for', document={
+                '@timestamp': '2099-12-31T12:00:00Z',
+                'event': {'id': fixture_id + phase},
+                'message': 'Simulation SaaS : ' + phase,
+                'loganalyzer': {'upload_id': fixture_id},
+            })
+    for query in ('sesson', 'session', 'session_ended', 'sesson SaaS'):
+        status, data, _ = request('/api/v1/logs', query={'general': query, 'upload_id': fixture_id})
+        assert status == 200 and data['total'] == 1
+        assert data['items'][0]['document']['message'] == 'Simulation SaaS : session_ended'

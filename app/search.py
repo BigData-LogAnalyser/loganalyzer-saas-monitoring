@@ -198,7 +198,7 @@ def build_general_query(value):
             .replace("?", "\\?")
         )
 
-        terms.append({
+        term = {
             "bool": {
                 "should": [
                     {
@@ -223,7 +223,19 @@ def build_general_query(value):
                 ],
                 "minimum_should_match": 1,
             }
-        })
+        }
+        # Les mots des identifiants composés sont indexés séparément dans .words.
+        if word.isalpha() and len(word) >= 4:
+            term["bool"]["should"].append({
+                "match": {
+                    "loganalyzer.search_text.words": {
+                        "query": word,
+                        "fuzziness": 1,
+                        "max_expansions": 50,
+                    }
+                }
+            })
+        terms.append(term)
 
     return {"bool": {"must": terms}}
 

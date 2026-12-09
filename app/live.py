@@ -7,18 +7,44 @@ from datetime import datetime
 from uuid import uuid4
 from flask import Blueprint, jsonify, render_template, request
 from flask_sock import Sock
+from kafka import KafkaConsumer, TopicPartition
+from kafka.errors import KafkaError
 from redis import Redis
 from redis.exceptions import RedisError
 from simple_websocket import ConnectionClosed
 
 PREFIX = "loganalyzer:live:v1:"
-STATE, ACTIVE, EVENTS = (PREFIX + x for x in ("state", "active", "events"))
+STATE, ACTIVE = PREFIX + "state", PREFIX + "active"
+PARTITION = TopicPartition("loganalyzer.live.v1", 0)
+REPLAY_LIMIT = 5000
 
 
 def client():
     return Redis(host=os.getenv("REDIS_HOST", "redis"),
                  port=int(os.getenv("REDIS_PORT", "6379")), decode_responses=True,
                  socket_connect_timeout=2, socket_timeout=3)
+
+
+def kafka_reader():
+    return KafkaConsumer(
+        bootstrap_servers=os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092"),
+        group_id=None, enable_auto_commit=False, auto_offset_reset="none",
+        request_timeout_ms=12000, session_timeout_ms=6000,
+        fetch_max_wait_ms=250, max_partition_fetch_bytes=1048576,
+    )
+
+
+def resume_position(cursor, first, end):
+    """end est exclusif, le curseur désigne le dernier message reçu."""
+    floor = max(first, end - REPLAY_LIMIT)
+    if not cursor:
+        return end, False
+    if cursor.startswith("k0-"):
+        following = int(cursor[3:]) + 1
+        if floor <= following <= end:
+            return following, False
+    # Ancien curseur Redis, rétention dépassée ou topic recréé.
+    return floor, True
 
 
 def snapshot(r):
@@ -121,24 +147,25 @@ def register_live(app):
             ws.close(reason=1008, message="Origine refusée")
             return
         cursor = request.args.get("after", "")
-        if cursor and not re.fullmatch(r"[0-9]{1,20}-[0-9]{1,20}", cursor):
+        if cursor and not re.fullmatch(r"(?:k0|[0-9]{1,20})-[0-9]{1,20}", cursor):
             ws.close(reason=1008, message="Curseur invalide")
             return
         r, peer = client(), str(uuid4())
+        reader = None
         try:
             r.zremrangebyscore(PREFIX + "viewers", "-inf", time.time() - 30)
             if r.zcard(PREFIX + "viewers") >= 8:
                 ws.send(json.dumps({"type": "error", "message": "Huit connexions live maximum."}))
                 ws.close()
                 return
-            last = r.xrevrange(EVENTS, count=1)
-            connected_tail = last[0][0] if last else "0-0"
-            cursor = cursor or connected_tail
-            first = r.xrange(EVENTS, count=1)
-            if (first and tuple(map(int, cursor.split('-')))
-                    < tuple(map(int, first[0][0].split('-'))) and cursor != "0-0"):
-                ws.send(json.dumps({"type": "gap", "message": "Reprise partielle : rétention du flux dépassée."}))
-                cursor = "0-0"
+            reader = kafka_reader()
+            reader.assign([PARTITION])
+            first = reader.beginning_offsets([PARTITION])[PARTITION]
+            end = reader.end_offsets([PARTITION])[PARTITION]
+            position, gap = resume_position(cursor, first, end)
+            if gap:
+                ws.send(json.dumps({"type": "gap", "message": "Reprise partielle depuis les événements disponibles."}))
+            reader.seek(PARTITION, position)
             last_snapshot = 0
             while True:
                 now = time.monotonic()
@@ -157,18 +184,15 @@ def register_live(app):
                     except (ValueError, AttributeError):
                         ws.close(reason=1008, message="Message invalide")
                         return
-                rows = r.xread({EVENTS: cursor}, count=50, block=500)
-                for _, entries in rows:
-                    for entry_id, fields in entries:
-                        value = json.loads(fields["data"])
-                        value["cursor"] = entry_id
-                        value["replayed"] = tuple(map(int, entry_id.split('-'))
-                                                  ) <= tuple(map(int, connected_tail.split('-')))
-                        ws.send(json.dumps(value, ensure_ascii=False))
-                        cursor = entry_id
+                batch = reader.poll(timeout_ms=500, max_records=50)
+                for record in batch.get(PARTITION, []):
+                    value = json.loads(record.value)
+                    value["cursor"] = f"k0-{record.offset}"
+                    value["replayed"] = record.offset < end
+                    ws.send(json.dumps(value, ensure_ascii=False))
         except ConnectionClosed:
             pass
-        except (RedisError, OSError, ValueError):
+        except (KafkaError, RedisError, OSError, ValueError):
             app.logger.exception("Diffusion live interrompue")
             try:
                 ws.send(json.dumps({"type": "error", "message": "Flux interrompu : reconnexion nécessaire."}))
@@ -176,6 +200,8 @@ def register_live(app):
             except Exception:
                 pass
         finally:
+            if reader is not None:
+                reader.close(autocommit=False)
             try:
                 r.zrem(PREFIX + "viewers", peer)
             except RedisError:

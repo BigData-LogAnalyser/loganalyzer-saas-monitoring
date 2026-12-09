@@ -209,18 +209,24 @@ def test_simulation_waits_for_indexing_and_measures_first_event(worker_module, c
         assert kwargs['expect_json'] is False
         return {}
     monkeypatch.setattr(worker_module, 'http_json', http)
+    producer = MagicMock()
     worker_module.run_simulation(r, lock, {
-        'stream_id': 'test', 'rate': '5', 'duration': '10', 'scenario': 'normal'})
+        'stream_id': 'test', 'rate': '5', 'duration': '10', 'scenario': 'normal'}, producer)
     mappings = [call.kwargs['mapping'] for call in r.hset.call_args_list if 'mapping' in call.kwargs]
     assert mappings[-1]['status'] == 'finished'
     final = json.loads(mappings[-1]['metrics'])
     assert final['unconfirmed'] == (1 if mode == 'not-confirmed' else 0)
     assert final['indexed'] == (0 if mode == 'not-confirmed' else 1)
     if mode != 'not-confirmed':
-        message = json.loads(r.xadd.call_args.args[1]['data'])
+        assert producer.send.call_args.args == (worker_module.TOPIC,)
+        assert producer.send.call_args.kwargs['partition'] == 0
+        producer.send.return_value.get.assert_called_once()
+        message = json.loads(producer.send.call_args.kwargs['value'])
         assert message['document']['event']['id'] == 'stream:test:1'
         assert final['latency_samples'] == 1
         assert message['latency_index_observed_ms'] >= 60
+    else:
+        producer.send.assert_not_called()
     if mode == 'confirmed':
         assert generated == [1002.0]
         assert final['latency_p50_ms'] == 60
@@ -264,6 +270,7 @@ def test_worker_restart_marks_previous_run_interrupted(worker_module, clock, mon
     monkeypatch.setattr(worker_module, 'STOP', False)
     monkeypatch.setattr('sys.argv', ['worker'])
     monkeypatch.setattr(worker_module, 'redis_client', lambda: r)
+    monkeypatch.setattr(worker_module, 'KafkaProducer', MagicMock())
     runner = MagicMock(side_effect=lambda *args: worker_module.shutdown())
     monkeypatch.setattr(worker_module, 'run_simulation', runner)
     worker_module.main()

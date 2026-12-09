@@ -12,12 +12,14 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 from faker import Faker
+from kafka import KafkaProducer
 from redis import Redis
 from redis.exceptions import RedisError, LockError
 from generate import make_event
 
 PREFIX = "loganalyzer:live:v1:"
-STATE, ACTIVE, EVENTS = (PREFIX + x for x in ("state", "active", "events"))
+STATE, ACTIVE = PREFIX + "state", PREFIX + "active"
+TOPIC = "loganalyzer.live.v1"
 STOP = False
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -173,7 +175,7 @@ def confirmed_message(doc, index, latency):
             "emitted_at": utc()}
 
 
-def run_simulation(r, lock, config):
+def run_simulation(r, lock, config, producer):
     stream_id = config["stream_id"]
     rate, duration = int(config["rate"]), int(config["duration"])
     source, metrics, pending = Source(config["scenario"]), Metrics(), deque()
@@ -244,7 +246,10 @@ def run_simulation(r, lock, config):
                         doc = found["_source"]
                         metrics.add(doc, elapsed)
                         msg = confirmed_message(doc, expected["_index"], elapsed)
-                        r.xadd(EVENTS, {"data": json.dumps(msg, ensure_ascii=False)}, maxlen=5000, approximate=False)
+                        producer.send(
+                            TOPIC, partition=0, key=expected["_id"].encode(),
+                            value=json.dumps(msg, ensure_ascii=False).encode(),
+                        ).get(timeout=6)
                     elif time.monotonic() - expected["created"] > 15:
                         pending.popleft()
                         metrics.unconfirmed += 1
@@ -294,7 +299,15 @@ def main():
                     r.set(PREFIX + "heartbeat", utc(), ex=10)
                     config = r.hgetall(STATE)
                     if config.get("status") == "starting":
-                        run_simulation(r, lock, config)
+                        producer = KafkaProducer(
+                            bootstrap_servers=os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092"),
+                            enable_idempotence=True, acks="all", max_block_ms=3000,
+                            request_timeout_ms=3000, delivery_timeout_ms=5000,
+                        )
+                        try:
+                            run_simulation(r, lock, config, producer)
+                        finally:
+                            producer.close(timeout=1)
                     time.sleep(.1)
             finally:
                 try:

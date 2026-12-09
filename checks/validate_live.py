@@ -19,6 +19,7 @@ def main():
     es = "http://{}:{}".format(os.getenv("ELASTICSEARCH_HOST", "elasticsearch"),
                                os.getenv("ELASTICSEARCH_PORT", "9200"))
     results, messages, ws = [], {}, None
+    observer = None
     run_id = None
 
     def call(url, payload=None):
@@ -49,6 +50,10 @@ def main():
         base_ws = api.replace("http://", "ws://").replace("https://", "wss://") + "/ws/live"
         ws = Client.connect(base_ws)
         check("connexion WebSocket établie", ws.connected)
+        hello = json.loads(ws.receive(timeout=20))
+        check("abonnement Kafka prêt", hello.get("type") == "snapshot")
+        observer = Client.connect(base_ws)
+        check("second abonnement Kafka prêt", json.loads(observer.receive(timeout=20)).get("type") == "snapshot")
         code, start = call(api + "/api/v1/live/start", {"rate": 10, "duration": 15, "scenario": "erreurs"})
         check("simulation démarrée", code == 202)
         run_id = start["stream_id"]
@@ -74,6 +79,7 @@ def main():
                 had_replay = had_replay or bool(msg.get("replayed"))
                 if len(messages) == 4 and not reconnected:
                     cursor = msg["cursor"]
+                    check("curseur Kafka reçu", cursor.startswith("k0-"))
                     ws.close()
                     time.sleep(.6)
                     ws = Client.connect(base_ws + "?after=" + cursor)
@@ -84,6 +90,15 @@ def main():
         check("aucun événement non confirmé", metrics["unconfirmed"] == 0)
         check("tous les événements reçus", len(messages) == int(
             last_snapshot["simulation"]["sent"]) == metrics["indexed"])
+        observed = []
+        deadline = time.monotonic() + 15
+        while len(observed) < len(messages) and time.monotonic() < deadline:
+            raw = observer.receive(timeout=1)
+            if raw:
+                item = json.loads(raw)
+                if item["type"] == "log" and item["document"]["loganalyzer"]["live"]["stream_id"] == run_id:
+                    observed.append(item["document"]["event"]["id"])
+        check("deux connexions reçoivent les mêmes événements dans le même ordre", observed == list(messages))
         check("cycles de sessions et requêtes terminés",
               metrics["active_requests"] == 0 and metrics["connected_users"] == 0)
         docs = [{"_index": m["index"], "_id": key} for key, m in messages.items()]
@@ -108,11 +123,12 @@ def main():
             except Exception:
                 pass
     finally:
-        if ws:
-            try:
-                ws.close()
-            except Exception:
-                pass
+        for connection in (ws, observer):
+            if connection:
+                try:
+                    connection.close()
+                except Exception:
+                    pass
         report.update(stream_id=run_id, tests=results, received=len(messages))
         folder = Path(args.output)
         folder.mkdir(parents=True, exist_ok=True)

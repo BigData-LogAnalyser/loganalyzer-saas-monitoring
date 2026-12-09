@@ -102,6 +102,7 @@
   }
 
   async function loadPage(page) {
+    document.dispatchEvent(new CustomEvent("statistics:refresh", { detail: filters }));
     if (controller) controller.abort();
     document.dispatchEvent(new CustomEvent("files:loading"));
 

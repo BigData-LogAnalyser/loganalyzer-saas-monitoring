@@ -1,7 +1,8 @@
 "use strict";
 
 (() => {
-  const root = document.getElementById("dashboard-overview");
+  const root = document.querySelector("#dashboard-overview, .activity-statistics");
+  if (!root) return;
   const tooltip = document.createElement("div");
 
   tooltip.id = "dashboard-chart-tooltip";
@@ -109,6 +110,7 @@
     if (event.key === "Escape") hide();
   });
 
+  root.addEventListener("toggle", hide);
   document.addEventListener("dashboard:loaded", hide);
   window.addEventListener("scroll", hide, true);
   window.addEventListener("resize", hide);
