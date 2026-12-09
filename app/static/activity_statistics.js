@@ -99,9 +99,9 @@
     }
   }
 
-  document.addEventListener("statistics:refresh", event => {
+  document.addEventListener("statistics:refresh", async event => {
     parameters = event.detail?.toString() || "";
-    refresh();
+    await refresh();
   });
   panel.addEventListener("toggle", refresh);
 })();

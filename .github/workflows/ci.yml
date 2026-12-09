@@ -101,6 +101,18 @@ jobs:
             --cov-report=term-missing --cov-report=html --cov-report=xml
       - name: Générer le rapport XML avec chemins complets pour Sonar
         run: python -m coverage xml --rcfile=ci/sonar.coveragerc
+      - name: Installer Node.js pour les tests des graphiques
+        if: matrix.python == '3.11'
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24'
+      - name: Tester les graphiques et mesurer la couverture JavaScript
+        if: matrix.python == '3.11'
+        run: |
+          node --test --experimental-test-coverage --test-coverage-include='app/static/*.js' \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination=reports/frontend.lcov \
+            tests/frontend/*.test.cjs
       - name: Conserver les résultats et la couverture
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -162,6 +174,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           test -s reports/sonar-coverage.xml
+          test -s reports/frontend.lcov
           if [ -z "$SONAR_TOKEN" ]; then
             echo "Secret SONAR_TOKEN absent : analyse refusée."
             exit 1

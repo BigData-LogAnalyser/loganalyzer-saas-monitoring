@@ -97,3 +97,21 @@ def test_history_unavailable(history_api):
     response = client.get('/api/v1/search-history')
     assert response.status_code == 503
     assert response.json['error']['code'] == 'HISTORY_UNAVAILABLE'
+
+
+def test_statistics_use_all_recorded_days(history_api):
+    _, client, collection, _ = history_api
+    days = [{'_id': '2026-12-09', 'count': 3, 'empty': 1, 'with_results': 2}]
+    collection.aggregate.return_value = iter(days)
+    response = client.get('/api/v1/search-history/statistics')
+    assert response.status_code == 200 and response.json == {'days': days}
+    stages = collection.aggregate.call_args.args[0]
+    assert stages[0]['$group']['_id']['$dateToString']['timezone'] == 'UTC'
+    assert stages[-1] == {'$sort': {'_id': 1}}
+
+
+def test_statistics_report_unavailable_history(history_api):
+    _, client, collection, _ = history_api
+    collection.aggregate.side_effect = PyMongoError('unavailable')
+    response = client.get('/api/v1/search-history/statistics')
+    assert response.status_code == 503 and response.json['error']['message']
