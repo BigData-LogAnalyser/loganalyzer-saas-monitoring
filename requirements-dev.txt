@@ -1,0 +1,8 @@
+-r app/requirements.txt
+-r tracker/requirements.txt
+-r live_worker/requirements.txt
+-r generator/requirements.txt
+pytest==8.4.2
+pytest-cov==7.0.0
+coverage==7.18.0
+flake8==7.3.0

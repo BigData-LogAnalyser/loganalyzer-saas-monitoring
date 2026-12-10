@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SCRUM-29 : environnement et rapports de vérification locaux
+.venv-ci/
+.coverage
+.coverage.*
+htmlcov/
+reports/
+.pytest_cache/
+
+# SonarScanner : fichiers temporaires locaux
+.scannerwork/

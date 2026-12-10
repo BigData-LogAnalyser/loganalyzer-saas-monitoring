@@ -22,7 +22,7 @@ NODES = {n.name: n for n in TREE.body if isinstance(n, ast.FunctionDef)}
 def load(name, **extra):
     env = dict(json=json, logging=logging, time=time, HTTPError=HTTPError,
                Request=Request, urlopen=urlopen, os=os, deque=deque,
-               URLError=OSError, STATE='state', ACTIVE='active', EVENTS='events',
+               URLError=OSError, STATE='state', ACTIVE='active', TOPIC='topic',
                PREFIX='test:', STOP=True)
     env.update(extra)
     exec(compile(ast.Module(body=[NODES[name]], type_ignores=[]), str(WORKER), 'exec'), env)
@@ -92,17 +92,22 @@ class Preparation(unittest.TestCase):
             def sleep(self, seconds): self.now += seconds
         clock = Clock()
         measures, generated = [], []
+
         class Source:
             def __init__(self, _): self.sessions, self.requests = {}, {}
+
             def event(self, stopping):
                 generated.append(clock.now)
                 clock.now += .01
                 return {'timestamp': '2026-11-30T20:00:00.000Z'}, {'phase': 'event'}
+
         class Metrics:
             unconfirmed = 0
             def add(self, doc, elapsed): measures.append(elapsed)
             def snapshot(self): return {'latency_samples': len(measures)}
+
         def prepare(es, index): clock.now += 2
+
         def http(url, body=None, **kwargs):
             if url.endswith('/_mget'):
                 clock.now += .03
@@ -114,11 +119,13 @@ class Preparation(unittest.TestCase):
         runner = load('run_simulation', time=clock, Source=Source, Metrics=Metrics,
                       prepare_live_index=prepare, http_json=http,
                       confirmed_message=lambda *args: {}, utc=lambda: '2026-11-30T20:00:00.000Z')
-        runner(redis, Mock(), {'stream_id': 'test', 'rate': '5', 'duration': '10', 'scenario': 'normal'})
+        producer = Mock()
+        runner(redis, Mock(), {'stream_id': 'test', 'rate': '5', 'duration': '10', 'scenario': 'normal'}, producer)
         self.assertEqual(generated, [102.0])
         self.assertEqual(len(measures), 1)
         self.assertAlmostEqual(measures[0], 60, places=5)
-        self.assertEqual(redis.xadd.call_count, 1)
+        producer.send.assert_called_once()
+        producer.send.return_value.get.assert_called_once()
         finished = [call.kwargs['mapping'] for call in redis.hset.call_args_list
                     if 'mapping' in call.kwargs and call.kwargs['mapping'].get('status') == 'finished']
         self.assertEqual(json.loads(finished[0]['metrics'])['latency_samples'], 1)

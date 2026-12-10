@@ -3,9 +3,9 @@
 ## Portée et état de livraison
 
 Cette version ajoute une simulation continue commune, une page `/live`,
-un WebSocket natif `/ws/live` et un worker Docker dédié. Le module a été
-exécuté et contrôlé dans l’environnement Docker du projet les 29 et
-30 novembre 2026. Les contrôles fonctionnels réalisés sont concluants.
+un WebSocket natif `/ws/live` et un worker Docker dédié. La version initiale utilisant Redis Streams a été
+exécutée et contrôlé dans l’environnement Docker du projet les 29 et
+30 novembre 2026. Les résultats historiques ci-dessous concernent cette version. Le contrôle Kafka se lance avec la procédure de validation de ce document.
 La cible de latence inférieure à une seconde n’est cependant pas respectée
 sur toutes les mesures ; les dépassements restent explicitement documentés.
 
@@ -23,8 +23,11 @@ Ils disposent de `loganalyzer.source_kind=live` et `loganalyzer.live.*`.
 Le worker vérifie les identifiants des événements en attente via `_mget` temps réel.
 Il ne scrute pas les recherches Elasticsearch pour découvrir les nouveaux logs.
 Un événement n’est publié qu’après confirmation de son existence dans Elasticsearch.
-Il est placé dans le Redis Stream `loganalyzer:live:v1:events`, limité à 5 000 entrées,
-puis lu de manière bloquante par Flask et poussé au navigateur par WebSocket.
+Le worker publie ce document dans le topic Kafka `loganalyzer.live.v1`
+et attend l’acquittement du broker. Une partition conserve l’ordre de publication.
+Chaque WebSocket Flask lit cette partition avec son propre consommateur.
+Deux onglets peuvent donc recevoir le même événement.
+Redis conserve les commandes, le verrou du worker, les métriques et les présences.
 Les instantanés des métriques sont également poussés, une fois par seconde.
 Le navigateur n’effectue aucune recherche HTTP périodique. Les contrôles bornés
 `_mget` côté worker servent à confirmer les événements soumis par cette source.
@@ -71,13 +74,14 @@ cas existants du normaliseur. En cas d’erreur, ne pas redémarrer les services
 
 ```bash
 docker compose up -d --no-deps --force-recreate --wait --wait-timeout 600 logstash
-docker compose up -d --no-deps --wait --wait-timeout 120 webapp live_worker
+docker compose up -d webapp live_worker
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic loganalyzer.live.v1
 ```
 
 Les ports 8080 et 8081 restent internes. Flask est lancé avec Gunicorn, un worker
 et 24 threads. La vue live est limitée à environ huit connexions simultanées ;
 il s’agit d’un dimensionnement de démonstration, pas d’un engagement de charge.
-Le système possède désormais huit services Docker. La section de santé historique
+Compose démarre le broker Kafka et initialise le topic avant de démarrer le worker. La section de santé historique
 conserve ses six dépendances ; la disponibilité du worker est affichée dans la page live.
 
 ## Utilisation
@@ -122,17 +126,21 @@ redémarrée explicitement ; ses métriques ne sont pas reconstruites depuis Ela
 ## Reconnexion, rétention et défaillances
 
 L’interface affiche connecté/déconnecté et réessaie avec un délai croissant jusqu’à
-15 secondes, plus une petite variation aléatoire. Elle reprend après le dernier ID
-Redis reçu. Les événements rejoués ne déclenchent pas de nouvelles notifications.
+15 secondes, plus une petite variation aléatoire. Elle reprend après le dernier offset
+Kafka reçu. À la première connexion, Flask se place à la fin du topic. Les événements rejoués ne déclenchent pas de nouvelles notifications.
 Si le curseur est antérieur à la rétention, une reprise partielle est signalée.
 La liste est bornée et les doublons encore présents dans son buffer sont éliminés.
 
-Les tests de coupure doivent préciser le composant arrêté : navigateur, webapp,
-worker ou Redis. La reconnexion de transport ne garantit pas la reprise d’une
-simulation après crash du worker. Redis sert de rétention temporaire ; il ne possède
-pas de volume persistant dans ce projet. Après perte de Redis ou du worker, des
-événements déjà indexés peuvent manquer dans le live. Elasticsearch reste le stockage
-persistant ; aucune garantie « exactement une fois » n’est revendiquée.
+Le broker KRaft de démonstration utilise un volume Docker dédié et une seule
+réplique. Le topic autorise une journée ou 64 Mio de rétention par partition,
+avec nettoyage par segments. La reprise côté application est limitée aux
+5 000 derniers offsets encore disponibles. Lors de la migration, un onglet
+possédant un ancien curseur Redis reçoit un avis de reprise partielle.
+Les anciens événements déjà indexés restent consultables dans Elasticsearch.
+
+En cas de perte du worker ou d’échec de publication, la simulation peut être
+interrompue après une indexation Elasticsearch réussie. Elle se relance
+explicitement. Redis conserve l’état volatil de la simulation.
 
 ## Notifications
 
@@ -175,7 +183,7 @@ docker compose run --rm --no-deps \
 ```
 
 Le script crée une simulation réelle, vérifie le WebSocket, le double départ refusé,
-une reconnexion avec rattrapage, la fin des cycles, les documents Elasticsearch et
+la diffusion dans le même ordre vers deux connexions, une reconnexion avec rattrapage, la fin des cycles, les documents Elasticsearch et
 les latences. Il conserve les logs créés. Il échoue si la cible de latence n’est
 pas tenue et distingue cet échec de performance des contrôles fonctionnels réussis.
 Ne pas le lancer pendant une autre simulation.

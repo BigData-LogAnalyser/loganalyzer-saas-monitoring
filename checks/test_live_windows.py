@@ -1,7 +1,6 @@
 """Fenêtres live : le temps continue à avancer sans nouveaux événements."""
 import ast
 import json
-import time
 import unittest
 from collections import deque
 from datetime import datetime, timezone
@@ -19,6 +18,7 @@ def extract(path, name, namespace):
 class FakeRedis:
     def __init__(self, metrics, **state):
         self.state = {"metrics": json.dumps(metrics), **state}
+
     def hgetall(self, _): return dict(self.state)
     def zremrangebyscore(self, *_): return 0
     def exists(self, _): return True

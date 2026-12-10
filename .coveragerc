@@ -1,0 +1,22 @@
+[run]
+branch = True
+relative_files = True
+source =
+    app
+    tracker
+    generator
+    live_worker
+    ci
+omit =
+    */checks/*
+
+[report]
+show_missing = True
+precision = 2
+fail_under = 71
+
+[html]
+directory = reports/coverage-html
+
+[xml]
+output = reports/coverage.xml

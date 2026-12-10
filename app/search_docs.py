@@ -191,7 +191,6 @@ def extend_search_spec(spec):
         },
     }
 
-
     # Ajouts SCRUM-25 : filtre commun à la recherche et à l’export.
     upload_schema = {
         "type": "string",

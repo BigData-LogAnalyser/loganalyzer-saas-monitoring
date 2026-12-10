@@ -112,7 +112,6 @@ def check_logstash():
     }
 
 
-
 def check_kibana():
     base = os.environ.get(
         "KIBANA_INTERNAL_URL", "http://kibana:5601"

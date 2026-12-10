@@ -1,0 +1,7 @@
+**
+!live_worker/
+!live_worker/Dockerfile
+!live_worker/requirements.txt
+!live_worker/main.py
+!generator/
+!generator/generate.py

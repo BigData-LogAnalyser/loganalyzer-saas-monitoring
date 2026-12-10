@@ -1,0 +1,154 @@
+# Fichier autonome : ne pas le fusionner avec le Compose de développement.
+services:
+  redis:
+    image: redis:7.4.12-alpine
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mongodb:
+    image: mongo:7.0.45
+    mem_limit: 512m
+    volumes:
+      - test_mongo_data:/data/db
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.0
+    mem_limit: 1536m
+    environment:
+      discovery.type: single-node
+      cluster.name: loganalyzer-ci
+      node.name: ci-es
+      xpack.security.enabled: 'false'
+      xpack.ml.enabled: 'false'
+      node.store.allow_mmap: 'false'
+      ES_JAVA_OPTS: '-Xms512m -Xmx512m'
+    volumes:
+      - test_es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash-wolfi:8.19.0
+    mem_limit: 1536m
+    environment:
+      LS_JAVA_OPTS: '-Xms512m -Xmx512m'
+      PIPELINE_WORKERS: '1'
+      PIPELINE_ECS_COMPATIBILITY: disabled
+      XPACK_MONITORING_ENABLED: 'false'
+      DEAD_LETTER_QUEUE_ENABLE: 'true'
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./logstash/scripts:/usr/share/logstash/scripts:ro
+      - ./logstash/live:/usr/share/logstash/live:ro
+      - ./logstash/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - test_logstash_data:/usr/share/logstash/data
+      - test_uploads:/uploads:ro
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD-SHELL, "curl -fsS http://localhost:9600/_node/pipelines | grep -q '\"main\"'"]
+      interval: 5s
+      timeout: 10s
+      retries: 40
+      start_period: 60s
+
+  webapp:
+    build:
+      context: ./app
+    mem_limit: 256m
+    environment:
+      ELASTICSEARCH_HOST: elasticsearch
+      ELASTICSEARCH_PORT: '9200'
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: '27017'
+      MONGODB_DATABASE: loganalyzer_ci
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      STATS_CACHE_TTL_SECONDS: '60'
+      MAX_UPLOAD_BYTES: '104857600'
+      KIBANA_EMBED_ENABLED: 'false'
+    volumes:
+      - test_uploads:/app/uploads
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  tracker:
+    build:
+      context: ./tracker
+    mem_limit: 256m
+    environment:
+      ELASTICSEARCH_HOST: elasticsearch
+      ELASTICSEARCH_PORT: '9200'
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: '27017'
+      MONGODB_DATABASE: loganalyzer_ci
+      LOGSTASH_URL: http://logstash:8080/
+      IMPORT_RESULT_TIMEOUT: '120'
+    volumes:
+      - test_uploads:/uploads
+      - test_logstash_data:/logstash-data:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      logstash:
+        condition: service_healthy
+    # Le script de santé du tracker exige les volumes montés ici.
+    healthcheck:
+      test: [CMD, python, main.py, --check]
+      interval: 10s
+      timeout: 20s
+      retries: 10
+      start_period: 10s
+
+  integration:
+    build:
+      context: .
+      dockerfile: ci/Dockerfile.integration
+    mem_limit: 512m
+    user: '${CI_UID:?Lancer via checks/run_ci_integration.py}:${CI_GID:?Lancer via checks/run_ci_integration.py}'
+    environment:
+      CI_ISOLATED_RUN: '1'
+      CI_RUN_ID: '${CI_RUN_ID:?Lancer via checks/run_ci_integration.py}'
+      ELASTICSEARCH_HOST: elasticsearch
+      ELASTICSEARCH_PORT: '9200'
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: '27017'
+      MONGODB_DATABASE: loganalyzer_ci
+      REDIS_HOST: redis
+      REDIS_PORT: '6379'
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - test_uploads:/app/uploads:ro
+      - '${CI_REPORT_DIR:?Lancer via checks/run_ci_integration.py}:/reports'
+
+volumes:
+  test_mongo_data:
+  test_es_data:
+  test_logstash_data:
+  test_uploads:

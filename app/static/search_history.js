@@ -139,6 +139,7 @@
   }
 
   async function loadPage(page) {
+    document.dispatchEvent(new CustomEvent("statistics:refresh"));
     if (controller) controller.abort();
     const activeController = new AbortController();
     controller = activeController;
