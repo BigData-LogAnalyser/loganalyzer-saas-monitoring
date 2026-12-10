@@ -189,10 +189,37 @@ jobs:
             -Dsonar.qualitygate.wait=true
             -Dsonar.qualitygate.timeout=300
 
+  images:
+    name: Construction des images Docker
+    needs: [lint, tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Construire et tester les trois images
+        run: bash ci/build-images.sh
+      - name: Archiver les images testées
+        run: |
+          docker image save \
+            "loganalyzer-webapp:${GITHUB_SHA}" \
+            "loganalyzer-tracker:${GITHUB_SHA}" \
+            "loganalyzer-live-worker:${GITHUB_SHA}" | gzip -1 > "$RUNNER_TEMP/images.tar.gz"
+      - name: Conserver les images de cette version
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: images-docker-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/images.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   validation:
     name: Validation CI
     if: ${{ always() }}
-    needs: [lint, tests, integration, sonar]
+    needs: [lint, tests, integration, sonar, images]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
@@ -200,12 +227,14 @@ jobs:
         env:
           LINT_RESULT: ${{ needs.lint.result }}
           TESTS_RESULT: ${{ needs.tests.result }}
+          IMAGES_RESULT: ${{ needs.images.result }}
           INTEGRATION_RESULT: ${{ needs.integration.result }}
           SONAR_RESULT: ${{ needs.sonar.result }}
           SONAR_REQUIRED: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
         run: |
           test "$LINT_RESULT" = success
           test "$TESTS_RESULT" = success
+          test "$IMAGES_RESULT" = success
           test "$INTEGRATION_RESULT" = success
           if [ "$SONAR_REQUIRED" = true ]; then
             test "$SONAR_RESULT" = success

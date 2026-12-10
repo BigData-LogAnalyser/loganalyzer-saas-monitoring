@@ -133,3 +133,17 @@ pas la construction, le démarrage ou un test de performance.
 Le premier essai réel local est donc validé, au-delà de la préparation décrite
 plus haut. Le job GitHub d'intégration est maintenant préparé dans le workflow
 pour exécuter le même lanceur ; sa première exécution hébergée reste à confirmer.
+
+## Images applicatives de SCRUM-29
+
+Après le lint et les tests, le job **Construction des images Docker** construit les trois services développés dans le dépôt. Il s’exécute en parallèle de l’intégration Docker. Le contrôle obligatoire **Validation CI** exige sa réussite.
+
+| Image | Vérification dans le conteneur construit |
+| --- | --- |
+| `loganalyzer-webapp` | L’application Flask charge ses routes et répond à `/health` avec le statut 200 et la valeur `ok`. |
+| `loganalyzer-tracker` | Le module du tracker et sa fonction de traitement des imports se chargent. |
+| `loganalyzer-live-worker` | Le module de simulation se charge avec le générateur et le client Kafka. |
+
+Pour reproduire ces contrôles sur une copie propre du commit, exécuter `bash ci/build-images.sh` à la racine du dépôt avec Docker démarré. Le script utilise le SHA complet de Git comme tag et comme label OCI de révision. Pour une pull request, le SHA désigne le commit de fusion temporaire testé par GitHub Actions.
+
+Après la construction, GitHub Actions conserve les trois images ensemble pendant sept jours dans l’artefact `images-docker-<sha>-<tentative>`. Pour les récupérer, télécharger l’artefact de l’exécution réussie, extraire son ZIP, puis exécuter `docker image load --input images.tar.gz` dans le dossier extrait. La publication dans GHCR constitue l’étape suivante.
