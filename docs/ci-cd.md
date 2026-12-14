@@ -115,5 +115,22 @@ La vérification télécharge webapp, tracker et live-worker depuis GHCR
 et compare leurs étiquettes de révision avec le SHA demandé. En cas de
 refus d'accès à des images privées, utiliser docker login ghcr.io avec
 un compte autorisé en lecture. Ne jamais intégrer de jeton dans Git.
-Un échec interrompt le script. La correction automatique et le démarrage
-des services restent à traiter lors de l'étape de déploiement.
+
+## SCRUM-29 — Déploiement local
+
+Avec curl installé, lancer `bash ci/staging.sh deploy origin/main`. Une
+révision incorrecte déclenche une seconde récupération des trois images.
+En cas de nouvel échec, le script quitte avant tout démarrage. Le script
+ne publie aucune image et ne modifie pas le registre.
+
+Compose démarre les dépendances, puis le script installe le pipeline et
+le modèle Elasticsearch. Logstash charge les fichiers du dépôt. Kibana
+importe le dashboard versionné si son identifiant est absent. Les trois
+services applicatifs démarrent ensuite avec les images locales contrôlées.
+Le script attend les contrôles Docker et vérifie la réponse de /health.
+La tâche kafka-init doit se terminer avec le code 0.
+
+Consulter `bash ci/staging.sh status` pour diagnostiquer un démarrage
+partiel. Utiliser `bash ci/staging.sh stop` pour arrêter uniquement le
+staging en conservant ses volumes. Le déclenchement est manuel et aucun
+retour automatique à la version précédente n’est encore installé.
