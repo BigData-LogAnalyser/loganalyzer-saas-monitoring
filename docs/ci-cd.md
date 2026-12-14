@@ -84,3 +84,68 @@ cette version fera partie de la validation CI.
 
 Les résultats de performance historiques restent des preuves de leurs scénarios
 et révisions, pas un test de charge complet du module K.
+
+## SCRUM-29 — Préparer le staging local sous Ubuntu
+
+Depuis le dépôt, sur la machine qui hébergera le staging, avec Git, Python 3
+et Docker Compose v2 (configuration testée avec 2.39.4), exécuter
+
+```bash
+git fetch origin main
+bash ci/staging.sh prepare origin/main
+bash ci/staging.sh verify origin/main
+```
+
+Choisir un commit de main dont la publication GHCR a réussi. Pour reproduire
+une version, remplacer origin/main dans les deux commandes par le même SHA.
+Avant tout déploiement, utiliser les configurations Logstash et Elasticsearch
+correspondant à cette version.
+
+La préparation crée une clé Kibana dans ~/.config/loganalyzer/staging.env
+(mode 600) et la conserve aux exécutions suivantes. Garder ce fichier privé
+et sauvegardé hors du dépôt. Éviter de publier la sortie complète de
+docker compose config, qui contient la clé.
+
+Le projet Compose loganalyzer-staging réserve son propre réseau et ses
+volumes, la base loganalyzer_staging et deux adresses locales prévues pour
+le déploiement, http://localhost:18000 et http://localhost:15602.
+Les deux piles partagent les ressources CPU et mémoire de la machine.
+
+La vérification télécharge webapp, tracker et live-worker depuis GHCR
+et compare leurs étiquettes de révision avec le SHA demandé. En cas de
+refus d'accès à des images privées, utiliser docker login ghcr.io avec
+un compte autorisé en lecture. Ne jamais intégrer de jeton dans Git.
+
+## SCRUM-29 — Déploiement local
+
+Avec curl installé, lancer `bash ci/staging.sh deploy origin/main`. Une
+révision incorrecte déclenche une seconde récupération des trois images.
+En cas de nouvel échec, le script quitte avant tout démarrage. Le script
+ne publie aucune image et ne modifie pas le registre.
+
+Compose démarre les dépendances, puis le script installe le pipeline et
+le modèle Elasticsearch. Logstash charge les fichiers du dépôt. Kibana
+importe le dashboard versionné après sauvegarde de la version existante. Les trois
+services applicatifs démarrent ensuite avec les images locales contrôlées.
+Le script attend les contrôles Docker et vérifie la réponse de /health.
+La tâche kafka-init doit se terminer avec le code 0.
+
+Consulter `bash ci/staging.sh status` pour diagnostiquer un démarrage
+partiel. Utiliser `bash ci/staging.sh stop` pour arrêter uniquement le
+staging en conservant ses volumes. Le déclenchement est manuel et aucun
+retour automatique à la version précédente n’est encore installé.
+
+## Dashboard Kibana de staging
+
+Sur la branche de staging, exécuter `bash ci/kibana-dashboard.sh export`
+pour récupérer le dashboard enregistré sur le port 5602 et ses dépendances.
+Vérifier les six titres puis versionner le fichier NDJSON sans le modifier.
+Pour tester avant fusion, lancer `bash ci/kibana-dashboard.sh install`.
+Cette commande remplace les objets de même identifiant sur le port 15602
+et sauvegarde le dashboard existant avec ses références sous
+`~/.local/state/loganalyzer/kibana/`. Les événements restent dans chaque
+environnement. En cas d’import partiel, réimporter la sauvegarde via
+Saved Objects avec remplacement. Les objets nouvellement créés peuvent
+subsister. Après fusion, deploy installe l’export versionné sans accès
+au serveur de développement. Le contrôle des six titres ne vérifie pas
+les valeurs affichées.
