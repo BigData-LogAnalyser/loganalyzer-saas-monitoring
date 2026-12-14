@@ -185,6 +185,32 @@ def register_search_history(app, client_factory, serialize_row):
             "order": order,
         })
 
+    @history.get("/api/v1/search-history/statistics")
+    def history_statistics():
+        pipeline = [
+            {"$group": {
+                "_id": {"$dateToString": {
+                    "date": "$executed_at", "format": "%Y-%m-%d", "timezone": "UTC",
+                }},
+                "count": {"$sum": 1},
+                "empty": {"$sum": {"$cond": [{"$eq": ["$result_count", 0]}, 1, 0]}},
+                "with_results": {"$sum": {"$cond": [{"$gt": ["$result_count", 0]}, 1, 0]}},
+            }},
+            {"$sort": {"_id": 1}},
+        ]
+        try:
+            with client_factory() as client:
+                collection = client[
+                    os.environ.get("MONGODB_DATABASE", "loganalyzer")
+                ][COLLECTION]
+                days = list(collection.aggregate(pipeline, maxTimeMS=5000))
+        except PyMongoError:
+            current_app.logger.exception("Statistiques de recherche indisponibles")
+            return history_response({"error": {
+                "message": "Les statistiques sont temporairement indisponibles.",
+            }}, 503)
+        return history_response({"days": days})
+
     @history.get("/search-history")
     def history_page():
         return render_template("search_history.html")

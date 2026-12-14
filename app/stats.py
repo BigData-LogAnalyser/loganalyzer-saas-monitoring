@@ -156,7 +156,6 @@ def grouped(client, index, filters, sources, aggregations=None):
     raise RuntimeError("Nombre maximal de groupes dépassé.")
 
 
-
 def collect_dashboard_overview(client, index, period, parameters):
     """Données de la maquette, limitées à la période sélectionnée."""
     start = datetime.fromisoformat(

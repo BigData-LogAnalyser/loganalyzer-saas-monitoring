@@ -8,6 +8,7 @@
         href="{{ url_for('static', filename='dashboard.css') }}">
   <link rel="stylesheet"
         href="{{ url_for('static', filename='search_history.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='activity_statistics.css') }}">
 </head>
 
 {% macro navigation(label) %}
@@ -71,6 +72,23 @@
         </details>
       </section>
 
+      <details class="panel activity-statistics" data-api="/api/v1/search-history/statistics">
+        <summary>Statistiques des recherches</summary>
+        <p class="stats-message" role="status"></p>
+        <div class="stats-grid" hidden>
+          <article>
+            <h3 tabindex="0" data-chart-tip="Nombre de recherches enregistrées par jour UTC. Une recherche relancée compte comme une nouvelle exécution. Seuls les jours actifs sont affichés.">Recherches par jour</h3>
+            <div class="stats-plot"><canvas id="stat-daily" role="img" aria-label="Recherches par jour"></canvas></div>
+            <p class="stats-caption" id="caption-daily"></p>
+          </article>
+          <article>
+            <h3 tabindex="0" data-chart-tip="Répartition selon le nombre de résultats lors de l’exécution de chaque recherche, sur tout l’historique.">Recherches avec ou sans résultat</h3>
+            <div class="stats-plot"><canvas id="stat-outcomes" role="img" aria-label="Recherches avec ou sans résultat"></canvas></div>
+            <p class="stats-caption" id="caption-outcomes"></p>
+          </article>
+        </div>
+      </details>
+
       <section id="history-results" class="panel" aria-labelledby="history-title"
                aria-busy="false">
         <div class="panel-heading">
@@ -133,6 +151,9 @@
     </main>
   </div>
 </div>
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='activity_statistics.js') }}" defer></script>
+<script src="{{ url_for('static', filename='dashboard_tooltips.js') }}" defer></script>
 <script src="{{ url_for('static', filename='search_history.js') }}" defer></script>
 <script src="{{ url_for('static', filename='details_motion.js') }}" defer></script>
 </body>

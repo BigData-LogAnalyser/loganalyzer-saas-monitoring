@@ -192,7 +192,6 @@ def extend_search_history_spec(spec):
         },
     }
 
-
     # Ajouts SCRUM-25 : tri et conservation du filtre par import.
     criteria = schemas["HistoryCriteria"]
     criteria["required"] = [

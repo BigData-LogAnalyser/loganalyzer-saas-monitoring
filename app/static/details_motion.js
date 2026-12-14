@@ -5,7 +5,7 @@
     "(prefers-reduced-motion: reduce)"
   );
 
-  for (const details of document.querySelectorAll(".history-scope > details")) {
+  for (const details of document.querySelectorAll(".history-scope > details, details.activity-statistics")) {
     const summary = details.querySelector(":scope > summary");
     const content = document.createElement("div");
     content.className = "smooth-details-content";

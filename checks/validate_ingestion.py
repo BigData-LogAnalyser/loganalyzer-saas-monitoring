@@ -307,14 +307,16 @@ class ValidationSuite:
             counts = Counter(hit["_source"]["event"]["dataset"] for hit in documents)
             require(dict(counts) == self.expected["valides"]["dataset_counts"], "Répartition des familles incorrecte.")
         else:
-            require(preview["preview"]["preview_count"] == self.expected["mixte"]["apercu_valide"], "Aperçu mixte incorrect.")
+            require(preview["preview"]["preview_count"] == self.expected["mixte"]
+                    ["apercu_valide"], "Aperçu mixte incorrect.")
             require(
                 {hit["_source"]["loganalyzer"]["source_line"] for hit in documents}
                 == set(range(1, self.expected["mixte"]["apercu_valide"] + 1)),
                 "Les lignes indexées du fichier mixte ne sont pas les dix premières.",
             )
             actual_lines = {row["source_line"] for row in diagnostics["items"]}
-            require(actual_lines == set(self.expected["mixte"]["lignes_rejetees"]), "Lignes rejetées du fichier mixte incorrectes.")
+            require(actual_lines == set(self.expected["mixte"]["lignes_rejetees"]),
+                    "Lignes rejetées du fichier mixte incorrectes.")
             raw_lines = path.read_bytes().split(b"\n")
             for diagnostic in diagnostics["items"]:
                 number = diagnostic["source_line"]
@@ -337,7 +339,8 @@ class ValidationSuite:
         else:
             require(code in {r["code"] for r in errors}, f"Code attendu absent : {code}.")
         filename = self.current["original_filename"]
-        require(self.database.imports.count_documents({"original_filename": filename}) == 0, "Import créé malgré le refus.")
+        require(self.database.imports.count_documents(
+            {"original_filename": filename}) == 0, "Import créé malgré le refus.")
         require(not self.documents("loganalyzer.original_filename", filename), "Événements indexés malgré le refus.")
 
     def run_case(self, name, function):

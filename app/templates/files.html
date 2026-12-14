@@ -12,6 +12,7 @@
         href="{{ url_for('static', filename='files.css') }}">
   <link rel="stylesheet"
         href="{{ url_for('static', filename='compact_filters.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='activity_statistics.css') }}">
 </head>
 <body class="files-page" data-tracking-autoload="false">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -150,6 +151,28 @@
     </form>
   </section>
 
+  <details class="panel activity-statistics" data-api="/api/v1/files/statistics">
+    <summary>Statistiques des imports</summary>
+    <p class="stats-message" role="status"></p>
+    <div class="stats-grid" hidden>
+      <article>
+        <h3 tabindex="0" data-chart-tip="Part des fichiers confirmés correspondant aux filtres, selon leur format. JSON et JSONL sont regroupés.">Formats des fichiers importés</h3>
+        <div class="stats-plot"><canvas id="stat-formats" role="img" aria-label="Formats des fichiers importés"></canvas></div>
+        <p class="stats-caption" id="caption-formats"></p>
+      </article>
+      <article>
+        <h3 tabindex="0" data-chart-tip="Nombre de fichiers par statut au moment de la consultation.">État du traitement</h3>
+        <div class="stats-plot"><canvas id="stat-statuses" role="img" aria-label="État du traitement"></canvas></div>
+        <p class="stats-caption" id="caption-statuses"></p>
+      </article>
+      <article>
+        <h3 tabindex="0" data-chart-tip="Nombre de lignes déjà indexées ou rejetées pour chaque format de fichier. Les imports en cours peuvent encore évoluer.">Logs indexés et rejetés par format</h3>
+        <div class="stats-plot"><canvas id="stat-logs" role="img" aria-label="Logs indexés et rejetés par format"></canvas></div>
+        <p class="stats-caption" id="caption-logs"></p>
+      </article>
+    </div>
+  </details>
+
   <div id="files-layout" class="files-layout">
 <section class="panel files-list-panel" aria-labelledby="results-title">
     <h2 id="results-title">Liste des fichiers</h2>
@@ -280,6 +303,10 @@
 </main>
   </div>
 </div>
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='activity_statistics.js') }}" defer></script>
+<script src="{{ url_for('static', filename='dashboard_tooltips.js') }}" defer></script>
+<script src="{{ url_for('static', filename='details_motion.js') }}" defer></script>
 <script src="{{ url_for('static', filename='popup_motion.js', v='scrum25-popup-1') }}" defer></script>
 <script src="{{ url_for('static', filename='files.js') }}" defer></script>
 <script src="{{ url_for('static', filename='tracking.js') }}" defer></script>

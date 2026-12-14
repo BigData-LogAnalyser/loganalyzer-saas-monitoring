@@ -12,12 +12,14 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 from faker import Faker
+from kafka import KafkaProducer
 from redis import Redis
 from redis.exceptions import RedisError, LockError
 from generate import make_event
 
 PREFIX = "loganalyzer:live:v1:"
-STATE, ACTIVE, EVENTS = (PREFIX + x for x in ("state", "active", "events"))
+STATE, ACTIVE = PREFIX + "state", PREFIX + "active"
+TOPIC = "loganalyzer.live.v1"
 STOP = False
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -67,6 +69,7 @@ def prepare_live_index(es, index):
 
 class Source:
     """Événements métier + cycles explicites de sessions et requêtes synthétiques."""
+
     def __init__(self, scenario):
         self.scenario, self.rng = scenario, random.Random()
         self.fake = Faker("fr_FR")
@@ -131,16 +134,22 @@ class Metrics:
         self.recent.append((time.time(), error))
         live = doc["loganalyzer"]["live"]
         phase = live["phase"]
-        if phase == "request_started": self.requests.add(live["request_id"])
-        if phase == "request_finished": self.requests.discard(live["request_id"])
-        if phase == "session_started": self.sessions.add(live["session_id"])
-        if phase == "session_ended": self.sessions.discard(live["session_id"])
+        if phase == "request_started":
+            self.requests.add(live["request_id"])
+        if phase == "request_finished":
+            self.requests.discard(live["request_id"])
+        if phase == "session_started":
+            self.sessions.add(live["session_id"])
+        if phase == "session_ended":
+            self.sessions.discard(live["session_id"])
         self.latencies.append(observed_ms)
 
     def snapshot(self):
         now = time.time()
-        while self.recent and self.recent[0][0] < now - 60: self.recent.popleft()
+        while self.recent and self.recent[0][0] < now - 60:
+            self.recent.popleft()
         values = sorted(self.latencies)
+
         def pct(q):
             return round(values[max(0, int(len(values) * q + .999999) - 1)], 2) if values else None
         return {"_recent_confirmations": list(self.recent),
@@ -166,14 +175,15 @@ def confirmed_message(doc, index, latency):
             "emitted_at": utc()}
 
 
-def run_simulation(r, lock, config):
+def run_simulation(r, lock, config, producer):
     stream_id = config["stream_id"]
     rate, duration = int(config["rate"]), int(config["duration"])
     source, metrics, pending = Source(config["scenario"]), Metrics(), deque()
     last_snapshot = last_lock = 0
     seq = 0
     stopping = False
-    es = "http://{}:{}".format(os.getenv("ELASTICSEARCH_HOST", "elasticsearch"), os.getenv("ELASTICSEARCH_PORT", "9200"))
+    es = "http://{}:{}".format(os.getenv("ELASTICSEARCH_HOST", "elasticsearch"),
+                               os.getenv("ELASTICSEARCH_PORT", "9200"))
     r.hset(STATE, "message", "Préparation de l'index avant génération")
     r.set(PREFIX + "heartbeat", utc(), ex=10)
     prepared_index = "loganalyzer-logs-" + utc()[:10].replace("-", ".")
@@ -181,7 +191,7 @@ def run_simulation(r, lock, config):
     started = time.monotonic()
     next_event = started
     r.hset(STATE, mapping={"status": "running", "message": "Simulation en cours", "sent": 0,
-                          "metrics": json.dumps(metrics.snapshot()), "started_at": utc()})
+                           "metrics": json.dumps(metrics.snapshot()), "started_at": utc()})
     while True:
         now = time.monotonic()
         if now - last_lock >= 5:
@@ -189,7 +199,8 @@ def run_simulation(r, lock, config):
             last_lock = now
         r.set(PREFIX + "heartbeat", utc(), ex=10)
         stopping = stopping or STOP or r.hget(STATE, "stop_requested") == "1" or now - started >= duration
-        if stopping: r.hset(STATE, "status", "draining")
+        if stopping:
+            r.hset(STATE, "status", "draining")
         if now >= next_event and len(pending) < 200:
             # Préparer aussi la destination lors d'un changement de jour UTC.
             current_index = "loganalyzer-logs-" + utc()[:10].replace("-", ".")
@@ -211,7 +222,8 @@ def run_simulation(r, lock, config):
                                 "created": created, "sent_at": value["timestamp"]})
                 try:
                     http_json(os.getenv("LIVE_LOGSTASH_URL", "http://logstash:8081/"), envelope, expect_json=False)
-                    r.hset(STATE, "message", "Arrêt : confirmation des derniers événements" if stopping else "Simulation en cours")
+                    r.hset(STATE, "message",
+                           "Arrêt : confirmation des derniers événements" if stopping else "Simulation en cours")
                 except (HTTPError, URLError, TimeoutError, OSError, ValueError):
                     # Un timeout HTTP ne prouve pas un refus : vérifier le même ID dans ES.
                     logging.exception("Envoi incertain pour %s:%s", stream_id, seq)
@@ -234,7 +246,10 @@ def run_simulation(r, lock, config):
                         doc = found["_source"]
                         metrics.add(doc, elapsed)
                         msg = confirmed_message(doc, expected["_index"], elapsed)
-                        r.xadd(EVENTS, {"data": json.dumps(msg, ensure_ascii=False)}, maxlen=5000, approximate=False)
+                        producer.send(
+                            TOPIC, partition=0, key=expected["_id"].encode(),
+                            value=json.dumps(msg, ensure_ascii=False).encode(),
+                        ).get(timeout=6)
                     elif time.monotonic() - expected["created"] > 15:
                         pending.popleft()
                         metrics.unconfirmed += 1
@@ -251,15 +266,17 @@ def run_simulation(r, lock, config):
             break
         time.sleep(.05)
     r.hset(STATE, mapping={"status": "finished", "finished_at": utc(),
-                          "message": "Simulation terminée" if not metrics.unconfirmed else "Terminée avec événements non confirmés",
-                          "metrics": json.dumps(metrics.snapshot())})
+                           "message": ("Simulation terminée" if not metrics.unconfirmed
+                                       else "Terminée avec événements non confirmés"),
+                           "metrics": json.dumps(metrics.snapshot())})
     r.delete(ACTIVE)
 
 
 def main():
     r = redis_client()
     if "--check" in __import__("sys").argv:
-        if not r.exists(PREFIX + "heartbeat"): raise SystemExit("Worker live indisponible")
+        if not r.exists(PREFIX + "heartbeat"):
+            raise SystemExit("Worker live indisponible")
         return
     while not STOP:
         try:
@@ -270,7 +287,8 @@ def main():
             try:
                 # Reprise explicite : ne pas simuler une continuité après perte du worker.
                 if r.hget(STATE, "status") in ("running", "draining"):
-                    r.hset(STATE, mapping={"status": "interrupted", "message": "Worker redémarré : simulation interrompue"})
+                    r.hset(STATE, mapping={"status": "interrupted",
+                           "message": "Worker redémarré : simulation interrompue"})
                     r.delete(ACTIVE)
                 last_lock = 0
                 while not STOP:
@@ -281,17 +299,28 @@ def main():
                     r.set(PREFIX + "heartbeat", utc(), ex=10)
                     config = r.hgetall(STATE)
                     if config.get("status") == "starting":
-                        run_simulation(r, lock, config)
+                        producer = KafkaProducer(
+                            bootstrap_servers=os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092"),
+                            enable_idempotence=True, acks="all", max_block_ms=3000,
+                            request_timeout_ms=3000, delivery_timeout_ms=5000,
+                        )
+                        try:
+                            run_simulation(r, lock, config, producer)
+                        finally:
+                            producer.close(timeout=1)
                     time.sleep(.1)
             finally:
-                try: lock.release()
-                except LockError: pass
+                try:
+                    lock.release()
+                except LockError:
+                    pass
         except Exception:
             logging.exception("Worker live en erreur ; nouvelle tentative dans 2 s")
             try:
                 r.hset(STATE, mapping={"status": "interrupted", "message": "Erreur worker : redémarrer la simulation"})
                 r.delete(ACTIVE)
-            except RedisError: pass
+            except RedisError:
+                pass
             time.sleep(2)
 
 

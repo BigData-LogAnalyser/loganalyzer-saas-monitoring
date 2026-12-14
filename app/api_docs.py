@@ -578,15 +578,104 @@ def register_api_docs(app, max_upload_bytes):
 
         spec = extend_search_history_spec(spec)
         spec = extend_stats_spec(spec)
-        spec["paths"].update({
-            "/api/v1/live/status": {"get": {"tags": ["Temps réel"], "summary": "État de la simulation live", "responses": {"200": {"description": "État, métriques et disponibilité"}, "503": {"description": "Redis indisponible"}}}},
-            "/api/v1/live/start": {"post": {"tags": ["Temps réel"], "summary": "Démarrer la simulation partagée", "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": False, "properties": {
-                "rate": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5},
-                "duration": {"type": "integer", "minimum": 10, "maximum": 600, "default": 120},
-                "scenario": {"type": "string", "enum": ["normal", "erreurs", "lenteurs"], "default": "normal"}
-            }}}}}, "responses": {"202": {"description": "Démarrage demandé"}, "400": {"description": "Paramètres invalides"}, "403": {"description": "Origine refusée"}, "409": {"description": "Simulation déjà active"}, "503": {"description": "Worker ou Redis indisponible"}}}},
-            "/api/v1/live/stop": {"post": {"tags": ["Temps réel"], "summary": "Demander l’arrêt et vider les événements en cours", "responses": {"202": {"description": "Arrêt demandé"}, "403": {"description": "Origine refusée"}, "503": {"description": "Redis indisponible"}}}}
-        })
+        spec["paths"].update(
+            {
+                "/api/v1/live/status": {
+                    "get": {
+                        "tags": [
+                            "Temps réel"
+                        ],
+                        "summary": "État de la simulation live",
+                        "responses": {
+                            "200": {
+                                "description": "État, métriques et disponibilité"
+                            },
+                            "503": {
+                                "description": "Redis indisponible"
+                            }
+                        }
+                    }
+                },
+                "/api/v1/live/start": {
+                    "post": {
+                        "tags": [
+                            "Temps réel"
+                        ],
+                        "summary": "Démarrer la simulation partagée",
+                        "requestBody": {
+                            "required": True,
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "additionalProperties": False,
+                                        "properties": {
+                                            "rate": {
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 20,
+                                                "default": 5
+                                            },
+                                            "duration": {
+                                                "type": "integer",
+                                                "minimum": 10,
+                                                "maximum": 600,
+                                                "default": 120
+                                            },
+                                            "scenario": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "normal",
+                                                    "erreurs",
+                                                    "lenteurs"
+                                                ],
+                                                "default": "normal"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "responses": {
+                            "202": {
+                                "description": "Démarrage demandé"
+                            },
+                            "400": {
+                                "description": "Paramètres invalides"
+                            },
+                            "403": {
+                                "description": "Origine refusée"
+                            },
+                            "409": {
+                                "description": "Simulation déjà active"
+                            },
+                            "503": {
+                                "description": "Worker ou Redis indisponible"
+                            }
+                        }
+                    }
+                },
+                "/api/v1/live/stop": {
+                    "post": {
+                        "tags": [
+                            "Temps réel"
+                        ],
+                        "summary": "Demander l’arrêt et vider les événements en cours",
+                        "responses": {
+                            "202": {
+                                "description": "Arrêt demandé"
+                            },
+                            "403": {
+                                "description": "Origine refusée"
+                            },
+                            "503": {
+                                "description": "Redis indisponible"
+                            }
+                        }
+                    }
+                }
+            }
+        )
         response = jsonify(spec)
         response.headers["Cache-Control"] = "no-store"
         return response

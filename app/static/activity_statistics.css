@@ -1,0 +1,26 @@
+.activity-statistics { padding: 16px 20px; min-width: 0; }
+.activity-statistics > summary {
+  width: fit-content;
+  color: var(--blue-dark);
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.stats-grid[hidden], .stats-plot[hidden] { display: none; }
+.stats-grid article {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.stats-grid h3 { margin: 0 0 12px; width: fit-content; font-size: .92rem; cursor: help; }
+.stats-grid h3::after { content: " ⓘ"; color: var(--muted); font-weight: 400; }
+.stats-plot { height: 190px; position: relative; }
+.stats-caption, .stats-message { font-size: .8rem; color: var(--muted); }
+.stats-message:empty { display: none; }
