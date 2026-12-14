@@ -249,3 +249,29 @@ Dans l’environnement Python de test du dépôt, exécuter
 versions Git temporaires et remplacent le démarrage Docker par un script Bash
 qui simule le succès ou la panne. Ils contrôlent les SHA, les blocages, la
 reprise après interruption et le retour manuel après un double échec.
+
+## Redémarrage du staging après une coupure
+
+Après déploiement de cette version, Docker applique `unless-stopped` aux neuf
+services permanents du staging. Docker relance les conteneurs existants lors
+de son démarrage, même si GitHub est indisponible. Un arrêt manuel est respecté.
+La tâche ponctuelle kafka-init conserve `restart: "no"`. Le développement et
+la stack d’intégration conservent leurs propres réglages.
+
+La CI vérifie le modèle Compose avec `bash checks/check_staging_restart.sh`.
+Pour vérifier les conteneurs installés après déploiement, puis après un
+redémarrage normal du PC, exécuter les commandes suivantes.
+
+```bash
+docker ps -aq --filter label=com.docker.compose.project=loganalyzer-staging |
+  xargs -r docker inspect --format '{{.Name}} {{.HostConfig.RestartPolicy.Name}} {{.State.Status}}'
+bash ci/staging.sh status
+curl -fsS http://127.0.0.1:18000/health
+```
+
+Attendre la fin du démarrage de Kibana. Docker peut lancer les services
+simultanément. Un service qui reste en vie mais devient unhealthy nécessite
+un diagnostic. Le minuteur suit les versions et le rollback traite les échecs
+pendant le déploiement. Pour maintenir le staging à l’arrêt même si une
+nouvelle version arrive, désactiver aussi le minuteur avant un arrêt manuel.
+Un retour à une version antérieure à ce changement réapplique ses anciens réglages.

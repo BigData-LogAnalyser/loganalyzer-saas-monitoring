@@ -140,6 +140,8 @@ jobs:
         run: |
           docker version
           docker compose version
+      - name: Vérifier les règles de redémarrage du staging
+        run: bash checks/check_staging_restart.sh
       - name: Exécuter la stack et les tests isolés
         run: python checks/run_ci_integration.py
       - name: Conserver les rapports et les logs

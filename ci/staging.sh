@@ -69,7 +69,7 @@ fi
 if [[ $1 == verify ]]; then exit 0; fi
 
 # Les fichiers utilisés au démarrage doivent correspondre aux images.
-if ! git diff --quiet "$revision" -- docker-compose.yml .env.example logstash elasticsearch kibana/exports; then
+if ! git diff --quiet "$revision" -- docker-compose.yml compose.staging.yml .env.example logstash elasticsearch kibana/exports; then
   echo "Configuration locale différente de celle du commit demandé." >&2
   exit 1
 fi
