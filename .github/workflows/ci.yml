@@ -287,7 +287,12 @@ jobs:
     timeout-minutes: 10
     permissions:
       packages: read
+      contents: read
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: ci
       - name: Télécharger les images et vérifier leur version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -295,7 +300,7 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for service in webapp tracker live-worker; do
             image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/loganalyzer-$service:$GITHUB_SHA"
-            docker pull "$image"
+            bash ci/pull-retry.sh docker pull "$image"
             revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")
             test "$revision" = "$GITHUB_SHA"
             docker image inspect --format '- `{{index .RepoDigests 0}}`' "$image" >> "$GITHUB_STEP_SUMMARY"

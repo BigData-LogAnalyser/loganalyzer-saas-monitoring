@@ -71,6 +71,9 @@ def main():
             ['git', 'status', '--porcelain'], cwd=ROOT, text=True).strip())
         # Après cette validation, toute opération Docker vise uniquement ce projet.
         started = True
+        # Isoler les erreurs réseau sans jamais rejouer un test en échec.
+        pull = command + ['pull', '--policy', 'missing', 'elasticsearch', 'mongodb', 'redis', 'logstash']
+        subprocess.run(['bash', 'ci/pull-retry.sh', *pull], cwd=ROOT, env=env, timeout=600, check=True)
         steps = [
             (['build', 'webapp', 'tracker', 'integration'], 900),
             (['up', '-d', '--wait', '--wait-timeout', '300',

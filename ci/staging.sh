@@ -44,7 +44,7 @@ case "$1" in
 esac
 
 verify_images() {
-  "${compose[@]}" pull webapp tracker live_worker || return 1
+  bash ci/pull-retry.sh "${compose[@]}" pull webapp tracker live_worker || return 1
   local service image actual
   for service in webapp tracker live-worker; do
     image="ghcr.io/bigdata-loganalyser/loganalyzer-$service:$revision"
@@ -72,7 +72,8 @@ if ! git diff --quiet "$revision" -- docker-compose.yml .env.example logstash el
   exit 1
 fi
 command -v curl >/dev/null
-up=("${compose[@]}" up -d --no-build --wait --wait-timeout 420)
+up=("${compose[@]}" up -d --no-build --wait --wait-timeout 600)
+bash ci/pull-retry.sh "${compose[@]}" pull --policy missing redis mongodb elasticsearch kafka logstash kibana
 "${up[@]}" redis mongodb elasticsearch kafka
 install_es() {
   "${compose[@]}" exec -T elasticsearch curl -fsS --max-time 45 \
