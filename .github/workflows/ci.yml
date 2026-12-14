@@ -136,6 +136,19 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
+      - name: Référencer les mesures de SCRUM-31
+        run: |
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs"
+          {
+            echo '### SCRUM-31 — Performances'
+            echo "[Protocole et mesures historiques]($base/performances-scrum31.md)"
+            if test -s docs/validation-performances/rapport.md; then
+              echo "[Rapport disponible]($base/validation-performances/rapport.md) — vérifier la révision mesurée."
+            else
+              echo "Rapport de charge à 100 utilisateurs et de stress en attente."
+            fi
+            echo "Cette exécution CI ne lance aucun test de charge."
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Vérifier Docker
         run: |
           docker version

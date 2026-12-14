@@ -33,8 +33,51 @@ du 9 décembre. Le rapport brut `live-20261209T193318Z.json` reste à récupére
 Ces mesures précèdent la fusion de la PR #24 et ne valident pas la
 performance de la révision `414d3bf`.
 
-Pour terminer le rattachement, vérifier les critères du ticket SCRUM-31,
+Pour terminer le rattachement, exécuter la campagne décrite ci-dessous,
 puis joindre le rapport correspondant avec la révision testée, les ressources
 de la machine, le volume de données, la durée et la concurrence. Comparer
 chaque mesure au seuil convenu. Cette synthèse documentaire ne modifie
 aucun contrôle bloquant de la CI.
+
+## Campagne SCRUM-31 à réaliser
+
+Le module K (page 15) et le ticket SCRUM-31 demandent une campagne de
+charge et de stress. Choix proposé pour le projet Python : Locust.
+Exécuter sur une pile isolée avec des données synthétiques. Conserver
+la même révision et suspendre les modifications de cette pile durant les essais.
+
+1. Relever CPU, RAM, disque, OS, limites Docker, versions, configuration
+   Elasticsearch et Redis, emplacement du générateur et état du module ML.
+   Fixer la graine, le nombre de logs, la taille des fichiers et la période.
+2. Mesurer séparément le transfert et la confirmation de l’import, puis
+   le temps jusqu’à l’indexation complète. Relever les logs indexés et rejetés.
+   Mesurer la recherche avec des requêtes connues et vérifier les résultats.
+   Pour le dashboard, chronométrer les appels API et vérifier les KPI.
+3. Prévoir un palier stable à 100 utilisateurs concurrents. Proposition
+   reproductible : montée de 5 utilisateurs/s, une minute de chauffe,
+   cinq minutes de mesure, trois répétitions. Relever la concurrence réelle.
+4. Comparer les KPI avec cache actif puis contourné, à corpus, requêtes,
+   cadence et concurrence identiques. Isoler ces essais des imports qui
+   modifient les données. Vérifier les réponses et les accès au cache.
+   Vider Redis une seule fois mesure un démarrage à froid et ne suffit pas.
+5. Augmenter ensuite la charge par paliers, par exemple de 25 utilisateurs
+   toutes les deux minutes. Suivre débit, latence, erreurs et ressources du
+   serveur et du générateur. Arrêter si le service ne répond plus ou si
+   la limite matérielle fixée avant le test est atteinte. Si le débit
+   plafonne et les délais augmentent, documenter le premier palier concerné.
+   Si aucune saturation n’est observée, donner la charge maximale testée.
+
+### Rapport à joindre
+
+Créer `docs/validation-performances/rapport.md` avec le SHA testé, les
+conditions ci-dessus, les commandes et les liens vers les exports anonymisés.
+Une ligne par opération, palier, mode de cache et répétition. Calculer les
+percentiles sur les réponses individuelles de chaque série.
+
+| Opération | Utilisateurs | Cache | Requêtes/s | Logs/s | P50 ms | P95 ms | P99 ms | Erreurs / total |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+
+Documenter les erreurs par type et la ressource limitante avec les relevés.
+Le résumé GitHub Actions référence le rapport dès sa présence dans la
+révision analysée. Vérifier le SHA indiqué dans le rapport avant toute
+comparaison. Les exécutions de CI ordinaires ne génèrent aucune charge.
