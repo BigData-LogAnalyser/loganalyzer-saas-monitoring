@@ -125,7 +125,7 @@ ne publie aucune image et ne modifie pas le registre.
 
 Compose démarre les dépendances, puis le script installe le pipeline et
 le modèle Elasticsearch. Logstash charge les fichiers du dépôt. Kibana
-importe le dashboard versionné si son identifiant est absent. Les trois
+importe le dashboard versionné après sauvegarde de la version existante. Les trois
 services applicatifs démarrent ensuite avec les images locales contrôlées.
 Le script attend les contrôles Docker et vérifie la réponse de /health.
 La tâche kafka-init doit se terminer avec le code 0.
@@ -134,3 +134,18 @@ Consulter `bash ci/staging.sh status` pour diagnostiquer un démarrage
 partiel. Utiliser `bash ci/staging.sh stop` pour arrêter uniquement le
 staging en conservant ses volumes. Le déclenchement est manuel et aucun
 retour automatique à la version précédente n’est encore installé.
+
+## Dashboard Kibana de staging
+
+Sur la branche de staging, exécuter `bash ci/kibana-dashboard.sh export`
+pour récupérer le dashboard enregistré sur le port 5602 et ses dépendances.
+Vérifier les six titres puis versionner le fichier NDJSON sans le modifier.
+Pour tester avant fusion, lancer `bash ci/kibana-dashboard.sh install`.
+Cette commande remplace les objets de même identifiant sur le port 15602
+et sauvegarde le dashboard existant avec ses références sous
+`~/.local/state/loganalyzer/kibana/`. Les événements restent dans chaque
+environnement. En cas d’import partiel, réimporter la sauvegarde via
+Saved Objects avec remplacement. Les objets nouvellement créés peuvent
+subsister. Après fusion, deploy installe l’export versionné sans accès
+au serveur de développement. Le contrôle des six titres ne vérifie pas
+les valeurs affichées.

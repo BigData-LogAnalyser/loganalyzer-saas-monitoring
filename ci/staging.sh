@@ -83,19 +83,8 @@ install_es _ingest/pipeline/loganalyzer-ingested-v1 elasticsearch/pipelines/loga
 install_es _index_template/loganalyzer-logs-v1 elasticsearch/templates/loganalyzer-logs.json
 "${up[@]}" logstash
 "${up[@]}" kibana
-api="http://127.0.0.1:$KIBANA_PORT/api/saved_objects"
-dashboard=$(sed -n 's/^KIBANA_DASHBOARD_ID=//p' .env.example)
-url="$api/dashboard/$dashboard"
+bash ci/kibana-dashboard.sh install
 http=(curl --noproxy '*' -sS --max-time 60)
-status=$("${http[@]}" -o /dev/null -w '%{http_code}' "$url")
-case "$status" in
-  200) echo "Dashboard existant conservé." ;;
-  404)
-    "${http[@]}" -f -H 'kbn-xsrf: staging' -F 'file=@kibana/exports/loganalyzer-saas-dashboard.ndjson' "$api/_import" |
-      python3 -c 'import json,sys; r=json.load(sys.stdin); sys.exit(0 if r.get("success") else str(r.get("errors","Import refusé")))'
-    "${http[@]}" -f "$url" >/dev/null ;;
-  *) echo "Kibana a répondu HTTP $status" >&2; exit 1 ;;
-esac
 "${up[@]}" --pull never webapp tracker live_worker
 "${http[@]}" -f "http://127.0.0.1:$WEB_PORT/health" |
   python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("status") != "ok")'
