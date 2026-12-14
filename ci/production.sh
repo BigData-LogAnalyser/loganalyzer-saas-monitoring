@@ -71,6 +71,19 @@ if [[ ! -e $release ]]; then
   git clone --quiet --no-hardlinks "$src" "$release"
 fi
 validate_copy "$release"
+# Autoriser Logstash à lire ses configurations.
+# Conserver la protection des autres fichiers de production.
+(
+  cd "$release/logstash"
+  for dir in pipeline scripts live; do
+    [[ -d $dir && ! -L $dir ]] || fail "Répertoire Logstash invalide : $dir"
+    chmod 755 "$dir"
+  done
+  for file in pipelines.yml pipeline/*.conf live/*.conf scripts/*.rb; do
+    [[ -f $file && ! -L $file ]] || fail "Fichier Logstash invalide : $file"
+    chmod 644 "$file"
+  done
+)
 # La copie de production est autonome. Libérer le timer du staging.
 flock -u 9
 printf '%s\n' "$sha" > "$prod/pending"
