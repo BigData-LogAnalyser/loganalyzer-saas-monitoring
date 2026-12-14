@@ -84,3 +84,36 @@ cette version fera partie de la validation CI.
 
 Les résultats de performance historiques restent des preuves de leurs scénarios
 et révisions, pas un test de charge complet du module K.
+
+## SCRUM-29 — Préparer le staging local sous Ubuntu
+
+Depuis le dépôt, sur la machine qui hébergera le staging, avec Git, Python 3
+et Docker Compose v2 (configuration testée avec 2.39.4), exécuter
+
+```bash
+git fetch origin main
+bash ci/staging.sh prepare origin/main
+bash ci/staging.sh verify origin/main
+```
+
+Choisir un commit de main dont la publication GHCR a réussi. Pour reproduire
+une version, remplacer origin/main dans les deux commandes par le même SHA.
+Avant tout déploiement, utiliser les configurations Logstash et Elasticsearch
+correspondant à cette version.
+
+La préparation crée une clé Kibana dans ~/.config/loganalyzer/staging.env
+(mode 600) et la conserve aux exécutions suivantes. Garder ce fichier privé
+et sauvegardé hors du dépôt. Éviter de publier la sortie complète de
+docker compose config, qui contient la clé.
+
+Le projet Compose loganalyzer-staging réserve son propre réseau et ses
+volumes, la base loganalyzer_staging et deux adresses locales prévues pour
+le déploiement, http://localhost:18000 et http://localhost:15602.
+Les deux piles partagent les ressources CPU et mémoire de la machine.
+
+La vérification télécharge webapp, tracker et live-worker depuis GHCR
+et compare leurs étiquettes de révision avec le SHA demandé. En cas de
+refus d'accès à des images privées, utiliser docker login ghcr.io avec
+un compte autorisé en lecture. Ne jamais intégrer de jeton dans Git.
+Un échec interrompt le script. La correction automatique et le démarrage
+des services restent à traiter lors de l'étape de déploiement.

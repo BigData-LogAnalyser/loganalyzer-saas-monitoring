@@ -1,0 +1,13 @@
+services:
+  webapp:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-webapp:${STAGING_REVISION:?Révision manquante}
+  tracker:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-tracker:${STAGING_REVISION:?Révision manquante}
+  live_worker:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-live-worker:${STAGING_REVISION:?Révision manquante}
+  elasticsearch:
+    environment:
+      cluster.name: loganalyzer-staging
