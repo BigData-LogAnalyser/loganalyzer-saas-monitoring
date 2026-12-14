@@ -229,3 +229,5 @@ reports/
 
 # SonarScanner : fichiers temporaires locaux
 .scannerwork/
+
+/tests/frontend/node_modules/
