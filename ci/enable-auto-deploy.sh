@@ -12,4 +12,4 @@ install -d "$units"
 install -m644 ci/loganalyzer-staging.{timer,service} "$units/"
 systemctl --user daemon-reload
 systemctl --user enable --now loganalyzer-staging.timer
-systemctl --user list-timers loganalyzer-staging.timer
+systemctl --user list-timers loganalyzer-staging.timer --no-pager

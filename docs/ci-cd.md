@@ -132,8 +132,8 @@ La tâche kafka-init doit se terminer avec le code 0.
 
 Consulter `bash ci/staging.sh status` pour diagnostiquer un démarrage
 partiel. Utiliser `bash ci/staging.sh stop` pour arrêter uniquement le
-staging en conservant ses volumes. Le déclenchement manuel reste disponible. Aucun
-retour automatique à la version précédente n’est encore installé.
+staging en conservant ses volumes. Le déclenchement manuel reste disponible. Le rollback concerne
+uniquement le déploiement piloté par auto_deploy.py.
 
 ## Dashboard Kibana de staging
 
@@ -193,7 +193,7 @@ Un échec peut laisser des changements partiels. Le marqueur attempted bloque
 une nouvelle exécution automatique du même SHA. Après diagnostic et correction,
 relancer avec `python3 ~/.local/lib/loganalyzer/auto_deploy.py --retry`
 puis réactiver avec `systemctl --user enable --now loganalyzer-staging.timer`.
-Le retour automatique à la version précédente reste à implémenter.
+En cas de double échec, suivre la procédure de restauration ci-dessous.
 
 ## Délais réseau
 
@@ -202,3 +202,50 @@ et du staging ont jusqu’à trois tentatives sur certaines erreurs réseau
 dont TLS handshake timeout. Les pauses sont de 10 puis 30 secondes.
 Un refus d’accès, un certificat invalide ou une image introuvable interrompent
 la commande. Les tests et la publication restent exécutés une seule fois.
+
+## Retour automatique à la dernière version validée en staging
+
+Pour la première installation du rollback, arrêter le minuteur avant la fusion
+et attendre que le service soit inactif. Après la réussite de la CI et de GHCR
+sur main, mettre à jour le dépôt puis réinstaller le programme avec
+`bash ci/enable-auto-deploy.sh`. Le minuteur reprend alors ses contrôles.
+Les scripts installés dans le dossier personnel restent indépendants de Git.
+
+Avant la mise à jour, le programme vérifie la copie Git de secours désignée
+par `current`. Il conserve les volumes et les copies de chaque version.
+Un échec des téléchargements avant le premier démarrage Compose laisse
+les conteneurs existants en place. Juste avant ce démarrage, staging.sh écrit
+`pending`. En cas d’échec ultérieur, le programme relance le script de
+la dernière version réussie avec ses configurations et ses images. Il attend
+ses contrôles de santé et celui de Kibana. La version 08cc06a télécharge à
+nouveau ses images GHCR. Les scripts suivants réutilisent les trois images
+locales contrôlées pendant la restauration. Conserver ces images sur le poste.
+
+Un rollback réussi laisse le déploiement en échec dans le journal et conserve
+l’ancien SHA dans `current`. Le SHA rejeté reste dans `attempted`. Corriger
+le problème et fusionner un nouveau commit. En cas d’interruption brutale,
+le prochain passage examine `pending` avant de consulter GitHub. Sans succès
+antérieur, aucune restauration automatique n’est possible.
+
+En cas de double échec, `rollback-failed` suspend toute nouvelle mise à jour.
+Lire les journaux, corriger la cause (Docker, espace, accès GHCR ou service
+indisponible), puis reprendre la restauration sous le verrou du programme.
+
+```bash
+journalctl --user -u loganalyzer-staging.service -n 100 --no-pager
+python3 ~/.local/lib/loganalyzer/auto_deploy.py --restore
+curl -fsS http://127.0.0.1:18000/health
+```
+
+Le retour restaure les services et réapplique la configuration versionnée.
+Il ne restaure ni les données ni les migrations de schéma. Prévoir une
+sauvegarde séparée avant toute migration incompatible. Une panne survenue
+après la fin des contrôles de santé ne déclenche pas ce mécanisme.
+
+### Exercice reproductible sans toucher aux conteneurs
+
+Dans l’environnement Python de test du dépôt, exécuter
+`python -m pytest -v tests/unit/test_rollback.py`. Les scénarios créent deux
+versions Git temporaires et remplacent le démarrage Docker par un script Bash
+qui simule le succès ou la panne. Ils contrôlent les SHA, les blocages, la
+reprise après interruption et le retour manuel après un double échec.
