@@ -1,0 +1,17 @@
+services:
+  webapp:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-webapp:${PRODUCTION_REVISION:?Révision manquante}
+  tracker:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-tracker:${PRODUCTION_REVISION:?Révision manquante}
+  live_worker:
+    build: !reset null
+    image: ghcr.io/bigdata-loganalyser/loganalyzer-live-worker:${PRODUCTION_REVISION:?Révision manquante}
+  elasticsearch:
+    environment:
+      cluster.name: loganalyzer-production
+  mongodb:
+    mem_limit: 1g
+  redis:
+    mem_limit: 512m

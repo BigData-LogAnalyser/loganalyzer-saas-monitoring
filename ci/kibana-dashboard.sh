@@ -7,7 +7,13 @@ id=$(sed -n 's/^KIBANA_DASHBOARD_ID=//p' .env.example)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 http=(curl --noproxy '*' --max-time 90 -sS)
-api=http://127.0.0.1:15602/api/saved_objects
+port=15602
+target=staging
+if [[ ${1:-} == install-production ]]; then
+  port=25602
+  target=production
+fi
+api=http://127.0.0.1:$port/api/saved_objects
 
 export_dashboard() {
   "${http[@]}" -f -H 'kbn-xsrf: export' -H 'Content-Type: application/json' \
@@ -63,27 +69,27 @@ case "${1:-}" in
     check_dashboard "$tmp/dev.ndjson" six
     cp "$tmp/dev.ndjson" "$file"
     echo "Export validé dans $file" ;;
-  install)
+  install|install-production)
     check_dashboard "$file" six
     status=$("${http[@]}" -o /dev/null -w '%{http_code}' "$api/dashboard/$id")
     case "$status" in
       200)
-        export_dashboard 15602 "$tmp/old.ndjson"
+        export_dashboard "$port" "$tmp/old.ndjson"
         check_dashboard "$tmp/old.ndjson" backup
         backups="$HOME/.local/state/loganalyzer/kibana"
         mkdir -p "$backups"
-        backup=$(mktemp "$backups/staging-XXXXXXXX.ndjson")
+        backup=$(mktemp "$backups/$target-XXXXXXXX.ndjson")
         cp "$tmp/old.ndjson" "$backup"
         echo "Sauvegarde : $backup" ;;
       404) echo "Premier import du dashboard" ;;
-      *) echo "Kibana staging HTTP $status" >&2; exit 1 ;;
+      *) echo "Kibana $target HTTP $status" >&2; exit 1 ;;
     esac
-    "${http[@]}" -f -H 'kbn-xsrf: staging' -F "file=@$file" "$api/_import?overwrite=true" |
+    "${http[@]}" -f -H "kbn-xsrf: $target" -F "file=@$file" "$api/_import?overwrite=true" |
       python3 -c 'import json,sys; r=json.load(sys.stdin); sys.exit(0 if r.get("success") else str(r.get("errors","Import refusé")))'
-    export_dashboard 15602 "$tmp/after.ndjson"
+    export_dashboard "$port" "$tmp/after.ndjson"
     check_dashboard "$file" six > "$tmp/expected"
     check_dashboard "$tmp/after.ndjson" six > "$tmp/received"
     diff -u "$tmp/expected" "$tmp/received"
-    echo "Six panneaux vérifiés sur le port 15602." ;;
-  *) echo "Usage : $0 export|install"; exit 2 ;;
+    echo "Six panneaux vérifiés sur le port $port." ;;
+  *) echo "Usage : $0 export|install|install-production"; exit 2 ;;
 esac

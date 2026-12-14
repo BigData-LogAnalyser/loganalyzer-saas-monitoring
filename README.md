@@ -103,3 +103,7 @@ et des vérifications correspondantes.
 La page « Logs en direct » diffuse les événements simulés après confirmation de leur indexation dans Elasticsearch. Le worker les publie dans Kafka et Flask les transmet par WebSocket. [Configuration et validation du module](docs/temps-reel.md)
 
 Le bilan du 9 décembre décrit le correctif de recherche générale, les cinq graphiques des imports et de l’historique, ainsi que la validation Kafka sur 128 événements. [Bilan des évolutions après la CI](docs/evolutions-apres-ci.md)
+
+## Production locale de démonstration
+
+[Préparer, contrôler et déployer manuellement la version validée en staging](docs/ci-cd.md#production-locale-de-démonstration).
