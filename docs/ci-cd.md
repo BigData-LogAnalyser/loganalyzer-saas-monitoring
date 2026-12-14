@@ -275,3 +275,55 @@ un diagnostic. Le minuteur suit les versions et le rollback traite les échecs
 pendant le déploiement. Pour maintenir le staging à l’arrêt même si une
 nouvelle version arrive, désactiver aussi le minuteur avant un arrêt manuel.
 Un retour à une version antérieure à ce changement réapplique ses anciens réglages.
+
+## SCRUM-29 — Validation du rollback le 14 décembre 2026
+
+Après la fusion de la PR #23, le service systemd a déployé la révision
+`4b8488a` à 15 h 09 sur Ubuntu. Après redémarrage du PC, les neuf services
+étaient sains au contrôle effectué après environ cinq minutes. Le conteneur
+ponctuel `kafka-init` est resté arrêté avec le code 0. La webapp a répondu
+`{"service":"webapp","status":"ok"}` et le minuteur était actif.
+
+### Reproduire la panne en isolation
+
+Depuis la racine du dépôt, utiliser Python 3.11 ou 3.12, Git avec les deux
+révisions disponibles et Docker. Si les images sont absentes, se connecter
+à GHCR avec un accès en lecture si nécessaire, puis les télécharger.
+
+```bash
+for rev in 08cc06a 4b8488a; do
+  docker pull "ghcr.io/bigdata-loganalyser/loganalyzer-webapp:$(git rev-parse "$rev")"
+done
+```
+
+Avec les deux images locales, lancer le test sans arrêter le staging.
+
+```bash
+python3 checks/rollback_docker.py
+```
+
+Le script appelle la fonction de déploiement de `ci/auto_deploy.py` avec
+deux dépôts Git temporaires. Il simule la sélection et la validation GitHub
+et remplace le script de déploiement complet par un scénario Docker réduit.
+Les identifiants Git temporaires changent à chaque exécution. Les conteneurs
+utilisent leur propre boucle locale sans publier de port. Le script supprime
+le conteneur de test et le répertoire temporaire à la fin.
+
+| Observation sur Ubuntu | Résultat |
+| --- | --- |
+| V1, image webapp `08cc06a` | Serveur HTTP de test accessible dans `7c896dbe3d5f` |
+| V2, image webapp `4b8488a` | La commande de test provoque volontairement une sortie 42 |
+| Retour automatique à V1 | Image initiale vérifiée et HTTP disponible dans un nouveau conteneur `a85b2d333dc5` |
+| Nouvelle tentative de V2 | Bloquée avant tout nouveau lancement |
+
+La ligne « Échec du déploiement » est attendue pour V2. Pour valider le test,
+vérifier le code de sortie 0 du script et la dernière ligne suivante.
+
+```text
+OK : V1 restaurée, HTTP disponible, nouvelle tentative V2 bloquée.
+```
+
+La panne est injectée uniquement dans le test. La version `4b8488a` reste
+celle du staging. Cet exercice valide la décision de rollback et la
+recréation du conteneur. La restauration des neuf services ensemble,
+les données persistantes et le comportement de Flask restent hors périmètre.
