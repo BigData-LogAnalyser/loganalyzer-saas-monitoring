@@ -343,7 +343,7 @@ HTTP a échoué pendant la recréation des conteneurs. Les neuf services
   La campagne de charge reste ouverte dans SCRUM-31.
 - Étapes 18 et 19 : vérifier les badges de build et couverture, la protection
   de main et la documentation finale. Le module K (page 16) prévoit aussi
-  une production sur action manuelle ou tag. La cible reste à définir.
+  une production sur action manuelle ou tag. La cible choisie est Ubuntu en local.
   Le déploiement bleu-vert est facultatif.
 - Après SCRUM-29 : [proposition de ticket pour le module I](suite-module-i.md).
 
@@ -385,3 +385,72 @@ Ces tests ne mesurent ni la latence réelle ni le rendu graphique du navigateur.
 Node calcule la couverture des scripts chargés. Le rapport LCOV est transmis
 à SonarQube avec le rapport Python. Seule l’analyse de main permet de vérifier
 la nouvelle valeur du badge global.
+
+## Production locale de démonstration
+
+Le déploiement en production est une décision manuelle sur Ubuntu. La CI
+vérifie les modèles Compose avec `python3 checks/check_production.py`.
+Le timer continue à gérer uniquement le staging. Les deux projets utilisent
+des réseaux, volumes, bases MongoDB, clés Kibana et dossiers de versions
+distincts. Aucun log du staging n’est copié. Cette installation sans
+authentification est réservée à la boucle locale avec des données synthétiques.
+Ne pas la publier sur Internet.
+
+| Projet Compose | Application | Kibana | Après redémarrage du PC |
+|---|---|---|---|
+| loganalyzer-staging | 18000 | 15602 | Relance sauf arrêt volontaire |
+| loganalyzer-production | 28000 | 25602 | Arrêtée |
+
+### Avant la première promotion
+
+Depuis la racine du dépôt, vérifier la configuration puis attendre que
+le staging ait reçu le commit contenant ces scripts. Utiliser le même
+compte Ubuntu et le même moteur Docker local que le timer.
+
+```bash
+bash ci/production.sh prepare
+free -h
+bash ci/production.sh check
+```
+
+La préparation génère une clé dans ~/.config/loganalyzer/production.env.
+Le contrôle vérifie les neuf services, la réponse HTTP, les identifiants
+locaux et les révisions OCI des trois images, puis la RAM disponible.
+Le seuil prudent de 10 Gio est un choix de démonstration, à réévaluer
+avec les mesures réelles. Il ne garantit pas la disponibilité de la mémoire.
+Fermer les applications inutilisées si nécessaire. Pour une nouvelle
+promotion, arrêter la production précédente si sa mémoire est nécessaire.
+Garder le staging actif. Le premier démarrage de Kibana peut prendre
+plusieurs minutes.
+
+### Déployer la version approuvée
+
+Vérifier les fonctionnalités en staging. Copier le SHA complet affiché
+par check dans la commande suivante à la place de SHA_COMPLET.
+
+```bash
+bash ci/production.sh deploy SHA_COMPLET
+bash ci/production.sh status
+curl -fsS http://127.0.0.1:28000/health
+curl -fsS http://127.0.0.1:18000/health
+```
+
+Le script refuse une version différente du staging courant. Il conserve
+une copie Git dans ~/.local/state/loganalyzer/production/releases pour les
+montages Logstash, réutilise les images locales sans compilation, configure
+Elasticsearch et importe les six panneaux Kibana. Vérifier les neuf services
+healthy, kafka-init terminé avec le code 0, puis ouvrir http://localhost:28000
+et http://localhost:25602. Tester un import synthétique et contrôler son
+absence du staging. Noter le SHA et les résultats dans le ticket.
+
+En cas d’échec après lancement, status signale la promotion inachevée.
+Le fichier current reste le dernier succès enregistré. Un déploiement
+partiel peut avoir changé certains conteneurs. Le rollback automatique
+concerne le staging uniquement. Examiner les logs Docker de production,
+arrêter les conteneurs concernés et relancer la promotion après correction.
+Une mise à jour peut interrompre temporairement le service.
+
+Pour libérer la RAM après la démonstration, exécuter
+`bash ci/production.sh stop`. Les volumes restent présents.
+Pour une nouvelle démonstration, contrôler et promouvoir à nouveau
+la version courante du staging.
