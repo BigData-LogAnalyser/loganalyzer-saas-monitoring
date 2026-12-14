@@ -6,11 +6,14 @@ revision=$(git rev-parse --verify HEAD)
 webapp="loganalyzer-webapp:$revision"
 tracker="loganalyzer-tracker:$revision"
 live_worker="loganalyzer-live-worker:$revision"
-label="org.opencontainers.image.revision=$revision"
+labels=(--label "org.opencontainers.image.revision=$revision")
+if [[ -n "${GITHUB_REPOSITORY:-}" ]]; then
+  labels+=(--label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY")
+fi
 
-docker build --label "$label" --tag "$webapp" app
-docker build --label "$label" --tag "$tracker" tracker
-docker build --label "$label" --tag "$live_worker" --file live_worker/Dockerfile .
+docker build "${labels[@]}" --tag "$webapp" app
+docker build "${labels[@]}" --tag "$tracker" tracker
+docker build "${labels[@]}" --tag "$live_worker" --file live_worker/Dockerfile .
 
 docker run --rm --network none "$webapp" python -c \
   'from main import app; response = app.test_client().get("/health"); assert response.status_code == 200 and response.json["status"] == "ok"'

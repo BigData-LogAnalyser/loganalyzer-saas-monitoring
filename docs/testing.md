@@ -146,4 +146,19 @@ Après le lint et les tests, le job **Construction des images Docker** construit
 
 Pour reproduire ces contrôles sur une copie propre du commit, exécuter `bash ci/build-images.sh` à la racine du dépôt avec Docker démarré. Le script utilise le SHA complet de Git comme tag et comme label OCI de révision. Pour une pull request, le SHA désigne le commit de fusion temporaire testé par GitHub Actions.
 
-Après la construction, GitHub Actions conserve les trois images ensemble pendant sept jours dans l’artefact `images-docker-<sha>-<tentative>`. Pour les récupérer, télécharger l’artefact de l’exécution réussie, extraire son ZIP, puis exécuter `docker image load --input images.tar.gz` dans le dossier extrait. La publication dans GHCR constitue l’étape suivante.
+Après la construction, GitHub Actions conserve les trois images ensemble pendant sept jours dans l’artefact `images-docker-<sha>-<tentative>`. Pour les récupérer, télécharger l’artefact de l’exécution réussie, extraire son ZIP, puis exécuter `docker image load --input images.tar.gz` dans le dossier extrait.
+
+### Publication et vérification dans GHCR
+
+Sur une pull request, les deux jobs GHCR sont ignorés. Après la fusion, un push sur `main` déclenche une nouvelle CI pour le commit intégré. Lorsque **Validation CI** réussit, **Publication dans GHCR** recharge l’archive de cette exécution par son identifiant et contrôle les trois révisions avant le premier envoi. Ce job utilise le jeton automatique de GitHub Actions avec le droit `packages: write`. L’organisation doit autoriser la création des paquets et, pour un paquet existant, donner au dépôt le droit de le publier.
+
+**Vérification des images GHCR** utilise une autre machine et le droit `packages: read`. Elle télécharge les trois images, vérifie la révision Git et affiche leurs références avec empreinte dans le résumé. Utiliser un ensemble de trois références issu d’une vérification réussie pour le staging. Si un envoi échoue, relancer les jobs en échec pendant les sept jours de conservation de l’archive. Si elle a expiré, relancer toute la CI du commit.
+
+Pour reproduire le téléchargement depuis Ubuntu, utiliser le SHA complet affiché pour le push sur `main`. Pour des images privées, se connecter au préalable avec `docker login ghcr.io` et un compte autorisé en lecture.
+
+```bash
+read -rp "SHA complet du commit publié sur main : " revision
+for service in webapp tracker live-worker; do
+  docker pull "ghcr.io/bigdata-loganalyser/loganalyzer-$service:$revision" || break
+done
+```
