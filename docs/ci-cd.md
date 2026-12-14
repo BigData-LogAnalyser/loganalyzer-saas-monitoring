@@ -1,5 +1,7 @@
 # CI/CD — SCRUM-29
 
+Étape 17 — [Mesures disponibles et suivi de SCRUM-31](performances-scrum31.md).
+
 ## État du premier lot
 
 Configuration locale de pytest et premier lot de tests unitaires.
