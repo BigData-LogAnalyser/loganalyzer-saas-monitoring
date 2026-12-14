@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -61,7 +62,82 @@ def checkout(state, sha):
     return path
 
 
+def previous_release(state):
+    current = state / 'current'
+    if not current.exists():
+        return None
+    sha = current.read_text().strip()
+    if not re.fullmatch('[0-9a-f]{40}', sha):
+        raise ValueError('Révision précédente invalide')
+    path = state / 'releases' / sha
+    if not path.is_dir() or path.is_symlink():
+        raise ValueError('Copie précédente absente ou invalide')
+    return checkout(state, sha), sha
+
+
+def restore(state):
+    pending = state / 'pending'
+    blocked = state / 'rollback-failed'
+    blocked.touch()
+    try:
+        previous = previous_release(state)
+        if not previous:
+            raise RuntimeError('Aucune version précédente disponible')
+        path, sha = previous
+        print('Rollback vers', sha, flush=True)
+        subprocess.run(['bash', 'ci/staging.sh', 'deploy', sha], cwd=path, check=True,
+                       env=dict(os.environ, LOGANALYZER_RESTORE='1', LOGANALYZER_PENDING=''))
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        print('Échec du rollback. Déploiements suspendus.', flush=True)
+        raise
+    pending.unlink(missing_ok=True)
+    blocked.unlink()
+    print('Rollback réussi', sha, flush=True)
+
+
+def recover(state, check):
+    pending = state / 'pending'
+    if (state / 'rollback-failed').exists():
+        raise RuntimeError('Rollback incomplet. Après diagnostic, utiliser --restore.')
+    if not pending.exists():
+        return False
+    if check:
+        raise RuntimeError('Déploiement interrompu, récupération en attente.')
+    current = state / 'current'
+    if current.exists() and pending.read_text().strip() == current.read_text().strip():
+        pending.unlink()
+    elif current.exists():
+        restore(state)
+    else:
+        pending.unlink()
+        raise RuntimeError('Premier déploiement interrompu, aucune version précédente.')
+    return True
+
+
+def apply_release(state, path, sha):
+    pending = state / 'pending'
+    attempted = state / 'attempted'
+    attempted.write_text(sha + '\n')
+    try:
+        subprocess.run(['bash', 'ci/staging.sh', 'deploy', sha], cwd=path, check=True,
+                       env=dict(os.environ, LOGANALYZER_PENDING=str(pending), LOGANALYZER_RESTORE='0'))
+    except (OSError, subprocess.SubprocessError):
+        print('Échec du déploiement', sha, flush=True)
+        if pending.exists():
+            if (state / 'current').exists():
+                restore(state)
+            else:
+                pending.unlink()
+                print('Aucune version précédente disponible.')
+        raise
+    attempted.replace(state / 'current')
+    pending.unlink(missing_ok=True)
+    print('Déploiement réussi', sha)
+
+
 def deploy(state, check=False, retry=False):
+    if recover(state, check):
+        return
     sha = latest()
     current = state / 'current'
     attempted = state / 'attempted'
@@ -76,14 +152,12 @@ def deploy(state, check=False, retry=False):
         return
     if not retry and attempted.exists() and attempted.read_text().strip() == sha:
         raise RuntimeError('Tentative précédente inachevée. Vérifier les journaux avant --retry.')
+    previous_release(state)  # Vérifier la copie de secours avant toute modification.
     path = checkout(state, sha)
     if latest() != sha:
         print('main a changé, attente du prochain contrôle')
         return
-    attempted.write_text(sha + '\n')
-    subprocess.run(['bash', 'ci/staging.sh', 'deploy', sha], cwd=path, check=True)
-    attempted.replace(current)
-    print('Déploiement réussi', sha)
+    apply_release(state, path, sha)
 
 
 def main():
@@ -91,12 +165,18 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--check', action='store_true', help='Vérifier sans déployer')
     group.add_argument('--retry', action='store_true', help='Réessayer après diagnostic')
+    group.add_argument('--restore', action='store_true', help='Reprendre un rollback en échec')
     args = parser.parse_args()
     state = Path.home() / '.local/state/loganalyzer/cd'
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (state / 'deploy.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        deploy(state, args.check, args.retry)
+        if args.restore:
+            if not (state / 'rollback-failed').exists():
+                raise RuntimeError('Aucun rollback en échec.')
+            restore(state)
+        else:
+            deploy(state, args.check, args.retry)
 
 
 if __name__ == '__main__':

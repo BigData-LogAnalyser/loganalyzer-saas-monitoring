@@ -1,13 +1,29 @@
 services:
   webapp:
+    restart: unless-stopped
     build: !reset null
     image: ghcr.io/bigdata-loganalyser/loganalyzer-webapp:${STAGING_REVISION:?Révision manquante}
   tracker:
+    restart: unless-stopped
     build: !reset null
     image: ghcr.io/bigdata-loganalyser/loganalyzer-tracker:${STAGING_REVISION:?Révision manquante}
   live_worker:
+    restart: unless-stopped
     build: !reset null
     image: ghcr.io/bigdata-loganalyser/loganalyzer-live-worker:${STAGING_REVISION:?Révision manquante}
   elasticsearch:
+    restart: unless-stopped
     environment:
       cluster.name: loganalyzer-staging
+  mongodb:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped
+  kafka:
+    restart: unless-stopped
+  logstash:
+    restart: unless-stopped
+  kibana:
+    restart: unless-stopped
+  kafka-init:
+    restart: "no"

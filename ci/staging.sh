@@ -44,7 +44,9 @@ case "$1" in
 esac
 
 verify_images() {
-  bash ci/pull-retry.sh "${compose[@]}" pull webapp tracker live_worker || return 1
+  if [[ ${LOGANALYZER_RESTORE:-0} != 1 ]]; then
+    bash ci/pull-retry.sh "${compose[@]}" pull webapp tracker live_worker || return 1
+  fi
   local service image actual
   for service in webapp tracker live-worker; do
     image="ghcr.io/bigdata-loganalyser/loganalyzer-$service:$revision"
@@ -60,20 +62,24 @@ if verify_images; then
   echo "Trois révisions conformes."
 else
   code=$?
-  if [[ $code != 2 ]]; then exit "$code"; fi
+  if [[ $code != 2 || ${LOGANALYZER_RESTORE:-0} == 1 ]]; then exit "$code"; fi
   echo "Nouvelle tentative unique de téléchargement et de vérification." >&2
   verify_images || { echo "Déploiement bloqué." >&2; exit 1; }
 fi
 if [[ $1 == verify ]]; then exit 0; fi
 
 # Les fichiers utilisés au démarrage doivent correspondre aux images.
-if ! git diff --quiet "$revision" -- docker-compose.yml .env.example logstash elasticsearch kibana/exports; then
+if ! git diff --quiet "$revision" -- docker-compose.yml compose.staging.yml .env.example logstash elasticsearch kibana/exports; then
   echo "Configuration locale différente de celle du commit demandé." >&2
   exit 1
 fi
 command -v curl >/dev/null
 up=("${compose[@]}" up -d --no-build --wait --wait-timeout 600)
 bash ci/pull-retry.sh "${compose[@]}" pull --policy missing redis mongodb elasticsearch kafka logstash kibana
+# La première modification du staging commence ici.
+if [[ -n ${LOGANALYZER_PENDING:-} ]]; then
+  printf '%s\n' "$revision" > "$LOGANALYZER_PENDING"
+fi
 "${up[@]}" redis mongodb elasticsearch kafka
 install_es() {
   "${compose[@]}" exec -T elasticsearch curl -fsS --max-time 45 \
