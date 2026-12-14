@@ -1,5 +1,7 @@
 # CI/CD — SCRUM-29
 
+Étape 17 — [Mesures disponibles et suivi de SCRUM-31](performances-scrum31.md).
+
 ## État du premier lot
 
 Configuration locale de pytest et premier lot de tests unitaires.
@@ -327,3 +329,20 @@ La panne est injectée uniquement dans le test. La version `4b8488a` reste
 celle du staging. Cet exercice valide la décision de rollback et la
 recréation du conteneur. La restauration des neuf services ensemble,
 les données persistantes et le comportement de Flask restent hors périmètre.
+
+## Suivi du module K après la PR #24
+
+La première tentative du [workflow 27](https://github.com/BigData-LogAnalyser/loganalyzer-saas-monitoring/actions/runs/49312276563)
+a échoué pendant la récupération du statut SonarQube. La version `4b8488a`
+est restée en staging. Après relance manuelle de la CI, le service Ubuntu
+a déployé automatiquement `414d3bf` le 14 décembre à 15 h 55. Une requête
+HTTP a échoué pendant la recréation des conteneurs. Les neuf services
+étaient ensuite sains. Aucun rollback n’a été nécessaire.
+
+- Étape 17 : [protocole et mesures historiques](performances-scrum31.md).
+  La campagne de charge reste ouverte dans SCRUM-31.
+- Étapes 18 et 19 : vérifier les badges de build et couverture, la protection
+  de main et la documentation finale. Le module K (page 16) prévoit aussi
+  une production sur action manuelle ou tag. La cible reste à définir.
+  Le déploiement bleu-vert est facultatif.
+- Après SCRUM-29 : [proposition de ticket pour le module I](suite-module-i.md).
