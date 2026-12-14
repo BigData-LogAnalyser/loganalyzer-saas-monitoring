@@ -1,0 +1,8 @@
+[Unit]
+Description=Déployer la version validée de LogAnalyzer
+
+[Service]
+Type=oneshot
+Environment=GIT_TERMINAL_PROMPT=0
+ExecStart=/usr/bin/python3 -u %h/.local/lib/loganalyzer/auto_deploy.py
+TimeoutStartSec=45min

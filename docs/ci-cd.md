@@ -132,7 +132,7 @@ La tâche kafka-init doit se terminer avec le code 0.
 
 Consulter `bash ci/staging.sh status` pour diagnostiquer un démarrage
 partiel. Utiliser `bash ci/staging.sh stop` pour arrêter uniquement le
-staging en conservant ses volumes. Le déclenchement est manuel et aucun
+staging en conservant ses volumes. Le déclenchement manuel reste disponible. Aucun
 retour automatique à la version précédente n’est encore installé.
 
 ## Dashboard Kibana de staging
@@ -149,3 +149,56 @@ Saved Objects avec remplacement. Les objets nouvellement créés peuvent
 subsister. Après fusion, deploy installe l’export versionné sans accès
 au serveur de développement. Le contrôle des six titres ne vérifie pas
 les valeurs affichées.
+
+## Déploiement automatique sur Ubuntu
+
+Le poste de staging interroge GitHub toutes les deux minutes pendant la session
+utilisateur. Il faut Docker, Compose, Git, curl, Python 3 et une connexion à
+GHCR en lecture pour les images privées. Le dépôt public reste accessible en
+lecture sans fournir de jeton au script. Activer uniquement sur un poste où
+les modifications fusionnées dans main sont approuvées pour une exécution
+avec les droits Docker du compte local.
+
+Après fusion et validation de main, depuis une copie à jour du dépôt, lancer
+une seule fois les commandes suivantes. Répéter l’installation si le programme
+de surveillance ou les unités systemd changent.
+
+```bash
+python3 ci/auto_deploy.py --check
+bash ci/enable-auto-deploy.sh
+journalctl --user -u loganalyzer-staging.service -n 50 --no-pager
+```
+
+Le premier passage déploie la version courante si elle est validée. Le programme
+compare le SHA distant avec le dernier succès local, puis vérifie la dernière
+exécution push sur main de ci.yml et les trois jobs Validation CI, Publication
+dans GHCR et Vérification des images GHCR. Un contrôle ignoré, un échec ou
+un SHA différent bloque la mise à jour. Un second contrôle de main précède
+le lancement de staging.sh. La réussite GitHub précède le déploiement local.
+Consulter le journal Ubuntu pour connaître le résultat du déploiement.
+
+Chaque version dispose de sa propre copie sous
+`~/.local/state/loganalyzer/cd/releases/<sha>` pour les montages Logstash.
+Conserver les copies utilisées par les conteneurs. Les copies s’accumulent.
+Le verrou local empêche deux passages automatiques simultanés. Avant une
+intervention manuelle, arrêter le minuteur puis attendre la fin du service.
+
+```bash
+systemctl --user disable --now loganalyzer-staging.timer
+systemctl --user is-active loganalyzer-staging.service
+```
+
+Seul un déploiement réussi écrit `~/.local/state/loganalyzer/cd/current`.
+Un échec peut laisser des changements partiels. Le marqueur attempted bloque
+une nouvelle exécution automatique du même SHA. Après diagnostic et correction,
+relancer avec `python3 ~/.local/lib/loganalyzer/auto_deploy.py --retry`
+puis réactiver avec `systemctl --user enable --now loganalyzer-staging.timer`.
+Le retour automatique à la version précédente reste à implémenter.
+
+## Délais réseau
+
+Les pulls explicites des dépendances d’intégration, de la vérification GHCR
+et du staging ont jusqu’à trois tentatives sur certaines erreurs réseau
+dont TLS handshake timeout. Les pauses sont de 10 puis 30 secondes.
+Un refus d’accès, un certificat invalide ou une image introuvable interrompent
+la commande. Les tests et la publication restent exécutés une seule fois.
