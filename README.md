@@ -1,5 +1,8 @@
 # LogAnalyzer — Monitoring de logs SaaS
 
+[![CI Python sur main](https://github.com/BigData-LogAnalyser/loganalyzer-saas-monitoring/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/BigData-LogAnalyser/loganalyzer-saas-monitoring/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Couverture globale SonarQube Cloud](https://sonarcloud.io/api/project_badges/measure?project=BigData-LogAnalyser_loganalyzer-saas-monitoring&metric=coverage)](https://sonarcloud.io/dashboard?id=BigData-LogAnalyser_loganalyzer-saas-monitoring)
+
 Projet universitaire Big Data réalisé à IT Business School.
 
 ## Présentation
