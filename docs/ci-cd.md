@@ -346,3 +346,42 @@ HTTP a échoué pendant la recréation des conteneurs. Les neuf services
   une production sur action manuelle ou tag. La cible reste à définir.
   Le déploiement bleu-vert est facultatif.
 - Après SCRUM-29 : [proposition de ticket pour le module I](suite-module-i.md).
+
+## Badges du README et protection de main
+
+Le badge CI Python suit le workflow ci.yml sur les pushes de main, y compris
+la publication et la vérification GHCR. Le déploiement sur Ubuntu se vérifie
+séparément dans le journal du service loganalyzer-staging.
+
+Le badge de couverture affiche la mesure globale de la branche principale
+analysée par SonarQube Cloud. Elle peut différer de la couverture du nouveau
+code d’une PR et de la couverture Python calculée par pytest-cov.
+
+La règle « Protection de main » impose une pull request et le contrôle
+GitHub Actions « Validation CI ». Sur une PR, ce contrôle exige notamment
+le succès du job SonarQube. Les badges servent à consulter les résultats.
+
+## Tests JavaScript des interfaces
+
+Le job Tests Python 3.11 exécute aussi les tests Node.js 24 pour produire
+un seul rapport LCOV. Depuis la racine, avec l’environnement Python de CI
+activé (Jinja2 installé), exécuter les commandes suivantes.
+
+```bash
+mkdir -p reports
+npm ci --prefix tests/frontend --ignore-scripts --no-audit
+node --test --experimental-test-coverage --test-coverage-include='app/static/*.js' \
+  --test-reporter=spec --test-reporter-destination=stdout \
+  --test-reporter=lcov --test-reporter-destination=reports/frontend.lcov \
+  tests/frontend/*.test.cjs
+```
+
+Les tests de pages rendent les modèles Jinja avec des URL de test, puis
+exécutent les scripts sélectionnés dans jsdom. Ils vérifient notamment
+la recherche, les imports, les diagnostics, les indicateurs, Kibana et
+la reprise du flux en direct. Les réponses HTTP et WebSocket sont simulées.
+Ces tests ne mesurent ni la latence réelle ni le rendu graphique du navigateur.
+
+Node calcule la couverture des scripts chargés. Le rapport LCOV est transmis
+à SonarQube avec le rapport Python. Seule l’analyse de main permet de vérifier
+la nouvelle valeur du badge global.

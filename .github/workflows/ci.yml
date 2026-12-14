@@ -101,14 +101,15 @@ jobs:
             --cov-report=term-missing --cov-report=html --cov-report=xml
       - name: Générer le rapport XML avec chemins complets pour Sonar
         run: python -m coverage xml --rcfile=ci/sonar.coveragerc
-      - name: Installer Node.js pour les tests des graphiques
+      - name: Installer Node.js pour les tests JavaScript
         if: matrix.python == '3.11'
         uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
           node-version: '24'
-      - name: Tester les graphiques et mesurer la couverture JavaScript
+      - name: Tester les interfaces et mesurer la couverture JavaScript
         if: matrix.python == '3.11'
         run: |
+          npm ci --prefix tests/frontend --ignore-scripts --no-audit
           node --test --experimental-test-coverage --test-coverage-include='app/static/*.js' \
             --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=lcov --test-reporter-destination=reports/frontend.lcov \
