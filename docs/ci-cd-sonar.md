@@ -1,5 +1,12 @@
 # SCRUM-29 — SonarQube Cloud et quality gate
 
+<!-- scrum29-bilan-2026-12-15 -->
+> **État vérifié au 15 décembre 2026 :**
+> consulter le [bilan CI/CD et les preuves de validation](validation-ci/bilan-scrum29-2026-12-15.md).
+> Ce guide contient aussi des descriptions de lots antérieurs.
+> Les mentions « à réaliser » et les mesures historiques doivent être
+> lues avec leur contexte ; elles ne constituent pas toutes l'état actuel.
+
 ## Liaison et préconditions
 
 - Région : EU, serveur https://sonarcloud.io.
@@ -36,8 +43,8 @@ améliorer artificiellement une mesure. Aucun sonar.coverage.exclusions n'est po
 
 Le seuil global Python de **71 %** reste appliqué par coverage.py aux sources de
 .coveragerc, sur les deux versions. Le dernier résultat partagé était 72,28 %.
-Sonar importe la couverture Python ; nous n'avons pas encore de rapport de
-couverture JavaScript ou Ruby. Sa couverture globale peut donc être différente,
+Sonar importe actuellement la couverture Python et le rapport JavaScript
+`reports/frontend.lcov`. Aucun rapport de couverture Ruby n'est revendiqué. Sa couverture globale peut donc être différente,
 et ses formules de mesure peuvent aussi différer de celles de coverage.py.
 La valeur Sonar réellement obtenue doit être lue après exécution, pas promise.
 
@@ -66,7 +73,8 @@ prévue. Un workflow vert sur une branche de travail ne valide donc pas Sonar.
 
 Le blocage des fusions nécessite ensuite un contrôle obligatoire Validation CI
 dans les règles de protection de main. Ce réglage GitHub n'est pas créé par
-l'installateur. Il faudra également tester un échec de contrôle et son blocage.
+l'installateur. Ce blocage a été observé sur la PR 29 : les tests Python et Validation CI
+échouent, et le bouton de fusion est désactivé.
 
 ## Vérification après installation
 
@@ -77,9 +85,11 @@ l'installateur. Il faudra également tester un échec de contrôle et son blocag
    XML dans ses logs et le verdict du quality gate. Un push seul ne suffit pas.
 5. Consigner URL de la PR, commit, URL du run, gate, mesures et défauts à traiter.
 
-État : configuration préparée ; aucune analyse CI Sonar ni réussite du gate n'est
-revendiquée avant l'exécution réelle. GHCR, staging, rollback et performances
-restent à réaliser. SCRUM-29 reste en cours.
+État initial de ce lot : la configuration précédait son exécution réelle.
+Depuis, l'analyse Sonar, GHCR, le staging et un exercice réduit de rollback
+ont été validés. Les limites de ces preuves et la dépendance de performance
+restante sont décrites dans le bilan du 15 décembre 2026.
+SCRUM-29 reste en cours.
 
 ## Références officielles
 
