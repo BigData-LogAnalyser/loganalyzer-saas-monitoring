@@ -1,8 +1,33 @@
 # CI/CD — SCRUM-29
 
+<!-- scrum29-bilan-2026-12-15 -->
+> **État vérifié au 15 décembre 2026 :**
+> consulter le [bilan CI/CD et les preuves de validation](validation-ci/bilan-scrum29-2026-12-15.md).
+> Ce guide contient aussi des descriptions de lots antérieurs.
+> Les mentions « à réaliser » et les mesures historiques doivent être
+> lues avec leur contexte ; elles ne constituent pas toutes l'état actuel.
+
 Étape 17 — [Mesures disponibles et suivi de SCRUM-31](performances-scrum31.md).
 
-## État du premier lot
+## État actuel au 15 décembre 2026
+
+Le pipeline comprend lint, tests Python 3.11/3.12, tests frontend,
+intégration Docker, analyse SonarQube Cloud avec quality gate,
+construction et publication GHCR des images applicatives.
+
+Le staging Ubuntu est déployé automatiquement après validation de main.
+La production locale est promue manuellement depuis le staging sain.
+La protection de main et le blocage d'une PR en échec ont été vérifiés.
+Le parcours fonctionnel de référence et les six panneaux Kibana ont
+été contrôlés en production.
+
+Le rattachement final des performances dépend encore de SCRUM-31.
+La documentation et la revue finale restent en cours.
+
+Voir le [bilan daté](validation-ci/bilan-scrum29-2026-12-15.md)
+pour les révisions, résultats, preuves et limites.
+
+## Historique — état du premier lot
 
 Configuration locale de pytest et premier lot de tests unitaires.
 Aucun workflow GitHub Actions, déploiement staging, publication GHCR ou quality gate
@@ -12,7 +37,7 @@ Sonar n'est encore créé par ce lot. SCRUM-29 reste en cours.
 
 - pytest : exécution des tests et gestion des fixtures.
 - pytest-cov et coverage.py : mesure du code et des branches exécutés ; rapports HTML/XML.
-- Flake8 : installé pour la future étape de lint ; politique de lint à définir.
+- Flake8 : contrôle de lint exécuté dans le pipeline actuel.
 - Dépendances de développement dans requirements-dev.txt, séparées des images de production.
 
 ## Installation et exécution locale
@@ -42,8 +67,8 @@ Cela ne remplace pas les tests des services réels ni le scénario complet du da
 
 ## Périmètre de couverture
 
-Tous les fichiers Python de production de `app`, `tracker`, `generator` et `live_worker`
-sont inclus, y compris ceux qui n'ont pas encore de tests.
+Tous les fichiers Python de production de `app`, `tracker`, `generator`,
+`live_worker` et `ci` sont inclus, même lorsqu'ils sont peu ou pas couverts par les tests.
 Seuls les répertoires `checks` de ces sources sont exclus car ils contiennent des tests.
 Les templates, JavaScript, scripts Ruby et configurations ne sont pas mesurés par
 la couverture Python ; ils nécessitent leurs propres contrôles.
@@ -63,7 +88,8 @@ faire passer le contrôle. Les rapports locaux sont exclus de Git ; ils seront
 conservés comme artifacts des exécutions CI.
 
 Rapport visuel : `reports/coverage-html/index.html`.
-Rapport pour Sonar : `reports/coverage.xml`.
+Rapport XML général : `reports/coverage.xml`.
+Rapport importé par Sonar : `reports/sonar-coverage.xml`.
 
 ## Résultats locaux de préparation du lot
 
@@ -74,7 +100,7 @@ avec Python 3.12.16 : **135 tests réussis** ; couverture globale lignes + branc
 supérieure à 70 %. L'application Docker utilise Python 3.11 ; une exécution avec
 cette version fera partie de la validation CI.
 
-## Étapes suivantes
+## Historique — étapes prévues après le premier lot
 
 1. Étendre les tests aux API, recherche, export, historique, KPI, santé,
    tracker, générateur et worker live.
@@ -341,10 +367,11 @@ HTTP a échoué pendant la recréation des conteneurs. Les neuf services
 
 - Étape 17 : [protocole et mesures historiques](performances-scrum31.md).
   La campagne de charge reste ouverte dans SCRUM-31.
-- Étapes 18 et 19 : vérifier les badges de build et couverture, la protection
-  de main et la documentation finale. Le module K (page 16) prévoit aussi
-  une production sur action manuelle ou tag. La cible choisie est Ubuntu en local.
-  Le déploiement bleu-vert est facultatif.
+- Étape 18 : badges visibles et protection de main vérifiée par la PR 29.
+- Étapes 19 à 23 : production locale isolée et promotion manuelle vérifiées.
+- Étape 24 : parcours fonctionnel de référence et six panneaux Kibana validés.
+- Étapes 25 et 26 : consolidation documentaire et revue finale en cours.
+  Le déploiement bleu-vert est facultatif et n'est pas implémenté.
 - Après SCRUM-29 : [proposition de ticket pour le module I](suite-module-i.md).
 
 ## Badges du README et protection de main
@@ -454,3 +481,5 @@ Pour libérer la RAM après la démonstration, exécuter
 `bash ci/production.sh stop`. Les volumes restent présents.
 Pour une nouvelle démonstration, contrôler et promouvoir à nouveau
 la version courante du staging.
+
+[Repères CI/CD pour la soutenance et la maintenance](ci-cd-soutenance.md)

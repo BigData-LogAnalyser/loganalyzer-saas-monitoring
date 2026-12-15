@@ -1,4 +1,11 @@
-# SCRUM-29 — première automatisation GitHub Actions
+# SCRUM-29 — Workflow GitHub Actions
+
+<!-- scrum29-bilan-2026-12-15 -->
+> **État vérifié au 15 décembre 2026 :**
+> consulter le [bilan CI/CD et les preuves de validation](validation-ci/bilan-scrum29-2026-12-15.md).
+> Ce guide contient aussi des descriptions de lots antérieurs.
+> Les mentions « à réaliser » et les mesures historiques doivent être
+> lues avec leur contexte ; elles ne constituent pas toutes l'état actuel.
 
 ## Fonctionnement
 
@@ -68,21 +75,21 @@ et zéro signalement Flake8, comme la préparation précédente sous Python 3.12
 Les rapports JUnit, HTML et XML sont produits. actionlint est un outil de
 préparation ; il n'est pas requis sur la machine de l'utilisateur.
 
-Le workflow doit encore être exécuté sur GitHub avant de revendiquer sa réussite.
-Les commandes de lint et de test ont été vérifiées localement sur la copie des
-sources ; cette préparation ne constitue pas une exécution hébergée GitHub.
+Lors de la préparation initiale, seules les commandes locales avaient été
+vérifiées. Les exécutions GitHub ont depuis été validées ; consulter le
+[bilan du 15 décembre](validation-ci/bilan-scrum29-2026-12-15.md).
 
 ## Blocage des fusions et suite du ticket
 
-Un workflow rouge ne bloque pas à lui seul toutes les fusions. Il faudra rendre
-le contrôle **Validation CI** obligatoire dans les règles de protection de main,
-après son premier résultat disponible. Cette règle n'est pas configurée par
-l'installateur et sera vérifiée séparément.
+Le contrôle **Validation CI** est obligatoire dans la règle active de main.
+Ce réglage GitHub est distinct du workflow. La PR 29 a démontré qu'un échec
+des tests entraîne l'échec de Validation CI et bloque la fusion.
 
-Le workflow construit les images locales nécessaires à l'intégration, sans les
-publier ni déployer une version en staging.
-Sonar/quality gate, GHCR, staging et rollback restent à réaliser,
-ainsi que les performances coordonnées avec SCRUM-31. SCRUM-29 reste en cours.
+Le pipeline actuel analyse la qualité et construit les images applicatives.
+Après validation d'un push sur main, il publie les images dans GHCR et les
+vérifie. Le timer Ubuntu déploie ensuite la révision validée en staging.
+Un exercice réduit de rollback a été validé. La campagne de performance
+et son rapport final restent à terminer dans SCRUM-31.
 
 Documentation officielle consultée :
 - https://docs.github.com/en/actions/tutorials/build-and-test-code/python
@@ -110,10 +117,12 @@ avant la création de rapports, les logs de l'étape Docker restent la référen
 
 **Validation CI** attend désormais aussi ce job et refuse de réussir si
 l'intégration échoue ou est ignorée. Le blocage effectif de la fusion nécessite
-toujours la règle de protection de main, qui reste à configurer séparément.
+la règle de protection de main, désormais configurée et vérifiée sur la PR 29.
 
 L'essai local du 6 décembre 2026 a réussi : 12 scénarios d'ingestion et 5 tests
 pytest, puis suppression des six conteneurs, quatre volumes et réseau CI.
 Voir `docs/validation-ci/integration-local-2026-12-06.md` pour la preuve résumée.
-L'exécution de cette extension sur GitHub doit encore être vérifiée après push.
-Sonar, publication GHCR, staging, rollback et performances restent à réaliser.
+Cette description conserve les résultats locaux historiques du 6 décembre.
+L'intégration GitHub, Sonar, GHCR et le déploiement staging ont depuis été
+validés. Le bilan daté précise les preuves, les limites du rollback et
+les travaux de performance encore ouverts.

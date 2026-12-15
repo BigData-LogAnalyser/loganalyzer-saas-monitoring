@@ -62,6 +62,8 @@ et des vérifications correspondantes.
 
 ## Documentation
 
+- [Bilan CI/CD et validation en production — 15 décembre 2026](docs/validation-ci/bilan-scrum29-2026-12-15.md)
+
 - [Cadrage du projet](docs/cadrage.md)
 - [Modèle de logs et correspondances ECS](docs/modele-logs.md)
 - [Formats d’import et règles de validation](docs/formats-import.md)
@@ -107,3 +109,5 @@ Le bilan du 9 décembre décrit le correctif de recherche générale, les cinq g
 ## Production locale de démonstration
 
 [Préparer, contrôler et déployer manuellement la version validée en staging](docs/ci-cd.md#production-locale-de-démonstration).
+
+[Repères CI/CD pour la soutenance et la maintenance](docs/ci-cd-soutenance.md)
