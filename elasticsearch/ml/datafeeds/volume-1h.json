@@ -1,0 +1,18 @@
+{
+  "job_id": "loganalyzer-volume-1h-v1",
+  "indices": [
+    "loganalyzer-logs-ml-train-v1",
+    "loganalyzer-logs-ml-validation-v1"
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "exists": {
+            "field": "service.name"
+          }
+        }
+      ]
+    }
+  }
+}

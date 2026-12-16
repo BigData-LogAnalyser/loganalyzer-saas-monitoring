@@ -1,0 +1,32 @@
+{
+  "description": "SCRUM-39 : hausse de durée moyenne, http-latency",
+  "groups": [
+    "loganalyzer",
+    "scrum39",
+    "latency"
+  ],
+  "analysis_config": {
+    "bucket_span": "5m",
+    "detectors": [
+      {
+        "detector_description": "Durée moyenne inhabituellement élevée : http-latency",
+        "function": "high_mean",
+        "field_name": "event.duration",
+        "partition_field_name": "service.name"
+      }
+    ],
+    "influencers": [
+      "service.name"
+    ]
+  },
+  "data_description": {
+    "time_field": "@timestamp",
+    "time_format": "epoch_ms"
+  },
+  "analysis_limits": {
+    "model_memory_limit": "64mb"
+  },
+  "model_plot_config": {
+    "enabled": true
+  }
+}
