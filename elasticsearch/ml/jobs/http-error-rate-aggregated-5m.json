@@ -1,0 +1,32 @@
+{
+  "description": "SCRUM-39 : hausse du taux HTTP 5xx précalculé par service et 5 minutes",
+  "groups": [
+    "loganalyzer",
+    "scrum39",
+    "http-errors"
+  ],
+  "analysis_config": {
+    "bucket_span": "5m",
+    "detectors": [
+      {
+        "detector_description": "Taux HTTP 5xx inhabituellement élevé",
+        "function": "high_mean",
+        "field_name": "http_error_rate",
+        "partition_field_name": "service.name"
+      }
+    ],
+    "influencers": [
+      "service.name"
+    ]
+  },
+  "data_description": {
+    "time_field": "@timestamp",
+    "time_format": "epoch_ms"
+  },
+  "analysis_limits": {
+    "model_memory_limit": "64mb"
+  },
+  "model_plot_config": {
+    "enabled": true
+  }
+}

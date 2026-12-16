@@ -1,0 +1,10 @@
+{
+  "job_id": "loganalyzer-http-error-rate-5m-v2",
+  "indices": [
+    "loganalyzer-ml-http-rates-v2-train",
+    "loganalyzer-ml-http-rates-v2-validation"
+  ],
+  "query": {
+    "match_all": {}
+  }
+}
