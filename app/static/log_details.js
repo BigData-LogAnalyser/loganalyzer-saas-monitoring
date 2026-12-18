@@ -47,6 +47,8 @@
     };
 
     const decisionLabels = {
+      known_topic_only:
+        "Sujet identifié ; la catégorie proposée par le modèle n’a pas été retenue. À vérifier.",
       confirmed_by_explicit_evidence:
         "Résultat confirmé par les informations du log et/ou les règles.",
       suggestion_only:
@@ -76,6 +78,18 @@
 
     const label = (category) => categories[category] || category;
 
+    const topics = {authentication: "Authentification", database: "Base de données",
+      http: "Échange HTTP", business: "Action métier", application: "Application",
+      unknown: "Indéterminé"};
+    const outcomes = {success: "Réussite", failure: "Échec", unknown: "Indéterminé"};
+    add(fields, "Sujet identifié", topics[nlp.evidence?.decision_topic] || nlp.evidence?.decision_topic);
+    add(fields, "Résultat de l’événement", outcomes[nlp.evidence?.decision_outcome] || nlp.evidence?.decision_outcome);
+    const httpStatus = nlp.evidence?.items?.find(
+      (item) => item.source === "http.response.status_code");
+    if (httpStatus) add(fields, "Statut de la réponse HTTP",
+      `${httpStatus.value} — concerne la réponse HTTP, sans confirmer le résultat métier`);
+    const businessAction = nlp.evidence?.items?.find((item) => item.source === "event.action");
+    if (businessAction) add(fields, "Action enregistrée", businessAction.value);
     add(fields, "Proposition du modèle", label(nlp.suggested_category));
     add(fields, "Résultat confirmé", label(nlp.confirmed_category));
 
@@ -99,6 +113,8 @@
           explanations.push(
             "Le message et le résultat enregistré dans le log se contredisent."
           );
+        } else if (reason === "model_topic_conflict") {
+          explanations.push("Le sujet proposé par le modèle ne correspond pas à la famille indiquée dans le log.");
         } else if (reason === "topic_conflict") {
           explanations.push(
             "Le sujet indiqué dans le log et celui reconnu dans le texte ne correspondent pas."

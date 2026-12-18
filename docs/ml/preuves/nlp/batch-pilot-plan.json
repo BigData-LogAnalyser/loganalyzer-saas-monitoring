@@ -1,0 +1,108 @@
+{
+  "environment": "laboratoire-ml",
+  "index": "loganalyzer-logs-ml-test-volume-v1",
+  "created_at": "2026-12-18T23:03:58.023299+00:00",
+  "eligible_at_selection": 56753,
+  "documents": [
+    {
+      "id": "ml-test-volume-v1:52760",
+      "source_sha256": "c46c95c3f3926f8f5ddc7b30faa364065fb7ec073b6d263792cd23f1f6b3de64",
+      "message": "Action task-created effectuée"
+    },
+    {
+      "id": "ml-test-volume-v1:52761",
+      "source_sha256": "d6b3507580aac6a8bb278f67ce92bec7c89cd5de7ce38163cdd3b39a4c709466",
+      "message": "Requête SQL exécutée"
+    },
+    {
+      "id": "ml-test-volume-v1:52762",
+      "source_sha256": "b75e5659603b97fe3662292ec6b2802ea32bdc41a62922f6eac990632a55837e",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52763",
+      "source_sha256": "01576eeade65f05eab0a6b11601480af805de1afe60651f99e82fd58eec547e7",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52764",
+      "source_sha256": "94b47e543cbe7c34f055a7b0c8577954729145dfa70f398f2e36b3f8a6574e72",
+      "message": "Traitement applicatif terminé"
+    },
+    {
+      "id": "ml-test-volume-v1:52765",
+      "source_sha256": "14ad96fc31dc88f6c86bde1e1b1a61d212125bb69a4e8452ce82794be0dbbfff",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52766",
+      "source_sha256": "4c655a28e356f0c16033d0e3ec02a5cb5bd7c0b56f4662d97322045fd542e1a5",
+      "message": "Requête SQL exécutée"
+    },
+    {
+      "id": "ml-test-volume-v1:52767",
+      "source_sha256": "bbbca3cd6bce2a8684b3e328446ce801d8382e50894292eac9086fc4025dd207",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52768",
+      "source_sha256": "65cde20c9aee28160d4c5bd2e0af44e03cda4df7608db14dd5c6c2be6e667dae",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52769",
+      "source_sha256": "e76a0fb4bf4c599bcdee6405cea9318e8cdc94a3c71056952b4b837b7bbec2bc",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52770",
+      "source_sha256": "6509d5261c6b0acf2a0f27ed319413c41aaf046595768d28fbb648e0c9f97963",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52771",
+      "source_sha256": "339e287b9c51c576ad4fa13890eddb564b523e41a321f93704d15ccb6d34cff8",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52772",
+      "source_sha256": "f7697fc285dd1e3f350c6958ac09bf013f0e14452962cc4e3a31e7668fa41dc2",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52773",
+      "source_sha256": "edb88bf4c2dfcbc6dde508cbfb68ff90cf68e79e4860dce4cc8f55bb6eedd27f",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52774",
+      "source_sha256": "e73c3803101077f00101999b9872a93b8b171cd9ab24262eaa2ff9cbd2597b64",
+      "message": "Requête SQL exécutée"
+    },
+    {
+      "id": "ml-test-volume-v1:52775",
+      "source_sha256": "1ae56c5483d92d9608fb409f4916e230b9b9eccb4accc0508e0172eb363aa8e1",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52776",
+      "source_sha256": "d4d3e27058e246f839701e674d7601172a8e0ccb018a238b16c14f2083d55b00",
+      "message": "Requête HTTP traitée"
+    },
+    {
+      "id": "ml-test-volume-v1:52777",
+      "source_sha256": "4f02c65cddca2a857b3b605df8d5d130db1e86edb27bcbab9ce4522e8bc05dcc",
+      "message": "Action project-viewed effectuée"
+    },
+    {
+      "id": "ml-test-volume-v1:52778",
+      "source_sha256": "08c7d7c6734903bd22d7f8a8dcbc76186f5951b36c83b5360febe75caa197279",
+      "message": "Traitement applicatif terminé"
+    },
+    {
+      "id": "ml-test-volume-v1:52779",
+      "source_sha256": "5249de6e58e2f76694134067f2ef1ce2cc1d91558ad9e3f7315ed09fad175897",
+      "message": "Action task-created effectuée"
+    }
+  ]
+}

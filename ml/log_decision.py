@@ -37,6 +37,10 @@ def analyze_log(document, model_category=None, rejection_reason=None):
         topic = "http"
     elif dataset == "saas.database":
         topic = "database"
+    elif dataset == "saas.business":
+        topic = "business"
+    elif dataset == "saas.application":
+        topic = "application"
     else:
         topic = "unknown"
 
@@ -52,12 +56,21 @@ def analyze_log(document, model_category=None, rejection_reason=None):
         "http_status_class": None,
     }
 
+    # SCRUM39_STRUCTURED_TOPICS_V1
+    if topic != "unknown" and isinstance(dataset, str):
+        result["evidence"].append({"source": "event.dataset", "value": dataset})
+    if topic == "business" and isinstance(event.get("action"), str):
+        result["evidence"].append({"source": "event.action", "value": event["action"]})
+
     # Un statut HTTP renseigne sur la réponse HTTP, pas sur toute
     # l'opération métier décrite par le message.
     status = response.get("status_code")
     if type(status) is int and 100 <= status <= 599:
         result["http_status_code"] = status
         result["http_status_class"] = f"{status // 100}xx"
+        result["evidence"].append({
+            "source": "http.response.status_code", "value": status, "scope": "http_response"
+        })
 
     structured_outcome = event.get("outcome")
     if structured_outcome in {"success", "failure"}:
@@ -74,7 +87,7 @@ def analyze_log(document, model_category=None, rejection_reason=None):
     # Une décision textuelle explicite peut identifier l'authentification.
     # Une simple prédiction auth_success du ML ne suffit pas.
     if auth["outcome"] in {"success", "failure"}:
-        if topic not in {"unknown", "authentication"}:
+        if topic not in {"unknown", "authentication", "application"}:
             result["reasons"].append("topic_conflict")
         else:
             result["topic"] = "authentication"
@@ -111,8 +124,24 @@ def analyze_log(document, model_category=None, rejection_reason=None):
         result["decision"] = "confirmed_by_explicit_evidence"
         return result
 
+    model_topic = None
+    for prefix, family in (("auth_", "authentication"), ("sql_", "database"),
+                           ("report_", "business")):
+        if isinstance(model_category, str) and model_category.startswith(prefix):
+            model_topic = family
+            break
+    if (model_topic is not None
+        and result["topic"] in {"authentication", "database", "business", "http"}
+        and model_topic != result["topic"]):
+        result["reasons"].append("model_topic_conflict")
+        if not rejection_reason:
+            result["decision"] = "review_required"
+            return result
+
     if rejection_reason:
-        result["decision"] = "unknown_candidate"
+        result["decision"] = (
+            "known_topic_only" if result["topic"] != "unknown" else "unknown_candidate"
+        )
         result["reasons"].append(rejection_reason)
     elif model_category:
         result["decision"] = "suggestion_only"
