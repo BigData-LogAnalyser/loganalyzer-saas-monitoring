@@ -1,0 +1,16 @@
+{
+  "policy": {
+    "similarity_threshold": 0.7,
+    "topic_margin_threshold": 0.0,
+    "result_margin_threshold": 0.2,
+    "known_correct_accepted": 22,
+    "known_wrong_accepted": 0,
+    "known_rejected": 8,
+    "unknown_accepted": 0,
+    "unknown_rejected": 12,
+    "balanced_development_score": 0.8666666666666667
+  },
+  "classifier_sha256": "f810139ce2fe8356cea47350bc249552905fa5e15373c1cb47f955b8c1ace71d",
+  "calibration_sha256": "eb19c486623b8f857fd4c5a648b2a6c6bf423948a5f2e287092582b53600584c",
+  "test_script_sha256": "6f6272e4a95585fc6c202a87e3d7cc41f1da9a35606211c32db4b4e805f9e95b"
+}

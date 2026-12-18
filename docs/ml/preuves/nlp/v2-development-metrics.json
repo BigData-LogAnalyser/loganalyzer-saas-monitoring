@@ -1,0 +1,312 @@
+{
+  "created_at": "2026-12-18T20:07:25.976090+00:00",
+  "purpose": "development_validation",
+  "candidate_policy": {
+    "similarity_threshold": 0.7,
+    "margin_threshold": 0.0,
+    "known_correct": 9,
+    "known_wrong_accepted": 1,
+    "known_rejected": 2,
+    "unknown_accepted": 1,
+    "balanced_development_score": 0.825
+  },
+  "measurements": [
+    {
+      "similarity_threshold": 0.0,
+      "margin_threshold": 0.0,
+      "known_correct": 10,
+      "known_wrong_accepted": 1,
+      "known_rejected": 1,
+      "unknown_accepted": 9,
+      "balanced_development_score": 0.4666666666666667
+    },
+    {
+      "similarity_threshold": 0.0,
+      "margin_threshold": 0.02,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 9,
+      "balanced_development_score": 0.4666666666666667
+    },
+    {
+      "similarity_threshold": 0.0,
+      "margin_threshold": 0.05,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 7,
+      "balanced_development_score": 0.5666666666666667
+    },
+    {
+      "similarity_threshold": 0.0,
+      "margin_threshold": 0.1,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.6166666666666667
+    },
+    {
+      "similarity_threshold": 0.0,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "balanced_development_score": 0.725
+    },
+    {
+      "similarity_threshold": 0.3,
+      "margin_threshold": 0.0,
+      "known_correct": 10,
+      "known_wrong_accepted": 1,
+      "known_rejected": 1,
+      "unknown_accepted": 9,
+      "balanced_development_score": 0.4666666666666667
+    },
+    {
+      "similarity_threshold": 0.3,
+      "margin_threshold": 0.02,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 9,
+      "balanced_development_score": 0.4666666666666667
+    },
+    {
+      "similarity_threshold": 0.3,
+      "margin_threshold": 0.05,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 7,
+      "balanced_development_score": 0.5666666666666667
+    },
+    {
+      "similarity_threshold": 0.3,
+      "margin_threshold": 0.1,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.6166666666666667
+    },
+    {
+      "similarity_threshold": 0.3,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "balanced_development_score": 0.725
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.0,
+      "known_correct": 10,
+      "known_wrong_accepted": 1,
+      "known_rejected": 1,
+      "unknown_accepted": 8,
+      "balanced_development_score": 0.5166666666666667
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.02,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 8,
+      "balanced_development_score": 0.5166666666666667
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.05,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 7,
+      "balanced_development_score": 0.5666666666666667
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.1,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.6166666666666667
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "balanced_development_score": 0.725
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.0,
+      "known_correct": 10,
+      "known_wrong_accepted": 1,
+      "known_rejected": 1,
+      "unknown_accepted": 7,
+      "balanced_development_score": 0.5666666666666667
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.02,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 7,
+      "balanced_development_score": 0.5666666666666667
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.05,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.6166666666666667
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.1,
+      "known_correct": 10,
+      "known_wrong_accepted": 0,
+      "known_rejected": 2,
+      "unknown_accepted": 5,
+      "balanced_development_score": 0.6666666666666667
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "balanced_development_score": 0.725
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.0,
+      "known_correct": 9,
+      "known_wrong_accepted": 1,
+      "known_rejected": 2,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.575
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.02,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.575
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.05,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 6,
+      "balanced_development_score": 0.575
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.1,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 5,
+      "balanced_development_score": 0.625
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "balanced_development_score": 0.725
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.0,
+      "known_correct": 9,
+      "known_wrong_accepted": 1,
+      "known_rejected": 2,
+      "unknown_accepted": 1,
+      "balanced_development_score": 0.825
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.02,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 1,
+      "balanced_development_score": 0.825
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.05,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 1,
+      "balanced_development_score": 0.825
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.1,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 1,
+      "balanced_development_score": 0.825
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.2,
+      "known_correct": 9,
+      "known_wrong_accepted": 0,
+      "known_rejected": 3,
+      "unknown_accepted": 1,
+      "balanced_development_score": 0.825
+    }
+  ],
+  "corpus_sha256": {
+    "train-truth.jsonl": "cd9d69a9a2cbf4af398963424424322d5b7ffb7d73295e37a3bbf9a64a25ba78",
+    "train.jsonl": "d4341363a377d949faf6d0c23b3a69c1b5f0d6b92c114167247e4e6ead3f17c8",
+    "validation-truth.jsonl": "bbb0d1ff13a92657a5195b6f88fd6d6c0cdd4a2f676e924afe58541d7cde14a0",
+    "validation.jsonl": "a923bc65d4a5be7e5c6f4e54fecbd1ad6b1b95054e25fbb24b5c117745b6c35f"
+  },
+  "normalization_sha256": "74856bcadc11bb6646a4e06d5f05f5e4510c82b1c5f8757d39f9ad34e3890a90",
+  "script_sha256": "2436b848b3c302b724b24ab756427604d57343bb01bdb7f6ccdb174832706fa4",
+  "encoder_files_sha256": {
+    "1_Pooling/config.json": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710",
+    "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23",
+    "config.json": "b0619732342ea95512d1a73a76198ce0da9d6e3194f5394e7dc0d3ebe25e6315",
+    "config_sentence_transformers.json": "2957b40d1eab0a14293127a5ac805b85d4287d97d2343e4e3cf141a7804fd5fa",
+    "model.safetensors": "7f4f89d628f87ade0e0b57c40affb6402cd77abc8110584d8d35dc86da514ee8",
+    "modules.json": "e4068aab8a95663636c4c28044a95eafdb6492387397ec8283d8f8b31078d645",
+    "sentence_bert_config.json": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8",
+    "tokenizer.json": "cad551d5600a84242d0973327029452a1e3672ba6313c2a3c3d69c4310e12719",
+    "tokenizer_config.json": "52202d0e04ff99028314e47c17f34b434d464d5329439874caedaefa9408e047"
+  },
+  "limitations": [
+    "36 formulations synthétiques d'apprentissage.",
+    "Paramètres de rejet sélectionnés sur 22 exemples de développement.",
+    "Les écarts de scores ne sont pas des probabilités de justesse.",
+    "Aucun résultat de test final indépendant.",
+    "Les propositions ML ne sont pas des catégories confirmées.",
+    "Les preuves structurées restent gérées par log_decision.py."
+  ]
+}

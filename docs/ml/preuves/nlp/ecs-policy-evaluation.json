@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-18T20:03:37.034984+00:00",
+  "cases": 12,
+  "matching_expected_behavior": 12,
+  "confirmed_categories": 4,
+  "without_confirmed_category": 8,
+  "scope": "Vérification fonctionnelle synthétique de la politique ECS",
+  "limitations": [
+    "Les attentes vérifient le contrat de décision.",
+    "Ce résultat ne mesure pas une performance générale du NLP.",
+    "Le rejet d'un exemple est simulé, pas calculé par un détecteur.",
+    "La couverture des catégories reste partielle."
+  ]
+}

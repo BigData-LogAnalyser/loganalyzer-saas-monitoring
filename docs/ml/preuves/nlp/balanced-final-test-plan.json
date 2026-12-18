@@ -1,0 +1,212 @@
+[
+  {
+    "category": "auth_success",
+    "message": "Les identifiants sont corrects, l'utilisateur entre dans son espace",
+    "known": true
+  },
+  {
+    "category": "auth_success",
+    "message": "La tentative d'authentification aboutit à une session active",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "Le mot de passe incorrect empêche l'utilisateur de se connecter",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "La tentative d'authentification est rejetée et aucune session n'est créée",
+    "known": true
+  },
+  {
+    "category": "notification_success",
+    "message": "Le service confirme que la notification a atteint son destinataire",
+    "known": true
+  },
+  {
+    "category": "notification_success",
+    "message": "La remise de la notification est achevée avec succès",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "La remise de la notification est impossible en raison d'une erreur",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "Le service d'envoi a échoué à transmettre la notification",
+    "known": true
+  },
+  {
+    "category": "notification_pending",
+    "message": "La notification reste en file avant sa transmission",
+    "known": true
+  },
+  {
+    "category": "notification_pending",
+    "message": "Le message de notification est conservé jusqu'à son envoi programmé",
+    "known": true
+  },
+  {
+    "category": "sql_normal",
+    "message": "Le délai mesuré pour la lecture SQL reste conforme à la référence",
+    "known": true
+  },
+  {
+    "category": "sql_normal",
+    "message": "La requête de base de données s'exécute avec une latence normale",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "La latence mesurée pour la lecture SQL excède fortement la référence",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "La requête de base de données prend un temps anormalement long",
+    "known": true
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "La requête de base de données est interrompue à la demande du client",
+    "known": true
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "Le demandeur annule volontairement l'opération SQL en cours",
+    "known": true
+  },
+  {
+    "category": "sql_failure",
+    "message": "Une erreur de syntaxe provoque l'échec de l'opération SQL",
+    "known": true
+  },
+  {
+    "category": "sql_failure",
+    "message": "Le serveur de base de données ne parvient pas à traiter la requête",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "La préparation du rapport est achevée, son fichier peut être récupéré",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport finalisé est accessible dans l'espace de téléchargement",
+    "known": true
+  },
+  {
+    "category": "report_pending",
+    "message": "Le service travaille encore à la production du rapport",
+    "known": true
+  },
+  {
+    "category": "report_pending",
+    "message": "Le fichier du rapport n'est pas finalisé car sa génération continue",
+    "known": true
+  },
+  {
+    "category": "report_failure",
+    "message": "La production du rapport ne peut pas aboutir à cause d'une erreur",
+    "known": true
+  },
+  {
+    "category": "report_failure",
+    "message": "Le service a rencontré un échec pendant la génération du document de rapport",
+    "known": true
+  },
+  {
+    "category": "connector_success",
+    "message": "Le connecteur échange normalement avec le serveur distant",
+    "known": true
+  },
+  {
+    "category": "connector_success",
+    "message": "La liaison externe du connecteur a été établie avec succès",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Le connecteur effectuera un autre essai pour joindre le serveur",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une tentative supplémentaire de communication externe est planifiée",
+    "known": true
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Un administrateur a coupé volontairement la liaison du connecteur",
+    "known": true
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Les échanges externes du connecteur sont désactivés par configuration",
+    "known": true
+  },
+  {
+    "category": "cache_eviction",
+    "message": "Le cache a évincé plusieurs entrées anciennes",
+    "known": false
+  },
+  {
+    "category": "cache_warmup",
+    "message": "Le préchargement du cache est en cours",
+    "known": false
+  },
+  {
+    "category": "replication_lag",
+    "message": "Le réplica présente un retard de synchronisation",
+    "known": false
+  },
+  {
+    "category": "replication_success",
+    "message": "La réplication des données est terminée",
+    "known": false
+  },
+  {
+    "category": "deployment_rollback",
+    "message": "Le déploiement a été annulé au profit de la version précédente",
+    "known": false
+  },
+  {
+    "category": "key_rotation",
+    "message": "La clé de chiffrement vient d'être renouvelée",
+    "known": false
+  },
+  {
+    "category": "dns_changed",
+    "message": "L'adresse DNS du service a été modifiée",
+    "known": false
+  },
+  {
+    "category": "resource_scaled",
+    "message": "Le nombre d'instances du service a été augmenté",
+    "known": false
+  },
+  {
+    "category": "notification_read",
+    "message": "Le destinataire a ouvert et lu la notification",
+    "known": false
+  },
+  {
+    "category": "report_shared",
+    "message": "Le propriétaire a partagé son rapport avec un collègue",
+    "known": false
+  },
+  {
+    "category": "sql_plan",
+    "message": "Le plan d'exécution SQL a été affiché sans exécuter la requête",
+    "known": false
+  },
+  {
+    "category": "connector_configured",
+    "message": "L'adresse cible du connecteur a été reconfigurée",
+    "known": false
+  }
+]

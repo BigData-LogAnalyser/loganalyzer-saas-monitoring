@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-18T19:41:24.132911+00:00",
+  "known_messages": {
+    "known_seen": {
+      "total": 120,
+      "correct_before": 120,
+      "correct_after": 120,
+      "abstentions": 0,
+      "corrected": 0,
+      "regressions": 0
+    },
+    "known_unseen": {
+      "total": 60,
+      "correct_before": 50,
+      "correct_after": 60,
+      "abstentions": 0,
+      "corrected": 10,
+      "regressions": 0
+    }
+  },
+  "new_messages": 40,
+  "new_rejected_or_undetermined": 20,
+  "scope": "Diagnostic sur des résultats déjà examinés",
+  "limitation": "Les règles ont été développées après examen des erreurs. Un nouveau test indépendant est nécessaire."
+}

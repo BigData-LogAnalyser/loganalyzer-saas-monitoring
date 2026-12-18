@@ -1,0 +1,324 @@
+[
+  {
+    "message": "L'identité a été vérifiée et la connexion est accordée",
+    "expected": {
+      "source_line": 1,
+      "category": "auth_success",
+      "topic": "authentication",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "success",
+    "proposed_category": "auth_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "L'identité n'a pas été validée et la connexion est rejetée",
+    "expected": {
+      "source_line": 2,
+      "category": "auth_failure",
+      "topic": "authentication",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La distribution de la notification est confirmée",
+    "expected": {
+      "source_line": 3,
+      "category": "notification_success",
+      "topic": "notification",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "pending",
+    "proposed_category": "notification_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "Une erreur a empêché la distribution de la notification",
+    "expected": {
+      "source_line": 4,
+      "category": "notification_failure",
+      "topic": "notification",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La notification attend son tour dans la file d'envoi",
+    "expected": {
+      "source_line": 5,
+      "category": "notification_pending",
+      "topic": "notification",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "pending",
+    "proposed_category": "notification_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "Le traitement SQL respecte le temps de réponse habituel",
+    "expected": {
+      "source_line": 6,
+      "category": "sql_normal",
+      "topic": "database",
+      "result": "normal",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": "slow"
+  },
+  {
+    "message": "Le traitement SQL dépasse le temps de réponse habituel",
+    "expected": {
+      "source_line": 7,
+      "category": "sql_slow",
+      "topic": "database",
+      "result": "slow",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": "slow"
+  },
+  {
+    "message": "Le traitement SQL a été stoppé volontairement",
+    "expected": {
+      "source_line": 8,
+      "category": "sql_cancelled",
+      "topic": "database",
+      "result": "cancelled",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "cancelled",
+    "proposed_category": "sql_cancelled",
+    "diagnostic_result_given_expected_topic": "cancelled"
+  },
+  {
+    "message": "Le traitement SQL s'est terminé sur une erreur",
+    "expected": {
+      "source_line": 9,
+      "category": "sql_failure",
+      "topic": "database",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": "slow"
+  },
+  {
+    "message": "Le document demandé peut maintenant être consulté",
+    "expected": {
+      "source_line": 10,
+      "category": "report_ready",
+      "topic": "report",
+      "result": "ready",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "diagnostic_result_given_expected_topic": "ready"
+  },
+  {
+    "message": "La fabrication du document demandé continue",
+    "expected": {
+      "source_line": 11,
+      "category": "report_pending",
+      "topic": "report",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "diagnostic_result_given_expected_topic": "ready"
+  },
+  {
+    "message": "La fabrication du document demandé a rencontré un échec",
+    "expected": {
+      "source_line": 12,
+      "category": "report_failure",
+      "topic": "report",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La communication avec le service distant fonctionne",
+    "expected": {
+      "source_line": 13,
+      "category": "connector_success",
+      "topic": "connector",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": "retry"
+  },
+  {
+    "message": "La communication distante nécessite un nouvel essai",
+    "expected": {
+      "source_line": 14,
+      "category": "connector_retry",
+      "topic": "connector",
+      "result": "retry",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": "retry"
+  },
+  {
+    "message": "La communication distante est volontairement désactivée",
+    "expected": {
+      "source_line": 15,
+      "category": "connector_disabled",
+      "topic": "connector",
+      "result": "disabled",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "diagnostic_result_given_expected_topic": "disabled"
+  },
+  {
+    "message": "Le paiement bancaire a échoué",
+    "expected": {
+      "source_line": 16,
+      "category": "payment_failure",
+      "topic": "payment",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Le paiement bancaire a été accepté",
+    "expected": {
+      "source_line": 17,
+      "category": "payment_success",
+      "topic": "payment",
+      "result": "success",
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "success",
+    "proposed_category": "auth_success",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "L'archivage du dossier attend son démarrage",
+    "expected": {
+      "source_line": 18,
+      "category": "archive_pending",
+      "topic": "archive",
+      "result": "pending",
+      "known_type": false
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La création de l'archive a échoué",
+    "expected": {
+      "source_line": 19,
+      "category": "archive_failure",
+      "topic": "archive",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La résolution DNS du serveur est impossible",
+    "expected": {
+      "source_line": 20,
+      "category": "dns_failure",
+      "topic": "network",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Le processeur reste saturé",
+    "expected": {
+      "source_line": 21,
+      "category": "cpu_overload",
+      "topic": "resources",
+      "result": "overloaded",
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Une erreur matérielle affecte le disque",
+    "expected": {
+      "source_line": 22,
+      "category": "disk_failure",
+      "topic": "storage",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La configuration du service a été remplacée",
+    "expected": {
+      "source_line": 23,
+      "category": "configuration_changed",
+      "topic": "configuration",
+      "result": "changed",
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "disabled",
+    "proposed_category": "connector_disabled",
+    "diagnostic_result_given_expected_topic": null
+  }
+]

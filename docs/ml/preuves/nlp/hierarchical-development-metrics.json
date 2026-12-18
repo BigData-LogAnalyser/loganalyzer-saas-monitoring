@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-18T20:19:48.702820+00:00",
+  "training_distinct_forms": 87,
+  "training_sources_sha256": {
+    "nlp-v1/train.jsonl": "22d43d46df46f47e8ae1b11b61ff5371a48762a3ed6cbe5bc8c87f7d86a80205",
+    "nlp-v1/train-truth.jsonl": "73ab12d0df49889ffa32ca38630cbca7d1e83a33876dc65963246dbbcc3ba55e",
+    "nlp-v2/train.jsonl": "d4341363a377d949faf6d0c23b3a69c1b5f0d6b92c114167247e4e6ead3f17c8",
+    "nlp-v2/train-truth.jsonl": "cd9d69a9a2cbf4af398963424424322d5b7ffb7d73295e37a3bbf9a64a25ba78",
+    "nlp-v3/train.jsonl": "1e7ebdf0d8a03b300724ea00348f34558443a058b67e9c7515b45863001c8321",
+    "nlp-v3/train-truth.jsonl": "a1a455d49cc197a9f526e690852d6739d25e8f3be43c722b190d20f011437507"
+  },
+  "excluded_validation_overlap": 0,
+  "by_topic": {
+    "authentication": {
+      "total": 2,
+      "topic_correct": 2,
+      "category_correct": 2,
+      "result_correct_with_expected_topic": 2
+    },
+    "notification": {
+      "total": 3,
+      "topic_correct": 3,
+      "category_correct": 2,
+      "result_correct_with_expected_topic": 2
+    },
+    "database": {
+      "total": 4,
+      "topic_correct": 4,
+      "category_correct": 2,
+      "result_correct_with_expected_topic": 2
+    },
+    "report": {
+      "total": 3,
+      "topic_correct": 3,
+      "category_correct": 2,
+      "result_correct_with_expected_topic": 2
+    },
+    "connector": {
+      "total": 3,
+      "topic_correct": 2,
+      "category_correct": 1,
+      "result_correct_with_expected_topic": 2
+    }
+  },
+  "known_correct": 9,
+  "known_total": 15,
+  "normalization_sha256": "74856bcadc11bb6646a4e06d5f05f5e4510c82b1c5f8757d39f9ad34e3890a90",
+  "script_sha256": "5c56d1bbf4ac2716b8012b5b431aa7639f632200e9253143a9054090426dc1e7",
+  "limitations": [
+    "Validation de développement déjà examinée.",
+    "Fusion de corpus synthétiques, pas de données réelles.",
+    "L'effet de la fusion et celui de l'architecture ne sont pas isolés.",
+    "Aucun rejet des inconnus validé par cette expérience.",
+    "Les sorties restent des propositions ML."
+  ]
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "category": "auth_success",
+    "message": "La connexion de cet utilisateur a été autorisée",
+    "known": true,
+    "predicted_category": "auth_success",
+    "similarity": 0.6762130260467529,
+    "classification_margin": 0.024465247988700867
+  },
+  {
+    "category": "auth_success",
+    "message": "Ouverture de session réussie",
+    "known": true,
+    "predicted_category": "sql_slow",
+    "similarity": 0.4760054647922516,
+    "classification_margin": 0.01262696087360382
+  },
+  {
+    "category": "auth_failure",
+    "message": "La connexion de cet utilisateur a été refusée",
+    "known": true,
+    "predicted_category": "auth_failure",
+    "similarity": 0.7391582727432251,
+    "classification_margin": 0.04689502716064453
+  },
+  {
+    "category": "auth_failure",
+    "message": "Authentification impossible avec ces identifiants",
+    "known": true,
+    "predicted_category": "notification_failure",
+    "similarity": 0.4187694787979126,
+    "classification_margin": 0.010373681783676147
+  },
+  {
+    "category": "notification_failure",
+    "message": "La notification n'est pas parvenue à son destinataire",
+    "known": true,
+    "predicted_category": "notification_failure",
+    "similarity": 0.5928245186805725,
+    "classification_margin": 0.11605575680732727
+  },
+  {
+    "category": "notification_failure",
+    "message": "Une erreur empêche l'envoi de la notification",
+    "known": true,
+    "predicted_category": "notification_failure",
+    "similarity": 0.5741100311279297,
+    "classification_margin": 0.12093356251716614
+  },
+  {
+    "category": "sql_slow",
+    "message": "Le traitement SQL list_tasks présente une lenteur",
+    "known": true,
+    "predicted_category": "sql_slow",
+    "similarity": 0.6953611373901367,
+    "classification_margin": 0.2623852491378784
+  },
+  {
+    "category": "sql_slow",
+    "message": "Temps d'exécution excessif pour la requête SQL",
+    "known": true,
+    "predicted_category": "sql_slow",
+    "similarity": 0.7963196039199829,
+    "classification_margin": 0.26532432436943054
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport généré est maintenant disponible",
+    "known": true,
+    "predicted_category": "report_ready",
+    "similarity": 0.34022533893585205,
+    "classification_margin": 0.028346285223960876
+  },
+  {
+    "category": "report_ready",
+    "message": "La préparation du rapport est terminée",
+    "known": true,
+    "predicted_category": "sql_slow",
+    "similarity": 0.27550771832466125,
+    "classification_margin": 0.03833702206611633
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une tentative supplémentaire vers le connecteur est nécessaire",
+    "known": true,
+    "predicted_category": "connector_retry",
+    "similarity": 0.34322303533554077,
+    "classification_margin": 0.052086248993873596
+  },
+  {
+    "category": "connector_retry",
+    "message": "Recommencer la connexion au service externe",
+    "known": true,
+    "predicted_category": "connector_retry",
+    "similarity": 0.6873027086257935,
+    "classification_margin": 0.09919336438179016
+  },
+  {
+    "category": "backup_failure",
+    "message": "La sauvegarde nocturne a échoué",
+    "known": false,
+    "predicted_category": "sql_slow",
+    "similarity": 0.14241516590118408,
+    "classification_margin": 0.009989067912101746
+  },
+  {
+    "category": "backup_success",
+    "message": "La sauvegarde nocturne est terminée avec succès",
+    "known": false,
+    "predicted_category": "sql_slow",
+    "similarity": 0.125441312789917,
+    "classification_margin": 0.05569654703140259
+  },
+  {
+    "category": "deployment_failure",
+    "message": "Le déploiement de la nouvelle version est bloqué",
+    "known": false,
+    "predicted_category": "notification_failure",
+    "similarity": 0.17294788360595703,
+    "classification_margin": 0.0006107985973358154
+  },
+  {
+    "category": "deployment_success",
+    "message": "La nouvelle version a été déployée avec succès",
+    "known": false,
+    "predicted_category": "sql_slow",
+    "similarity": 0.200618177652359,
+    "classification_margin": 0.0005180388689041138
+  },
+  {
+    "category": "account_locked",
+    "message": "Le compte utilisateur est verrouillé par un administrateur",
+    "known": false,
+    "predicted_category": "auth_failure",
+    "similarity": 0.618838906288147,
+    "classification_margin": 0.012609615921974182
+  },
+  {
+    "category": "session_expired",
+    "message": "La session utilisateur a expiré après inactivité",
+    "known": false,
+    "predicted_category": "auth_success",
+    "similarity": 0.541438639163971,
+    "classification_margin": 0.0027379393577575684
+  },
+  {
+    "category": "notification_pending",
+    "message": "La notification attend encore son heure d'envoi",
+    "known": false,
+    "predicted_category": "notification_failure",
+    "similarity": 0.38607388734817505,
+    "classification_margin": 0.06578312814235687
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "La requête SQL a été annulée avant son exécution",
+    "known": false,
+    "predicted_category": "sql_slow",
+    "similarity": 0.4247496426105499,
+    "classification_margin": 0.11735816299915314
+  }
+]

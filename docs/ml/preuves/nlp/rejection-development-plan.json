@@ -1,0 +1,102 @@
+[
+  {
+    "category": "auth_success",
+    "message": "La connexion de cet utilisateur a été autorisée",
+    "known": true
+  },
+  {
+    "category": "auth_success",
+    "message": "Ouverture de session réussie",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "La connexion de cet utilisateur a été refusée",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "Authentification impossible avec ces identifiants",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "La notification n'est pas parvenue à son destinataire",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "Une erreur empêche l'envoi de la notification",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "Le traitement SQL list_tasks présente une lenteur",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "Temps d'exécution excessif pour la requête SQL",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport généré est maintenant disponible",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "La préparation du rapport est terminée",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une tentative supplémentaire vers le connecteur est nécessaire",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Recommencer la connexion au service externe",
+    "known": true
+  },
+  {
+    "category": "backup_failure",
+    "message": "La sauvegarde nocturne a échoué",
+    "known": false
+  },
+  {
+    "category": "backup_success",
+    "message": "La sauvegarde nocturne est terminée avec succès",
+    "known": false
+  },
+  {
+    "category": "deployment_failure",
+    "message": "Le déploiement de la nouvelle version est bloqué",
+    "known": false
+  },
+  {
+    "category": "deployment_success",
+    "message": "La nouvelle version a été déployée avec succès",
+    "known": false
+  },
+  {
+    "category": "account_locked",
+    "message": "Le compte utilisateur est verrouillé par un administrateur",
+    "known": false
+  },
+  {
+    "category": "session_expired",
+    "message": "La session utilisateur a expiré après inactivité",
+    "known": false
+  },
+  {
+    "category": "notification_pending",
+    "message": "La notification attend encore son heure d'envoi",
+    "known": false
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "La requête SQL a été annulée avant son exécution",
+    "known": false
+  }
+]
