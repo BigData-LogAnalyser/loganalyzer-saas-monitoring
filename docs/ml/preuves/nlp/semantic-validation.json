@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-12-18T11:43:05.090436+00:00",
+  "pretrained_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "encoder_fine_tuned": false,
+  "encoder_files_sha256": {
+    "1_Pooling/config.json": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710",
+    "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23",
+    "config.json": "b0619732342ea95512d1a73a76198ce0da9d6e3194f5394e7dc0d3ebe25e6315",
+    "config_sentence_transformers.json": "2957b40d1eab0a14293127a5ac805b85d4287d97d2343e4e3cf141a7804fd5fa",
+    "model.safetensors": "7f4f89d628f87ade0e0b57c40affb6402cd77abc8110584d8d35dc86da514ee8",
+    "modules.json": "e4068aab8a95663636c4c28044a95eafdb6492387397ec8283d8f8b31078d645",
+    "sentence_bert_config.json": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8",
+    "tokenizer.json": "cad551d5600a84242d0973327029452a1e3672ba6313c2a3c3d69c4310e12719",
+    "tokenizer_config.json": "52202d0e04ff99028314e47c17f34b434d464d5329439874caedaefa9408e047"
+  },
+  "training_sha256": "22d43d46df46f47e8ae1b11b61ff5371a48762a3ed6cbe5bc8c87f7d86a80205",
+  "validation_sha256": "5a177bc552ad1dba6449b38ab6dda3ea0338a4d93b373420792fd25f60620a35",
+  "truth_sha256": "2344a591dd190046ea2facd5877d53b4c09721dbfba61877d6705113939473ee",
+  "normalization_sha256": "74856bcadc11bb6646a4e06d5f05f5e4510c82b1c5f8757d39f9ad34e3890a90",
+  "script_sha256": "fa7574c3774de4fb9f64910feae998aa7db9adbb23f008f571923f4640f0ce84",
+  "reference_count": 12,
+  "selection_data": "validation",
+  "selected_policy": {
+    "threshold": 0.4,
+    "correct_new": 40,
+    "false_alerts": 0,
+    "missed_new": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "all_thresholds": [
+    {
+      "threshold": 0.4,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.85,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "correct_new": 40,
+      "false_alerts": 0,
+      "missed_new": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ],
+  "limitation": "Cette validation ne mesure pas la reconnaissance des reformulations inédites de types connus."
+}

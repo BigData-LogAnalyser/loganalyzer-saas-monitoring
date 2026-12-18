@@ -1,0 +1,122 @@
+[
+  {
+    "category": "auth_success",
+    "message": "Authentification validée pour utilisateur=alice",
+    "known": true
+  },
+  {
+    "category": "auth_success",
+    "message": "L'utilisateur a réussi à se connecter",
+    "known": true
+  },
+  {
+    "category": "auth_success",
+    "message": "Connexion autorisée, une session a été créée",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "Authentification rejetée pour utilisateur=bob",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "L'utilisateur ne parvient pas à ouvrir sa session",
+    "known": true
+  },
+  {
+    "category": "auth_failure",
+    "message": "Accès interdit : identifiants de connexion incorrects",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "La notification destinée à client@example.org n'a pas pu être envoyée",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "Impossible de transmettre le message au destinataire",
+    "known": true
+  },
+  {
+    "category": "notification_failure",
+    "message": "La livraison de la notification a échoué",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "L'exécution de list_tasks dans la base SQL prend trop de temps",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "La requête SQL list_tasks dépasse la durée habituelle",
+    "known": true
+  },
+  {
+    "category": "sql_slow",
+    "message": "Lecture SQL list_tasks anormalement longue : 2800 ms",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport est prêt pour utilisateur=carol",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "Le document de rapport a été généré et peut être téléchargé",
+    "known": true
+  },
+  {
+    "category": "report_ready",
+    "message": "Création du rapport achevée, résultat disponible",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Il faut retenter la connexion au connecteur distant",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une nouvelle connexion au service externe sera tentée",
+    "known": true
+  },
+  {
+    "category": "connector_retry",
+    "message": "Réessayer de joindre le connecteur après cet échec",
+    "known": true
+  },
+  {
+    "category": "report_failure",
+    "message": "La génération du rapport a échoué définitivement",
+    "known": false
+  },
+  {
+    "category": "notification_success",
+    "message": "La notification a été livrée avec succès au destinataire",
+    "known": false
+  },
+  {
+    "category": "sql_success",
+    "message": "La requête SQL list_tasks s'est terminée rapidement",
+    "known": false
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Le connecteur externe est désactivé définitivement",
+    "known": false
+  },
+  {
+    "category": "memory_exhausted",
+    "message": "Allocation impossible : mémoire disponible épuisée",
+    "known": false
+  },
+  {
+    "category": "data_corruption",
+    "message": "Le fichier importé est corrompu, contrôle d'intégrité invalide",
+    "known": false
+  }
+]

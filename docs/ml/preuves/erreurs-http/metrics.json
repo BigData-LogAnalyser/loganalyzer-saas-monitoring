@@ -1,0 +1,104 @@
+[
+  {
+    "policy": "score seul",
+    "correct": 22,
+    "missed": 14,
+    "outside_incidents": 15,
+    "precision": 0.5945945945945946,
+    "global_recall": 0.6111111111111112,
+    "sufficient_traffic_expected": 26,
+    "sufficient_traffic_flagged": 12,
+    "traffic_control_flags": 0,
+    "details": [
+      {
+        "incident": "test-http-errors-day",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 3,
+        "first_flag_bucket_delay_minutes": 20.0
+      },
+      {
+        "incident": "test-http-errors-medium",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 7,
+        "first_flag_bucket_delay_minutes": 25.0
+      },
+      {
+        "incident": "test-http-errors-night",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 2,
+        "flagged_intervals": 12,
+        "first_flag_bucket_delay_minutes": 0.0
+      }
+    ]
+  },
+  {
+    "policy": "score et bornes",
+    "correct": 21,
+    "missed": 15,
+    "outside_incidents": 4,
+    "precision": 0.84,
+    "global_recall": 0.5833333333333334,
+    "sufficient_traffic_expected": 26,
+    "sufficient_traffic_flagged": 11,
+    "traffic_control_flags": 0,
+    "details": [
+      {
+        "incident": "test-http-errors-day",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 3,
+        "first_flag_bucket_delay_minutes": 20.0
+      },
+      {
+        "incident": "test-http-errors-medium",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 6,
+        "first_flag_bucket_delay_minutes": 25.0
+      },
+      {
+        "incident": "test-http-errors-night",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 2,
+        "flagged_intervals": 12,
+        "first_flag_bucket_delay_minutes": 0.0
+      }
+    ]
+  },
+  {
+    "policy": "politique complète",
+    "correct": 11,
+    "missed": 25,
+    "outside_incidents": 0,
+    "precision": 1.0,
+    "global_recall": 0.3055555555555556,
+    "sufficient_traffic_expected": 26,
+    "sufficient_traffic_flagged": 11,
+    "traffic_control_flags": 0,
+    "details": [
+      {
+        "incident": "test-http-errors-day",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 3,
+        "first_flag_bucket_delay_minutes": 20.0
+      },
+      {
+        "incident": "test-http-errors-medium",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 12,
+        "flagged_intervals": 6,
+        "first_flag_bucket_delay_minutes": 25.0
+      },
+      {
+        "incident": "test-http-errors-night",
+        "observable_intervals": 12,
+        "sufficient_traffic_intervals": 2,
+        "flagged_intervals": 2,
+        "first_flag_bucket_delay_minutes": 5.0
+      }
+    ]
+  }
+]
