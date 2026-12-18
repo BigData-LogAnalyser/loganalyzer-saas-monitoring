@@ -79,3 +79,16 @@ Interface : http://localhost:48000/logs
 
 L'enrichissement NLP reste exécuté séparément.
 Le déploiement en staging et en production reste à préparer.
+
+
+## Enrichissement périodique vérifié
+
+Le programme vérifie l'index de démonstration toutes les 30 secondes.
+Un nouveau document ajouté pendant la surveillance a été analysé,
+puis son enrichissement a été consulté dans l'interface.
+Les documents inchangés et déjà à jour ne sont pas recalculés.
+
+La surveillance reste limitée au laboratoire et doit être lancée
+manuellement. Elle n'est pas encore raccordée aux imports réels.
+
+[Preuve de vérification](preuves/nlp/automatic-enrichment.json)
