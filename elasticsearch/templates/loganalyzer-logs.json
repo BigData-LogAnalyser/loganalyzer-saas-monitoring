@@ -3,7 +3,7 @@
     "loganalyzer-logs-*"
   ],
   "priority": 200,
-  "version": 4,
+  "version": 5,
   "_meta": {
     "description": "Logs SaaS LogAnalyzer — contrat SCRUM-10 v1.0",
     "ecs_version": "8.17.0"
@@ -132,6 +132,80 @@
                 },
                 "session_id": {
                   "type": "keyword"
+                }
+              }
+            },
+            "nlp": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "schema_version": {
+                  "type": "keyword"
+                },
+                "model_id": {
+                  "type": "keyword"
+                },
+                "model_sha256": {
+                  "type": "keyword"
+                },
+                "policy_id": {
+                  "type": "keyword"
+                },
+                "source_sha256": {
+                  "type": "keyword"
+                },
+                "suggested_topic": {
+                  "type": "keyword"
+                },
+                "suggested_result": {
+                  "type": "keyword"
+                },
+                "suggested_category": {
+                  "type": "keyword"
+                },
+                "confirmed_category": {
+                  "type": "keyword"
+                },
+                "decision": {
+                  "type": "keyword"
+                },
+                "reasons": {
+                  "type": "keyword"
+                },
+                "analyzed_at": {
+                  "type": "date",
+                  "format": "strict_date_optional_time"
+                },
+                "similarity": {
+                  "type": "double"
+                },
+                "topic_margin": {
+                  "type": "double"
+                },
+                "result_margin": {
+                  "type": "double"
+                },
+                "entities": {
+                  "type": "object",
+                  "dynamic": "strict",
+                  "properties": {
+                    "ips": {
+                      "type": "ip"
+                    },
+                    "emails": {
+                      "type": "keyword"
+                    },
+                    "usernames": {
+                      "type": "keyword"
+                    },
+                    "urls": {
+                      "type": "wildcard"
+                    }
+                  }
+                },
+                "evidence": {
+                  "type": "object",
+                  "enabled": false
                 }
               }
             }
