@@ -1,0 +1,93 @@
+services:
+  mongodb:
+    image: "mongo:${MONGODB_IMAGE_TAG:?Version MongoDB manquante dans .env}"
+    mem_limit: 768m
+    volumes:
+      - ml_import_mongo:/data/db
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash-wolfi:8.19.0
+    command:
+      - logstash
+      - -f
+      - /usr/share/logstash/pipeline/main.conf
+    environment:
+      LS_JAVA_OPTS: "-Xms512m -Xmx512m"
+      PIPELINE_WORKERS: "1"
+      PIPELINE_ECS_COMPATIBILITY: "disabled"
+      XPACK_MONITORING_ENABLED: "false"
+      DEAD_LETTER_QUEUE_ENABLE: "true"
+    mem_limit: 1536m
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./logstash/scripts:/usr/share/logstash/scripts:ro
+      - ml_import_logstash:/usr/share/logstash/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "curl -fsS http://localhost:9600/_node/pipelines/main >/dev/null"
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 120s
+
+  tracker:
+    build:
+      context: ./tracker
+    image: loganalyzer-ml-tracker:local
+    environment:
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: "27017"
+      MONGODB_DATABASE: loganalyzer_ml
+      ELASTICSEARCH_HOST: elasticsearch
+      ELASTICSEARCH_PORT: "9200"
+      LOGSTASH_URL: http://logstash:8080/
+      IMPORT_RESULT_TIMEOUT: "180"
+      MAX_UPLOAD_BYTES: "104857600"
+    mem_limit: 256m
+    volumes:
+      - ${HOME}/.local/state/loganalyzer/ml/imports/uploads:/uploads
+      - ml_import_logstash:/logstash-data:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+      logstash:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "main.py", "--check"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+      start_period: 20s
+
+  webapp:
+    environment:
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: "27017"
+      MONGODB_DATABASE: loganalyzer_ml
+      UPLOAD_DIR: /tmp/loganalyzer-ml/uploads
+    volumes:
+      - ${HOME}/.local/state/loganalyzer/ml/imports/uploads:/tmp/loganalyzer-ml/uploads
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+volumes:
+  ml_import_mongo:
+  ml_import_logstash:

@@ -3,7 +3,7 @@
     "loganalyzer-logs-*"
   ],
   "priority": 200,
-  "version": 5,
+  "version": 6,
   "_meta": {
     "description": "Logs SaaS LogAnalyzer — contrat SCRUM-10 v1.0",
     "ecs_version": "8.17.0"
@@ -206,6 +206,21 @@
                 "evidence": {
                   "type": "object",
                   "enabled": false
+                },
+                "group": {
+                  "type": "object",
+                  "dynamic": "strict",
+                  "properties": {
+                    "id": {
+                      "type": "keyword"
+                    },
+                    "template": {
+                      "type": "match_only_text"
+                    },
+                    "method": {
+                      "type": "keyword"
+                    }
+                  }
                 }
               }
             }

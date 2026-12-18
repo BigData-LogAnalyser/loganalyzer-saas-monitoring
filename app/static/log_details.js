@@ -16,7 +16,7 @@
 
 
 
-  function renderNlp(documentData) {
+  function renderNlp(documentData, index) {
     const status = byId("log-nlp-status");
     const fields = byId("log-nlp-fields");
     if (!status || !fields) return;
@@ -132,7 +132,143 @@
     add(fields, "Adresses web repérées", nlp.entities?.urls);
     add(fields, "Date de l’analyse", nlp.analyzed_at);
 
-    const technicalTerm = document.createElement("dt");
+
+    if (nlp.group?.id && index) {
+    const term = document.createElement("dt");
+    term.textContent = "Messages de même forme";
+    const description = document.createElement("dd");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button-outline";
+    button.textContent = "Consulter le groupe";
+    description.append(button);
+    fields.append(term, description);
+
+    button.addEventListener("click", async () => {
+      const previous = byId("nlp-group-popup");
+      if (previous) {
+        previous.close();
+        previous.remove();
+      }
+
+      const popup = document.createElement("dialog");
+      popup.id = "nlp-group-popup";
+      popup.setAttribute("aria-labelledby", "nlp-group-popup-title");
+      popup.style.cssText =
+        "position:fixed;inset:0;margin:auto;" +
+        "width:min(640px,calc(100vw - 32px));" +
+        "max-height:75vh;box-sizing:border-box;overflow:auto;" +
+        "padding:24px;border:1px solid #dbe2ea;border-radius:16px;" +
+        "background:#fff;color:#243447;" +
+        "box-shadow:0 24px 70px rgba(0,0,0,.25);";
+
+      const heading = document.createElement("h2");
+      heading.id = "nlp-group-popup-title";
+      heading.textContent = "Messages de même forme";
+      heading.style.cssText = "margin:0;font-size:1.1rem;";
+
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "button button-outline";
+      dismiss.textContent = "Fermer";
+
+      const header = document.createElement("div");
+      header.style.cssText =
+        "display:flex;align-items:center;justify-content:space-between;" +
+        "gap:16px;margin-bottom:16px;";
+      header.append(heading, dismiss);
+
+      const explanation = document.createElement("p");
+      explanation.textContent =
+        "Ces messages ont la même forme et le même contexte. " +
+        "Les utilisateurs et les adresses peuvent changer.";
+
+      const pattern = document.createElement("p");
+      pattern.textContent = "Forme commune : " +
+        String(nlp.group.template || "")
+          .replaceAll("entity_user", "[utilisateur]")
+          .replaceAll("entity_ip", "[adresse IP]")
+          .replaceAll("entity_email", "[courriel]")
+          .replaceAll("entity_url", "[adresse web]");
+
+      const output = document.createElement("div");
+      output.setAttribute("aria-live", "polite");
+      output.textContent = "Chargement des messages…";
+
+      const requestController = new AbortController();
+      const parentController = controller;
+      const stop = () => {
+        if (popup.open) popup.close();
+      };
+
+      dismiss.addEventListener("click", stop);
+      parentController?.signal.addEventListener("abort", stop, { once: true });
+      dialog.addEventListener("close", stop, { once: true });
+      popup.addEventListener("close", () => {
+        requestController.abort();
+        parentController?.signal.removeEventListener("abort", stop);
+        dialog.removeEventListener("close", stop);
+        popup.remove();
+        if (dialog.open && button.isConnected) button.focus();
+      }, { once: true });
+
+      popup.append(header, explanation, pattern, output);
+      document.body.append(popup);
+      popup.showModal();
+
+      try {
+        const parameters = new URLSearchParams({ index });
+        const response = await fetch(
+          `/api/v1/log-groups/${encodeURIComponent(nlp.group.id)}?${parameters}`,
+          {
+            signal: requestController.signal,
+            headers: { Accept: "application/json" },
+            cache: "no-store"
+          }
+        );
+        const data = await response.json();
+        if (!popup.isConnected || !popup.open) return;
+        if (!response.ok) {
+          throw new Error(data.error?.message || "Consultation impossible.");
+        }
+
+        output.replaceChildren();
+        const count = document.createElement("p");
+        count.textContent = `${data.total} message(s) dans cet index.`;
+        count.style.fontWeight = "600";
+        output.append(count);
+
+        const list = document.createElement("ul");
+        list.style.cssText = "padding-left:20px;overflow-wrap:anywhere;";
+        for (const item of data.items) {
+          const row = document.createElement("li");
+          row.style.marginBottom = "16px";
+          const date = document.createElement("div");
+          date.textContent = item.document["@timestamp"] || "Date indisponible";
+          date.style.cssText = "font-size:.8rem;color:#657080;";
+          const messageText = document.createElement("div");
+          messageText.textContent = item.document.message || "";
+          row.append(date, messageText);
+          list.append(row);
+        }
+        output.append(list);
+
+        if (data.total > data.items.length) {
+          const note = document.createElement("p");
+          note.textContent =
+            `Les ${data.items.length} premiers messages sont affichés.`;
+          output.append(note);
+        }
+      } catch (error) {
+        if (error.name === "AbortError" || !popup.isConnected) return;
+        output.textContent = error instanceof TypeError
+          ? "Impossible de joindre le serveur."
+          : error.message;
+      }
+    });
+  }
+
+  const technicalTerm = document.createElement("dt");
     technicalTerm.textContent = "Traçabilité";
     const technicalDescription = document.createElement("dd");
     const details = document.createElement("details");
@@ -155,6 +291,87 @@
     details.append(summary, technicalFields);
     technicalDescription.append(details);
     fields.append(technicalTerm, technicalDescription);
+  }
+
+
+  // SCRUM39_NLP_REQUESTS_V1
+  function renderNlpAction(data, activeController) {
+    const panel = byId("log-nlp-panel");
+    byId("nlp-request-controls")?.remove();
+    if (!panel || data.index !== "loganalyzer-logs-2099.01.02") return;
+    const controls = document.createElement("div");
+    controls.id = "nlp-request-controls";
+    const state = document.createElement("p");
+    state.setAttribute("aria-live", "polite");
+    const analyze = document.createElement("button");
+    analyze.type = "button";
+    analyze.className = "button button-outline";
+    analyze.textContent = "Analyser ce message";
+    analyze.disabled = true;
+    controls.append(state, analyze);
+    panel.append(controls);
+    const parameters = new URLSearchParams({index: data.index});
+    const endpoint = `/api/v1/logs/${encodeURIComponent(data.id)}/analysis?${parameters}`;
+    const live = () => controller === activeController && dialog.open && controls.isConnected;
+    let timer;
+    const stop = () => clearTimeout(timer);
+    activeController.signal.addEventListener("abort", stop, {once: true});
+
+    async function readJson(url, options = {}) {
+      const response = await fetch(url, {
+        ...options, signal: activeController.signal, cache: "no-store",
+        headers: {Accept: "application/json", ...(options.headers || {})}
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error?.message || `Erreur HTTP ${response.status}`);
+      return result;
+    }
+    async function refreshDocument() {
+      const result = await readJson(`/api/v1/logs/${encodeURIComponent(data.id)}?${parameters}`);
+      if (!live()) return;
+      content.textContent = JSON.stringify(result.document, null, 2);
+      renderSummary(result.document);
+      renderNlp(result.document, result.index);
+    }
+    async function poll() {
+      if (!live()) return;
+      try {
+        const job = await readJson(endpoint);
+        if (!live()) return;
+        const busy = job.status === "queued" || job.status === "running";
+        analyze.disabled = busy;
+        const labels = {
+          queued: "À analyser — demande enregistrée.",
+          running: "En cours — analyse du message.",
+          completed: "Analysé — résultat disponible.",
+          error: "Erreur — vous pouvez relancer l’analyse.",
+          not_requested: data.document.loganalyzer?.nlp
+            ? "Analysé — analyse déjà présente." : "À analyser — aucune demande envoyée."
+        };
+        state.textContent = labels[job.status] || "État du traitement inconnu.";
+        if (job.status === "completed") await refreshDocument();
+        if (live() && busy) timer = setTimeout(poll, 2000);
+      } catch (error) {
+        if (error.name === "AbortError" || !live()) return;
+        state.textContent = error.message;
+        analyze.disabled = false;
+      }
+    }
+    analyze.addEventListener("click", async () => {
+      stop();
+      analyze.disabled = true;
+      state.textContent = "Envoi de la demande…";
+      try {
+        await readJson(endpoint, {method: "POST",
+          headers: {"Content-Type": "application/json"}, body: "{}"});
+        await poll();
+      } catch (error) {
+        if (error.name === "AbortError" || !live()) return;
+        state.textContent = error.message;
+        analyze.disabled = false;
+      }
+    });
+    poll();
   }
 
   function renderSummary(documentData) {
@@ -222,6 +439,7 @@
     controller = activeController;
     opener = button;
 
+    byId("nlp-request-controls")?.remove();
     message.textContent = "Chargement du document…";
     const nlpStatus = byId("log-nlp-status");
     const nlpFields = byId("log-nlp-fields");
@@ -257,7 +475,8 @@
       message.textContent = `Identifiant : ${data.id} — Index : ${data.index}`;
       content.textContent = JSON.stringify(data.document, null, 2);
       renderSummary(data.document);
-      renderNlp(data.document);
+      renderNlp(data.document, data.index);
+      renderNlpAction(data, activeController);
       if (copy) copy.disabled = false;
     } catch (error) {
       if (error.name === "AbortError") return;

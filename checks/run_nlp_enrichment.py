@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "checks"))
 
 from ml.enrichment import NlpEnricher, canonical
+from ml.source_document import without_search_fields
 from setup_ml import call
 
 
@@ -24,7 +25,7 @@ INDEX = "loganalyzer-logs-2099.01.02"
 
 
 def without_nlp(document):
-    result = deepcopy(document)
+    result = without_search_fields(document)
     metadata = result.get("loganalyzer")
     if isinstance(metadata, dict):
         metadata.pop("nlp", None)
@@ -44,14 +45,17 @@ def verify_target():
         raise SystemExit("Configuration de l'index de démonstration inattendue.")
 
 
-def run_once(enricher, apply):
+def run_once(enricher, apply, log_id=None):
     verify_target()
 
     response = call(f"/{INDEX}/_search", {
         "size": 100,
         "track_total_hits": True,
         "seq_no_primary_term": True,
-        "query": {"match_all": {}},
+        "query": (
+            {"ids": {"values": [log_id]}}
+            if log_id is not None else {"match_all": {}}
+        ),
     }, "POST")
 
     if (
@@ -63,6 +67,9 @@ def run_once(enricher, apply):
         raise RuntimeError(
             "Cette version de démonstration est limitée à 100 documents."
         )
+
+    if log_id is not None and not response["hits"]["hits"]:
+        raise RuntimeError("Log introuvable dans l’index de démonstration.")
 
     counts = {
         "examined": 0,
@@ -124,7 +131,7 @@ def run_once(enricher, apply):
             raise RuntimeError("Écriture de l'enrichissement non confirmée.")
 
         stored = call(f"/{INDEX}/_doc/{identifier}")["_source"]
-        if stored != enriched:
+        if without_search_fields(stored) != without_search_fields(enriched):
             raise RuntimeError("La vérification après écriture a échoué.")
 
         counts["updated"] += 1
@@ -163,7 +170,15 @@ def main():
         "--watch", type=int, default=0,
         help="Intervalle entre passages, en secondes ; 0 = un seul passage",
     )
+    parser.add_argument(
+        "--log-id",
+        help="Analyser uniquement cet identifiant dans l’index de démonstration",
+    )
     args = parser.parse_args()
+    if args.log_id is not None and (
+        not args.log_id.strip() or len(args.log_id) > 200
+    ):
+        parser.error("--log-id doit contenir entre 1 et 200 caractères.")
     if args.watch and (args.watch < 10 or not args.apply):
         parser.error("--watch nécessite --apply et un intervalle >= 10.")
 
@@ -172,7 +187,7 @@ def main():
 
     try:
         while True:
-            run_once(enricher, args.apply)
+            run_once(enricher, args.apply, args.log_id)
             if not args.watch:
                 break
             time.sleep(args.watch)

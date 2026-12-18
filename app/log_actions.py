@@ -9,7 +9,7 @@ from elastic_transport import TransportError
 from flask import Blueprint, current_app, jsonify, request
 
 
-INDEX_PATTERN = re.compile(r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}")
+INDEX_PATTERN = re.compile(r"loganalyzer-logs-(?:\d{4}\.\d{2}\.\d{2}|ml-[a-z0-9]+(?:-[a-z0-9]+)*)")
 
 
 def elasticsearch_client():
@@ -51,7 +51,7 @@ def register_log_actions(app):
         if index is not None and not INDEX_PATTERN.fullmatch(index):
             return json_error(
                 "INVALID_PARAMETER",
-                "L'index doit avoir le format loganalyzer-logs-AAAA.MM.JJ.",
+                "Fournissez un index de logs daté ou un index de laboratoire ML autorisé.",
                 400,
             )
 
@@ -113,6 +113,177 @@ def register_log_actions(app):
             index=hit["_index"],
             document=hit["_source"],
         )
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+
+    @actions.get("/api/v1/log-groups/<string:group_id>")
+    def get_log_group(group_id):
+        if (
+            set(request.args) - {"index", "page"}
+            or any(len(request.args.getlist(key)) != 1 for key in request.args)
+        ):
+            return json_error(
+                "INVALID_PARAMETER", "Paramètres de groupe incorrects.", 400
+            )
+
+        index = request.args.get("index", "")
+        page_text = request.args.get("page", "1")
+        if (
+            not re.fullmatch(r"[a-f0-9]{64}", group_id)
+            or not INDEX_PATTERN.fullmatch(index)
+            or not re.fullmatch(r"[1-9][0-9]{0,2}", page_text)
+        ):
+            return json_error(
+                "INVALID_PARAMETER", "Groupe, index ou page incorrect.", 400
+            )
+
+        page = int(page_text)
+        page_size = 20
+        if page > 500:
+            return json_error(
+                "INVALID_PARAMETER", "Page hors limite.", 400
+            )
+
+        try:
+            with elasticsearch_client() as client:
+                result = client.search(
+                    index=index,
+                    query={"term": {"loganalyzer.nlp.group.id": group_id}},
+                    size=page_size,
+                    from_=(page - 1) * page_size,
+                    sort=[
+                        {"@timestamp": "asc"},
+                        {"event.id": {"order": "asc", "missing": "_last"}},
+                    ],
+                    track_total_hits=True,
+                    allow_no_indices=True,
+                    ignore_unavailable=True,
+                    allow_partial_search_results=False,
+                    timeout="5s",
+                    aggs={
+                        "first_seen": {"min": {"field": "@timestamp"}},
+                        "last_seen": {"max": {"field": "@timestamp"}},
+                    },
+                )
+
+            if (
+                result.get("timed_out")
+                or result.get("_shards", {}).get("failed", 0)
+            ):
+                raise RuntimeError("Consultation du groupe incomplète.")
+
+        except (ApiError, TransportError, RuntimeError):
+            current_app.logger.exception("Échec de consultation d'un groupe")
+            return json_error(
+                "GROUP_UNAVAILABLE",
+                "Les messages du groupe sont temporairement indisponibles.",
+                503,
+            )
+
+        total = result["hits"]["total"]["value"]
+        if total == 0:
+            return json_error(
+                "GROUP_NOT_FOUND", "Ce groupe est introuvable dans cet index.", 404
+            )
+
+        aggregations = result.get("aggregations", {})
+        response = jsonify(
+            group_id=group_id,
+            index=index,
+            total=total,
+            page=page,
+            page_size=page_size,
+            total_pages=(total + page_size - 1) // page_size,
+            accessible_pages=min(500, (total + page_size - 1) // page_size),
+            first_seen=aggregations.get("first_seen", {}).get("value_as_string"),
+            last_seen=aggregations.get("last_seen", {}).get("value_as_string"),
+            items=[
+                {
+                    "id": hit["_id"],
+                    "index": hit["_index"],
+                    "document": hit["_source"],
+                }
+                for hit in result["hits"]["hits"]
+            ],
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+
+
+    # SCRUM39_NLP_REQUESTS_V1
+    import hashlib
+    from datetime import datetime, timezone
+    from elasticsearch import ConflictError, NotFoundError
+
+    queue_index = "loganalyzer-ml-nlp-requests-v1"
+    demo_index = "loganalyzer-logs-2099.01.02"
+
+    def nlp_request_key(log_id):
+        return hashlib.sha256((demo_index + "\0" + log_id).encode()).hexdigest()
+
+    @actions.route("/api/v1/logs/<string:log_id>/analysis", methods=["GET", "POST"])
+    def nlp_analysis_request(log_id):
+        if os.environ.get("NLP_DEMO_REQUESTS_ENABLED") != "1":
+            return json_error("NLP_DISABLED", "Analyse ponctuelle non activée.", 404)
+        if (set(request.args) != {"index"}
+            or len(request.args.getlist("index")) != 1
+            or request.args.get("index") != demo_index
+            or not log_id.strip() or len(log_id) > 200):
+            return json_error("INVALID_PARAMETER", "Seul l’index de démonstration est autorisé.", 400)
+        if request.method == "POST":
+            # Une requête JSON ne peut pas être soumise par un formulaire tiers.
+            # Aucun CORS n'est ajouté pour cette route.
+            if request.mimetype != "application/json":
+                return json_error("INVALID_PARAMETER", "Une demande JSON est requise.", 415)
+            origin = request.headers.get("Origin")
+            if origin and origin != request.host_url.rstrip("/"):
+                return json_error("INVALID_ORIGIN", "Origine de la demande refusée.", 403)
+            if request.get_json(silent=True) != {}:
+                return json_error("INVALID_PARAMETER", "Le corps doit être un objet JSON vide.", 400)
+
+        try:
+            with elasticsearch_client() as client:
+                if client.info().get("cluster_name") != "loganalyzer-ml":
+                    return json_error("WRONG_CLUSTER", "Le laboratoire ML est requis.", 503)
+                client.get(index=demo_index, id=log_id)
+                mapping = client.indices.get_mapping(index=queue_index)
+                if mapping[queue_index]["mappings"].get("_meta", {}).get("purpose") != "scrum39-nlp-requests":
+                    return json_error("INVALID_QUEUE", "File d’analyse non reconnue.", 503)
+                key = nlp_request_key(log_id)
+                try:
+                    previous = client.get(index=queue_index, id=key)
+                except NotFoundError:
+                    previous = None
+
+                if request.method == "GET":
+                    job = previous["_source"] if previous else {"status": "not_requested"}
+                elif previous and previous["_source"].get("status") in {"queued", "running"}:
+                    job = previous["_source"]
+                else:
+                    job = {
+                        "status": "queued", "target_index": demo_index,
+                        "log_id": log_id,
+                        "requested_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                    options = (
+                        {"if_seq_no": previous["_seq_no"],
+                         "if_primary_term": previous["_primary_term"]}
+                        if previous else {"op_type": "create"}
+                    )
+                    client.index(index=queue_index, id=key, document=job,
+                                 refresh="wait_for", **options)
+        except ConflictError:
+            return json_error("REQUEST_CONFLICT", "Une demande existe déjà. Actualisez son état.", 409)
+        except (ApiError, TransportError, KeyError):
+            current_app.logger.exception("Demande NLP indisponible")
+            return json_error("NLP_UNAVAILABLE", "Analyse indisponible : vérifiez le programme NLP et le log demandé.", 503)
+
+        response = jsonify(status=job["status"], error=job.get("error"),
+                           requested_at=job.get("requested_at"),
+                           finished_at=job.get("finished_at"))
+        response.status_code = 202 if request.method == "POST" else 200
         response.headers["Cache-Control"] = "no-store"
         return response
 

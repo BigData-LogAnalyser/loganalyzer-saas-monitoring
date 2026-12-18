@@ -1,0 +1,11 @@
+{
+  "environment": "laboratoire-ml",
+  "index": "loganalyzer-logs-2099.01.02",
+  "log_id": "nlp-manuel-3790a700fda3",
+  "request": {
+    "error": null,
+    "finished_at": "2026-12-18T22:44:14.913765+00:00",
+    "requested_at": "2026-12-18T22:44:13.273128+00:00",
+    "status": "completed"
+  }
+}

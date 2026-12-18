@@ -1,0 +1,76 @@
+{
+  "environment": "laboratoire-ml",
+  "upload_id": "0baeb6df-c606-41fc-b920-a26f8f8c658a",
+  "source_file": "/home/khalil/.local/state/loganalyzer/ml/imports/test-files/ml-import-f506d6c699.jsonl",
+  "expected_count": 3,
+  "preview": {
+    "original_filename": "ml-import-f506d6c699.jsonl",
+    "preview": {
+      "can_confirm": true,
+      "errors": [],
+      "events": [
+        {
+          "errors": [],
+          "event": {
+            "event_type": "application",
+            "level": "INFO",
+            "message": "Connexion autorisée pour utilisateur=ml-import-f506d6c699-alice depuis 192.0.2.51",
+            "service": "ml-import-service",
+            "timestamp": "2026-12-18T22:51:23.561+00:00"
+          },
+          "source_line": 1
+        },
+        {
+          "errors": [],
+          "event": {
+            "event_type": "application",
+            "level": "INFO",
+            "message": "Connexion autorisée pour utilisateur=ml-import-f506d6c699-bob depuis 192.0.2.52",
+            "service": "ml-import-service",
+            "timestamp": "2026-12-18T22:51:23.561+00:00"
+          },
+          "source_line": 2
+        },
+        {
+          "errors": [],
+          "event": {
+            "event_type": "application",
+            "level": "WARNING",
+            "message": "Connexion refusée pour utilisateur=ml-import-f506d6c699-charlie depuis 192.0.2.53",
+            "service": "ml-import-service",
+            "timestamp": "2026-12-18T22:51:23.561+00:00"
+          },
+          "source_line": 3
+        }
+      ],
+      "preview_count": 3,
+      "preview_limit": 10,
+      "scope": "Aperçu uniquement ; aucun bilan global d’ingestion."
+    },
+    "size_bytes": 667,
+    "state": "BROUILLON",
+    "upload_id": "0baeb6df-c606-41fc-b920-a26f8f8c658a"
+  },
+  "confirmation": {
+    "message": "Import enregistré ; en attente de traitement.",
+    "status": "EN_ATTENTE",
+    "upload_id": "0baeb6df-c606-41fc-b920-a26f8f8c658a"
+  },
+  "tracking": {
+    "confirmed_at": "2026-12-18T22:51:23.569Z",
+    "error": null,
+    "expected_count": 3,
+    "finished_at": "2026-12-18T22:51:26.682Z",
+    "indexed_count": 3,
+    "original_filename": "ml-import-f506d6c699.jsonl",
+    "progress_percent": 100,
+    "reading_complete": true,
+    "rejected_count": 0,
+    "schema_version": "1.0",
+    "size_bytes": 667,
+    "status": "TERMINE",
+    "updated_at": "2026-12-18T22:51:26.682Z",
+    "upload_id": "0baeb6df-c606-41fc-b920-a26f8f8c658a"
+  },
+  "elasticsearch_count": 3
+}

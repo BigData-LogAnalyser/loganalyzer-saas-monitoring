@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-12-18T21:45:39.381671+00:00",
+  "method": "entity-template-v1",
+  "documents": 9,
+  "groups": [
+    {
+      "group_id": "5b963567b7b1ac2eef96ad7a125afa235fe62f250021c0f88771db448b6fef7f",
+      "template": "requête http traitée",
+      "count": 2,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-3"
+        },
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-2"
+        }
+      ]
+    },
+    {
+      "group_id": "0df308a16f830606fc1d9e830ad6eddf56562be7b9867603eee325917a6ce21b",
+      "template": "connexion autorisée pour utilisateur=entity_user depuis entity_ip",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-4"
+        }
+      ]
+    },
+    {
+      "group_id": "465bd850657fd0ee39db7c87ba7d3f3bd602637c0647b9867147abf5a203fbfd",
+      "template": "connexion refusée pour utilisateur=entity_user depuis entity_ip",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.02",
+          "id": "nlp-auto-2"
+        }
+      ]
+    },
+    {
+      "group_id": "55acb97d8982402287bad801aec23eccd29ca010e09671daafb06f593974abcd",
+      "template": "la notification destinée à entity_email n'a pas pu être envoyée via entity_url",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-6"
+        }
+      ]
+    },
+    {
+      "group_id": "5638f14fa0c19078f617ea1d4bc90f0b0dcfc33820223c5f9cea03f6a01c5315",
+      "template": "connexion autorisée pour utilisateur=entity_user depuis entity_ip",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.02",
+          "id": "nlp-auto-1"
+        }
+      ]
+    },
+    {
+      "group_id": "65910353602deb7c6bd0ffb12d74c4573f71b93af97915bd98c58e7736e4089a",
+      "template": "action project-viewed effectuée",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-1"
+        }
+      ]
+    },
+    {
+      "group_id": "b117bab90b99ba4932b5760054aa4801cb82cfae42cfc74a658f5b3b56eded50",
+      "template": "connexion refusée",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-7"
+        }
+      ]
+    },
+    {
+      "group_id": "c5feec95ec122d327f929bfc1fae19cb99571dbe9c80183bc913e8a3a381f314",
+      "template": "connexion refusée pour utilisateur=entity_user depuis entity_ip",
+      "count": 1,
+      "documents": [
+        {
+          "index": "loganalyzer-logs-2099.01.01",
+          "id": "nlp-demo-5"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Même formulation après masquage des entités.",
+    "Pas de regroupement général des paraphrases.",
+    "Un nouveau groupe n'est pas nécessairement un incident."
+  ]
+}

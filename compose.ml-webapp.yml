@@ -5,6 +5,7 @@ services:
     image: loganalyzer-ml-webapp:local
     environment:
       ELASTICSEARCH_URL: http://elasticsearch:9200
+      NLP_DEMO_REQUESTS_ENABLED: "1"
       UPLOAD_DIR: /tmp/loganalyzer-ml/uploads
     ports:
       - "127.0.0.1:48000:8000"

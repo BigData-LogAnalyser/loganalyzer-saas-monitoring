@@ -73,6 +73,21 @@
             "evidence": {
               "type": "object",
               "enabled": false
+            },
+            "group": {
+              "type": "object",
+              "dynamic": "strict",
+              "properties": {
+                "id": {
+                  "type": "keyword"
+                },
+                "template": {
+                  "type": "match_only_text"
+                },
+                "method": {
+                  "type": "keyword"
+                }
+              }
             }
           }
         }

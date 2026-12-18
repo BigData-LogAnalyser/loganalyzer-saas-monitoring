@@ -1,0 +1,51 @@
+{
+  "environment": "laboratoire-ml",
+  "upload_id": "5ca4a970-8d2d-46f6-a838-478fde9fff3a",
+  "source_file": "/home/khalil/.local/state/loganalyzer/ml/imports/test-files/ml-auto-06b714eabc.jsonl",
+  "manual_analysis_requested": false,
+  "validated": true,
+  "tracking": {
+    "confirmed_at": "2026-12-18T22:59:23.829Z",
+    "error": null,
+    "expected_count": 3,
+    "finished_at": "2026-12-18T22:59:27.166Z",
+    "indexed_count": 3,
+    "original_filename": "ml-auto-06b714eabc.jsonl",
+    "progress_percent": 100,
+    "reading_complete": true,
+    "rejected_count": 0,
+    "schema_version": "1.0",
+    "size_bytes": 649,
+    "status": "TERMINE",
+    "updated_at": "2026-12-18T22:59:27.166Z",
+    "upload_id": "5ca4a970-8d2d-46f6-a838-478fde9fff3a"
+  },
+  "indexed": 3,
+  "analyzed": 3,
+  "checks": [
+    {
+      "id": "5ca4a970-8d2d-46f6-a838-478fde9fff3a:1",
+      "index": "loganalyzer-logs-2026.12.18",
+      "status": "completed",
+      "source_fingerprint_valid": true,
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_success"
+    },
+    {
+      "id": "5ca4a970-8d2d-46f6-a838-478fde9fff3a:2",
+      "index": "loganalyzer-logs-2026.12.18",
+      "status": "completed",
+      "source_fingerprint_valid": true,
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_success"
+    },
+    {
+      "id": "5ca4a970-8d2d-46f6-a838-478fde9fff3a:3",
+      "index": "loganalyzer-logs-2026.12.18",
+      "status": "completed",
+      "source_fingerprint_valid": true,
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_failure"
+    }
+  ]
+}

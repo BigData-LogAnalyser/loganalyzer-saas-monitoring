@@ -11,7 +11,9 @@ import numpy as np
 from scipy.sparse import csr_matrix, hstack
 from sentence_transformers import SentenceTransformer
 
+from ml.source_document import without_search_fields
 from ml.entities import extract_entities
+from ml.recurrence import group_document
 from ml.log_decision import analyze_log
 from ml.text import normalize_message
 
@@ -110,8 +112,8 @@ class NlpEnricher:
             "rules": {
                 name: sha256(root / "ml" / name)
                 for name in (
-                    "text.py", "entities.py", "auth_outcome.py",
-                    "log_decision.py", "enrichment.py",
+                    "source_document.py", "text.py", "entities.py", "auth_outcome.py",
+                    "log_decision.py", "enrichment.py", "recurrence.py",
                 )
             },
         }
@@ -132,7 +134,9 @@ class NlpEnricher:
 
         # Calculer l'empreinte du document sans son ancien enrichissement.
         metadata.pop("nlp", None)
-        source_sha256 = hashlib.sha256(canonical(result)).hexdigest()
+        source_sha256 = hashlib.sha256(
+            canonical(without_search_fields(result))
+        ).hexdigest()
 
         text = normalize_message(message)
         vector = self.encoder.encode(
@@ -189,6 +193,7 @@ class NlpEnricher:
             "topic_margin": topic_margin,
             "result_margin": result_margin,
             "entities": extract_entities(message),
+            "group": group_document(result),
             "evidence": {
                 "decision_topic": decision["topic"],
                 "decision_outcome": decision["outcome"],
