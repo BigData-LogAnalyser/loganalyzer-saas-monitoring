@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-19T02:06:24.695153+00:00",
+  "source": "docs/ml/preuves/nlp/semantic-group-development-20261219T020458532520Z/predictions.json",
+  "purpose": "Comparaison de développement sur des exemples déjà examinés",
+  "comparisons": [
+    {
+      "threshold": 0.2,
+      "correct_proposals": 3,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 2
+    },
+    {
+      "threshold": 0.25,
+      "correct_proposals": 3,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 2
+    },
+    {
+      "threshold": 0.3,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    },
+    {
+      "threshold": 0.4,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    },
+    {
+      "threshold": 0.5,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    },
+    {
+      "threshold": 0.6,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    },
+    {
+      "threshold": 0.7,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    },
+    {
+      "threshold": 0.8,
+      "correct_proposals": 1,
+      "incorrect_proposals": 0,
+      "equivalent_pairs_not_proposed": 4
+    }
+  ],
+  "active_policy_changed": false,
+  "limitation": "Un seuil choisi ici devra être vérifié sur d’autres exemples."
+}

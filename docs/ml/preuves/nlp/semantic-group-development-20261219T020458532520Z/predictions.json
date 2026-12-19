@@ -1,0 +1,92 @@
+[
+  {
+    "first": "Connexion autorisée",
+    "second": "Authentification réussie",
+    "expected_equivalent": true,
+    "similarity": 0.2589080333709717,
+    "status": "separate",
+    "reason": "Ressemblance insuffisante.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion refusée",
+    "second": "Authentification échouée",
+    "expected_equivalent": true,
+    "similarity": 0.29516375064849854,
+    "status": "separate",
+    "reason": "Ressemblance insuffisante.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion refusée pour utilisateur=alice",
+    "second": "Connexion refusée pour utilisateur=bob",
+    "expected_equivalent": true,
+    "similarity": 0.9999998807907104,
+    "status": "same_template",
+    "reason": "Même formulation et même contexte.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Le rapport est disponible",
+    "second": "Le document du rapport est prêt",
+    "expected_equivalent": true,
+    "similarity": 0.831329345703125,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "La requête SQL est lente",
+    "second": "La lecture en base prend trop de temps",
+    "expected_equivalent": true,
+    "similarity": 0.24798569083213806,
+    "status": "separate",
+    "reason": "Ressemblance insuffisante.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion autorisée",
+    "second": "Connexion refusée",
+    "expected_equivalent": false,
+    "similarity": 0.7930811643600464,
+    "status": "separate",
+    "reason": "Résultats opposés.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Authentification réussie",
+    "second": "Authentification échouée",
+    "expected_equivalent": false,
+    "similarity": 0.7932168245315552,
+    "status": "separate",
+    "reason": "Résultats opposés.",
+    "automatic_merge": false
+  },
+  {
+    "first": "La requête SQL est lente",
+    "second": "La requête SQL se termine rapidement",
+    "expected_equivalent": false,
+    "similarity": 0.7922552227973938,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Le rapport est prêt",
+    "second": "La génération du rapport a échoué",
+    "expected_equivalent": false,
+    "similarity": 0.34411096572875977,
+    "status": "separate",
+    "reason": "Ressemblance insuffisante.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion autorisée",
+    "second": "La requête SQL est lente",
+    "expected_equivalent": false,
+    "similarity": 0.016799505800008774,
+    "status": "separate",
+    "reason": "Ressemblance insuffisante.",
+    "automatic_merge": false
+  }
+]

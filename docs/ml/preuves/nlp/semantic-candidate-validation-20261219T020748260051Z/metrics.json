@@ -1,0 +1,9 @@
+{
+  "threshold": 0.25,
+  "counts": {
+    "correct_proposals": 1,
+    "incorrect_proposals": 1,
+    "equivalent_pairs_not_proposed": 5,
+    "different_pairs_not_proposed": 5
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "threshold": 0.25,
+  "scope": "Nouvelle validation de développement ; aucun test final",
+  "cases": [
+    [
+      "Accès à la session accordé",
+      "Connexion utilisateur acceptée",
+      true
+    ],
+    [
+      "Connexion utilisateur refusée",
+      "Échec de connexion utilisateur",
+      true
+    ],
+    [
+      "Connexion autorisée pour utilisateur=carol depuis 192.0.2.5",
+      "Connexion autorisée pour utilisateur=david depuis 192.0.2.8",
+      true
+    ],
+    [
+      "Le rapport peut être téléchargé",
+      "Le rapport est disponible au téléchargement",
+      true
+    ],
+    [
+      "La requête SQL dépasse le temps habituel",
+      "Exécution SQL anormalement longue",
+      true
+    ],
+    [
+      "La notification n’a pas été envoyée",
+      "Échec de livraison de la notification",
+      true
+    ],
+    [
+      "Connexion utilisateur acceptée",
+      "Connexion utilisateur rejetée",
+      false
+    ],
+    [
+      "Session ouverte avec succès",
+      "Impossible d’ouvrir la session",
+      false
+    ],
+    [
+      "Notification envoyée avec succès",
+      "Notification non envoyée",
+      false
+    ],
+    [
+      "Requête SQL exécutée rapidement",
+      "Requête SQL anormalement lente",
+      false
+    ],
+    [
+      "Rapport généré",
+      "Rapport supprimé",
+      false
+    ],
+    [
+      "Connexion autorisée pour consulter un rapport",
+      "Connexion autorisée pour supprimer un compte",
+      false
+    ]
+  ]
+}

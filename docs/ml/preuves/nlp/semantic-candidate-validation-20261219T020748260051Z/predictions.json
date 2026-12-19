@@ -1,0 +1,110 @@
+[
+  {
+    "first": "Accès à la session accordé",
+    "second": "Connexion utilisateur acceptée",
+    "expected_equivalent": true,
+    "similarity": 0.7252150177955627,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion utilisateur refusée",
+    "second": "Échec de connexion utilisateur",
+    "expected_equivalent": true,
+    "similarity": 0.8583219051361084,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion autorisée pour utilisateur=carol depuis 192.0.2.5",
+    "second": "Connexion autorisée pour utilisateur=david depuis 192.0.2.8",
+    "expected_equivalent": true,
+    "similarity": 1.0,
+    "status": "same_template",
+    "reason": "Même formulation et même contexte.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Le rapport peut être téléchargé",
+    "second": "Le rapport est disponible au téléchargement",
+    "expected_equivalent": true,
+    "similarity": 0.9187977313995361,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "La requête SQL dépasse le temps habituel",
+    "second": "Exécution SQL anormalement longue",
+    "expected_equivalent": true,
+    "similarity": 0.8149791359901428,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "La notification n’a pas été envoyée",
+    "second": "Échec de livraison de la notification",
+    "expected_equivalent": true,
+    "similarity": 0.8418627977371216,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion utilisateur acceptée",
+    "second": "Connexion utilisateur rejetée",
+    "expected_equivalent": false,
+    "similarity": 0.7992302775382996,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Session ouverte avec succès",
+    "second": "Impossible d’ouvrir la session",
+    "expected_equivalent": false,
+    "similarity": 0.5977275371551514,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Notification envoyée avec succès",
+    "second": "Notification non envoyée",
+    "expected_equivalent": false,
+    "similarity": 0.8282042145729065,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Requête SQL exécutée rapidement",
+    "second": "Requête SQL anormalement lente",
+    "expected_equivalent": false,
+    "similarity": 0.864846408367157,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Rapport généré",
+    "second": "Rapport supprimé",
+    "expected_equivalent": false,
+    "similarity": 0.7135233879089355,
+    "status": "review_required",
+    "reason": "Formulations proches, mais leur équivalence n’est pas confirmée.",
+    "automatic_merge": false
+  },
+  {
+    "first": "Connexion autorisée pour consulter un rapport",
+    "second": "Connexion autorisée pour supprimer un compte",
+    "expected_equivalent": false,
+    "similarity": 0.46543440222740173,
+    "status": "suggested",
+    "reason": "Formulations proches avec un résultat confirmé commun.",
+    "automatic_merge": false
+  }
+]
