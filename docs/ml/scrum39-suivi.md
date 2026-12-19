@@ -85,3 +85,33 @@ utilisées pour entraîner ou régler les modèles.
 - Matrice exigences / critères / preuves et captures à consolider.
 
 Les sections précédentes décrivent le cadrage initial.
+
+## Pilote du worker NLP dans Docker — 19 décembre 2026
+
+- Worker démarré dans le laboratoire, modèle actif chargé.
+- Import pilote : ad6cb862-466d-49a2-b2cd-8808a1907b65.
+- Deux logs indexés, aucun rejet.
+- Analyse automatique des deux messages après import.
+- Catégories confirmées par indices explicites :
+  authentification réussie et échec d’authentification.
+- Utilisateurs et adresses IP extraits.
+- Groupes distincts pour connexion autorisée et refusée.
+- Après redémarrage : programme prêt, aucune nouvelle analyse
+  des deux logs observée pendant le contrôle.
+- Mémoire observée avant le pilote : environ 656 Mio sur 2 Gio.
+
+Portée : pilote sur deux messages du service ml-import-service.
+Ce contrôle ne valide pas encore le déploiement en production.
+
+
+## Pilote NLP validé en staging — 19 décembre 2026
+- Import de deux messages synthétiques depuis l’interface staging.
+- Deux analyses automatiques terminées dans une file propre au staging.
+- Catégories, utilisateurs, adresses IP et groupes vérifiés.
+- Après redémarrage : analyses et dates d’analyse inchangées.
+- Modèle actif conservé, aucun nouvel apprentissage.
+- Périmètre : service nlp-staging-pilot uniquement.
+- Mapping installé sur le staging avec sauvegarde préalable.
+- Déploiement complet des interfaces SCRUM-39 et production encore à finaliser.
+
+Preuve : preuves/nlp/staging-import-d01114e0-7b0a-44df-ae10-505e7168b7fa.json

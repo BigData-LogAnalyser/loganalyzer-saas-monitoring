@@ -1,0 +1,38 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/opt/loganalyzer:/opt/loganalyzer/checks \
+    NLP_ASSETS_DIR=/assets \
+    NLP_RUN_DIR=/state \
+    NLP_ELASTICSEARCH_URL=http://elasticsearch:9200 \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    HF_HOME=/tmp/huggingface \
+    TOKENIZERS_PARALLELISM=false \
+    OMP_NUM_THREADS=2
+
+WORKDIR /opt/loganalyzer
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY ml/requirements-runtime.freeze.txt /tmp/requirements-runtime.freeze.txt
+
+RUN python -m pip install \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r /tmp/requirements-runtime.freeze.txt \
+    && python -m pip check
+
+COPY ml/ ./ml/
+COPY checks/setup_ml.py checks/nlp_request_worker.py checks/run_nlp_enrichment.py ./checks/
+
+RUN useradd --uid 10001 --create-home nlp \
+    && mkdir -p /state \
+    && chown nlp:nlp /state
+
+USER nlp
+
+CMD ["python", "checks/nlp_request_worker.py"]

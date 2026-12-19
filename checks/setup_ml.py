@@ -1,11 +1,12 @@
 """Installer les configurations Elasticsearch dans le laboratoire ML."""
 
 import json
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-ES_URL = "http://127.0.0.1:49200"
+ES_URL = os.environ.get("NLP_ELASTICSEARCH_URL", "http://127.0.0.1:49200").rstrip("/")
 ROOT = Path(__file__).resolve().parents[1]
 
 

@@ -4,6 +4,7 @@ Démarrer avec le Python venv-nlp-semantic. Un verrou empêche deux instances
 sur le même poste. Une demande interrompue est reprise au redémarrage.
 """
 import argparse
+import os
 import re
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -21,18 +22,36 @@ sys.path.insert(0, str(ROOT / "checks"))
 from setup_ml import call  # noqa: E402 - import après préparation de sys.path
 from ml.source_document import without_search_fields  # noqa: E402 - import après préparation de sys.path
 
-QUEUE = "loganalyzer-ml-nlp-requests-v1"
+EXPECTED_CLUSTER = os.environ.get(
+    "NLP_EXPECTED_CLUSTER", "loganalyzer-ml"
+)
+QUEUES = {
+    "loganalyzer-ml": "loganalyzer-ml-nlp-requests-v1",
+    "loganalyzer-staging": "loganalyzer-staging-nlp-requests-v1",
+}
+if EXPECTED_CLUSTER not in QUEUES:
+    raise RuntimeError("Environnement NLP non autorisé.")
+QUEUE = QUEUES[EXPECTED_CLUSTER]
 INDEX = "loganalyzer-logs-2099.01.02"
-BASE = Path.home() / ".local/state/loganalyzer/ml"
+BASE = Path(os.environ.get(
+    "NLP_ASSETS_DIR", str(Path.home() / ".local/state/loganalyzer/ml")
+))
+RUN_DIR = Path(os.environ.get("NLP_RUN_DIR", str(BASE)))
 
 
 def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def verify_worker_environment():
+    """Contrôler le cluster sans dépendre d’un ancien index de démonstration."""
+    if call("/").get("cluster_name") != EXPECTED_CLUSTER:
+        raise RuntimeError("Cluster différent de l’environnement NLP autorisé.")
+
+
 def ensure_queue():
-    if call("/").get("cluster_name") != "loganalyzer-ml":
-        raise RuntimeError("Cluster différent du laboratoire ML.")
+    if call("/").get("cluster_name") != EXPECTED_CLUSTER:
+        raise RuntimeError("Cluster différent de l’environnement NLP autorisé.")
     try:
         mapping = call(f"/{QUEUE}/_mapping")
     except HTTPError as exc:
@@ -76,8 +95,8 @@ def save_job(hit, job):
 
 
 def verify_request_target(index):
-    if call("/").get("cluster_name") != "loganalyzer-ml":
-        raise RuntimeError("Cluster différent du laboratoire ML.")
+    if call("/").get("cluster_name") != EXPECTED_CLUSTER:
+        raise RuntimeError("Cluster différent de l’environnement NLP autorisé.")
     if index != INDEX and not re.fullmatch(r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}", index):
         raise RuntimeError("Index NLP non autorisé.")
     mapping = call(f"/{index}/_mapping")[index]["mappings"]
@@ -93,8 +112,8 @@ def auto_enqueue(service):
     Le parcours scroll visite toutes les pages. Une demande existante, y compris
     une erreur, n'est pas recréée automatiquement. Cela évite les boucles d'échec.
     """
-    if call("/").get("cluster_name") != "loganalyzer-ml":
-        raise RuntimeError("Le laboratoire ML est requis.")
+    if call("/").get("cluster_name") != EXPECTED_CLUSTER:
+        raise RuntimeError("Cluster différent de l’environnement NLP autorisé.")
     scroll_id = None
     created = 0
     verified = set()
@@ -206,14 +225,14 @@ def main():
     if args.init_only:
         print("File de demandes prête.")
         return
-    BASE.mkdir(parents=True, exist_ok=True)
-    with (BASE / "nlp-request-worker.lock").open("a") as lock:
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    with (RUN_DIR / "nlp-request-worker.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit("Un programme de demandes NLP fonctionne déjà sur ce poste.")
         from ml.enrichment import NlpEnricher, canonical
-        from run_nlp_enrichment import verify_target
+        verify_target = verify_worker_environment
         verify_target()
         enricher = NlpEnricher(BASE)
         print("Programme NLP prêt — Ctrl+C pour arrêter.", flush=True)
