@@ -355,3 +355,50 @@ test("NLP — une analyse existante est affichée sans bouton de relance", async
   assert.equal(page.$("#nlp-request-controls"), null);
   assert.match(page.$("#log-nlp-fields").textContent, /Échec de notification/);
 });
+
+test("NLP — catégorie confirmée, correction ouverte uniquement sur demande", async t => {
+  const page = await mount(t, {
+    keepAnalysis: true,
+    nlp: {
+      decision: "confirmed_by_explicit_evidence",
+      confirmed_category: "auth_success"
+    }
+  });
+  const editor = page.$(".nlp-review-editor");
+  const toggle = page.$(".nlp-review-toggle");
+  assert.equal(editor.hidden, true);
+  assert.equal(toggle.hidden, false);
+  assert.match(page.$(".nlp-review-summary").textContent, /Connexion utilisateur réussie/);
+  assert.equal(page.$(".nlp-review-badge").textContent, "Correction facultative");
+  toggle.click();
+  assert.equal(editor.hidden, false);
+  assert.equal(toggle.getAttribute("aria-expanded"), "true");
+  toggle.click();
+  assert.equal(editor.hidden, true);
+});
+
+test("NLP — résultat à vérifier, formulaire directement ouvert", async t => {
+  const page = await mount(t);
+  assert.equal(page.$(".nlp-review-editor").hidden, false);
+  assert.equal(page.$(".nlp-review-toggle").hidden, true);
+  assert.equal(page.$(".nlp-review-badge").textContent, "À vérifier");
+});
+
+test("NLP — vérification désactivée, aucun formulaire inutilisable affiché", async t => {
+  const page = await mount(t, {
+    fetch: async url => {
+      if (url.includes("message-review")) {
+        return {
+          ok: false,
+          json: async () => ({
+            error: {code: "REVIEW_DISABLED", message: "Désactivé"}
+          })
+        };
+      }
+    }
+  });
+  assert.equal(page.$(".nlp-review-controls").hidden, true);
+  assert.equal(page.$(".nlp-review-toggle").hidden, true);
+  assert.equal(page.$(".nlp-review-badge").textContent, "Indisponible");
+  assert.match(page.$(".nlp-review-state").textContent, /pas activée/);
+});

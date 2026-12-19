@@ -23,6 +23,14 @@
     fields.replaceChildren();
 
     const nlp = documentData.loganalyzer?.nlp;
+    const heading = byId("log-nlp-panel")?.querySelector("h2, h3");
+    if (heading) {
+      heading.textContent = nlp?.confirmed_category
+        ? "Analyse du message — catégorie confirmée"
+        : nlp
+          ? "Analyse du message — à vérifier"
+          : "Analyse du message";
+    }
     if (!nlp || typeof nlp !== "object") {
       status.textContent = "Ce message n’a pas encore été analysé.";
       return;
@@ -334,7 +342,8 @@
       term.textContent = "Votre vérification";
       const reviewBadge = document.createElement("span");
       reviewBadge.className = "nlp-review-badge";
-      reviewBadge.textContent = "À vérifier";
+      reviewBadge.textContent = nlp.confirmed_category
+        ? "Correction facultative" : "À vérifier";
       term.append(reviewBadge);
       const form = document.createElement("dd");
       const select = document.createElement("select");
@@ -368,7 +377,33 @@
       const controls = document.createElement("div");
       controls.className = "nlp-review-controls";
       controls.append(choiceLabel, save);
-      form.append(help, controls, state);
+      const confirmed = Boolean(nlp.confirmed_category);
+      const reviewSummary = document.createElement("p");
+      reviewSummary.className = "nlp-review-summary";
+      reviewSummary.hidden = !confirmed;
+      reviewSummary.textContent = confirmed
+        ? "Catégorie retenue automatiquement : " + label(nlp.confirmed_category)
+        : "";
+
+      const editor = document.createElement("div");
+      editor.className = "nlp-review-editor";
+      editor.hidden = confirmed;
+      editor.append(help, controls, state);
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "button button-outline nlp-review-toggle";
+      toggle.textContent = "Corriger la catégorie";
+      toggle.hidden = !confirmed;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", () => {
+        editor.hidden = !editor.hidden;
+        toggle.setAttribute("aria-expanded", String(!editor.hidden));
+        toggle.textContent = editor.hidden
+          ? "Corriger la catégorie" : "Masquer le formulaire";
+        if (!editor.hidden) select.focus();
+      });
+      form.append(reviewSummary, toggle, editor);
       const card = document.createElement("div");
       card.className = "nlp-review-card";
       card.append(term, form);
@@ -389,7 +424,7 @@
         save.textContent = savedCategory ? "Enregistrer la modification" : "Enregistrer";
         reviewBadge.textContent = savedCategory
           ? (changed ? "Modification en cours" : "Enregistré")
-          : "À vérifier";
+          : (confirmed ? "Correction facultative" : "À vérifier");
         reviewBadge.classList.toggle("is-saved", Boolean(savedCategory) && !changed);
       }
       select.addEventListener("change", () => {
@@ -403,7 +438,11 @@
         });
         const result = await response.json();
         if (!response.ok) {
-          throw new Error(result.error?.message || "Enregistrement impossible.");
+          const error = new Error(
+            result.error?.message || "Enregistrement impossible."
+          );
+          error.code = result.error?.code;
+          throw error;
         }
         return result;
       }
@@ -414,6 +453,9 @@
         if (result.review) {
           select.value = result.review.category;
           savedCategory = result.review.category;
+          reviewSummary.hidden = false;
+          reviewSummary.textContent = "Votre catégorie : " +
+            (categories[savedCategory] || "Indéterminé");
           state.textContent = "Vérification enregistrée : " +
             (categories[result.review.category] || "Indéterminé") +
             ".";
@@ -424,7 +466,17 @@
         syncReview();
       }).catch(error => {
         if (error.name !== "AbortError" && form.isConnected) {
-          state.textContent = error.message;
+          if (error.code === "REVIEW_DISABLED") {
+            controls.hidden = true;
+            help.hidden = true;
+            toggle.hidden = true;
+            editor.hidden = false;
+            reviewBadge.textContent = "Indisponible";
+            state.textContent =
+              "La vérification humaine n’est pas activée dans cet environnement.";
+          } else {
+            state.textContent = error.message;
+          }
         }
       });
 
@@ -447,6 +499,9 @@
           state.textContent =
             "Votre vérification a été enregistrée.";
           savedCategory = select.value;
+          reviewSummary.hidden = false;
+          reviewSummary.textContent = "Votre catégorie : " +
+            (categories[savedCategory] || "Indéterminé");
           requestId = null;
         } catch (error) {
           if (error.name !== "AbortError" && form.isConnected) {
