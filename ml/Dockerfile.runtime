@@ -19,11 +19,13 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY ml/requirements-runtime.freeze.txt /tmp/requirements-runtime.freeze.txt
+COPY ml/requirements-runtime.lock /tmp/requirements-runtime.lock
 
 RUN python -m pip install \
+    --only-binary=:all: \
+    --require-hashes \
     --extra-index-url https://download.pytorch.org/whl/cpu \
-    -r /tmp/requirements-runtime.freeze.txt \
+    -r /tmp/requirements-runtime.lock \
     && python -m pip check
 
 COPY ml/ ./ml/

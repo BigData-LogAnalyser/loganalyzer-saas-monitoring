@@ -541,7 +541,7 @@
         analyze.disabled = false;
       }
     });
-    poll();
+    void poll();
   }
 
   function renderSummary(documentData) {

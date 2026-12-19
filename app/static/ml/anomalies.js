@@ -95,7 +95,9 @@
           button.type = "button";
           button.textContent = label;
           button.disabled = !enabled;
-          button.addEventListener("click", () => loadSources(job, record, nextPage));
+          button.addEventListener("click", () => {
+            void loadSources(job, record, nextPage);
+          });
           panel.append(button);
         }
       } catch (error) {
@@ -138,7 +140,7 @@
           : "La consultation des événements sources reste à raccorder."
       }, null, 2);
       el("investigation").hidden = false;
-      loadSources(job, record, 1);
+      void loadSources(job, record, 1);
       el("investigation").scrollIntoView({behavior: "auto", block: "nearest"});
     }
 
@@ -239,4 +241,6 @@
     el("summary").textContent = "Résultats indisponibles : " + error.message;
     el("summary").setAttribute("role", "alert");
   }
-})();
+})().catch(error => {
+  console.error("Initialisation de la vue ML impossible.", error);
+});

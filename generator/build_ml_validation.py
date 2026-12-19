@@ -25,6 +25,27 @@ def write_json(path, value):
     )
 
 
+def bounded_factor(value):
+    """Limiter la multiplication des événements à vingt exemplaires."""
+    if type(value) is not int or not 1 <= value <= 20:
+        raise ValueError("Le facteur de pic doit être un entier entre 1 et 20.")
+    return value
+
+
+def confined_path(value, workspace):
+    """Refuser les chemins qui sortent du dossier de travail choisi."""
+    root = Path(workspace).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("Le dossier de travail doit être un répertoire.")
+    candidate = Path(value)
+    resolved = (
+        candidate if candidate.is_absolute() else root / candidate
+    ).resolve()
+    if not resolved.is_relative_to(root) or resolved == root:
+        raise ValueError("Le chemin doit rester dans le dossier de travail.")
+    return resolved
+
+
 def apply_incident(event, incident, rng):
     """Retourner les événements produits après une modification."""
     kind = incident["kind"]
@@ -34,7 +55,7 @@ def apply_incident(event, incident, rng):
             return []
 
     if kind == "volume_spike":
-        return [dict(event) for _ in range(incident["factor"])]
+        return [dict(event) for _ in range(bounded_factor(incident["factor"]))]
 
     if kind == "http_errors" and event["event_type"] == "http":
         failed = rng.random() < incident["error_probability"]
@@ -59,9 +80,18 @@ def apply_incident(event, incident, rng):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--workspace", type=Path, default=Path.cwd(),
+        help="Dossier contenant le plan et la destination du corpus",
+    )
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    try:
+        args.plan = confined_path(args.plan, args.workspace)
+        args.output = confined_path(args.output, args.workspace)
+    except (ValueError, OSError, RuntimeError) as error:
+        parser.error(str(error))
 
     plan_bytes = args.plan.read_bytes()
     plan = json.loads(plan_bytes)

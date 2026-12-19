@@ -68,7 +68,12 @@ class RecurrenceTests(unittest.TestCase):
 
     def test_reproducible_identifier(self):
         event = document("Traitement terminé")
-        self.assertEqual(group_document(event), group_document(event))
+        original_message = event["message"]
+        first = group_document(event)
+        second = group_document(dict(event))
+        self.assertEqual(first["id"], second["id"])
+        self.assertEqual(event["message"], original_message)
+        self.assertNotIn("group", event)
 
 
 if __name__ == "__main__":

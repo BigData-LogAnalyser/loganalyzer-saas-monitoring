@@ -102,7 +102,8 @@ def configure(monkeypatch, tmp_path, plan):
     source.write_text(json.dumps(plan), encoding="utf-8")
     output = tmp_path / "generated"
     monkeypatch.setattr(sys, "argv", [
-        "build_ml_validation.py", "--plan", str(source), "--output", str(output),
+        "build_ml_validation.py", "--workspace", str(tmp_path),
+        "--plan", str(source), "--output", str(output),
     ])
     return source, output
 
@@ -170,3 +171,33 @@ def test_overlapping_incidents_are_rejected(builder, event, monkeypatch, tmp_pat
     monkeypatch.setattr(builder, "normal_events", lambda *args: iter([event]))
     with pytest.raises(ValueError, match="superposés"):
         builder.main()
+
+
+@pytest.mark.parametrize("value", [-1, 0, 21, 1000000, True, 2.5, "3", None])
+def test_unbounded_spike_is_rejected(builder, event, value):
+    with pytest.raises(ValueError, match="facteur"):
+        builder.apply_incident(
+            event, {"kind": "volume_spike", "factor": value}, None,
+        )
+
+
+def test_paths_must_remain_inside_workspace(builder, tmp_path):
+    root = tmp_path / "workspace"
+    root.mkdir()
+    assert builder.confined_path("data/output", root) == root / "data/output"
+    with pytest.raises(ValueError):
+        builder.confined_path("../outside", root)
+    with pytest.raises(ValueError):
+        builder.confined_path(tmp_path / "outside", root)
+    with pytest.raises(ValueError):
+        builder.confined_path(root, root)
+
+
+def test_symlink_cannot_escape_workspace(builder, tmp_path):
+    root = tmp_path / "workspace"
+    outside = tmp_path / "outside"
+    root.mkdir()
+    outside.mkdir()
+    (root / "link").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError):
+        builder.confined_path("link/output", root)

@@ -93,7 +93,7 @@ def search_complete_results(es_url, body):
             result.get("timed_out")
             or result.get("_shards", {}).get("failed", 0)
         ):
-            return result
+            break
         if attempt < 2:
             time.sleep(0.1 * (attempt + 1))
     return result

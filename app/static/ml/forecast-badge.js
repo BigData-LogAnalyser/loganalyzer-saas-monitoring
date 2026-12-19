@@ -76,4 +76,6 @@
   } catch (_) {
     // Une lecture impossible ne doit pas afficher de fausse alerte.
   }
-})();
+})().catch(error => {
+  console.error("Initialisation de la vue ML impossible.", error);
+});
