@@ -135,3 +135,42 @@ def test_batch_limit_still_closes_scroll(worker, monkeypatch):
     assert worker.auto_enqueue(ingested_since=START, max_new=2) == 2
     assert len(writes) == 2
     assert cleared == [{"scroll_id": ["scroll-1"]}]
+
+
+@pytest.mark.parametrize("cleanup_status", [404, 503])
+def test_auto_import_cleanup_handles_only_missing_scroll(
+    worker, monkeypatch, cleanup_status,
+):
+    from urllib.error import HTTPError
+
+    calls = []
+
+    def fake_call(path, body=None, method="GET"):
+        calls.append((path, method))
+        if path == "/" and method == "GET":
+            return {"cluster_name": worker.EXPECTED_CLUSTER}
+        if method == "DELETE" and path == "/_search/scroll":
+            raise HTTPError(path, cleanup_status, "Cleanup failed", None, None)
+        if method == "POST" and "/_search?" in path:
+            return {
+                "_scroll_id": "empty-scroll",
+                "timed_out": False,
+                "_shards": {"failed": 0},
+                "hits": {"hits": []},
+            }
+        raise AssertionError((path, method))
+
+    monkeypatch.setattr(worker, "call", fake_call)
+
+    if cleanup_status == 404:
+        assert worker.auto_enqueue(
+            ingested_since="2026-12-19T22:00:00+00:00",
+        ) == 0
+    else:
+        with pytest.raises(HTTPError) as caught:
+            worker.auto_enqueue(
+                ingested_since="2026-12-19T22:00:00+00:00",
+            )
+        assert caught.value.code == 503
+
+    assert ("/_search/scroll", "DELETE") in calls

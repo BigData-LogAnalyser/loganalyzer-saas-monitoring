@@ -203,7 +203,11 @@ def auto_enqueue(service=None, *, ingested_since=None, max_new=100):
             }, "POST")
     finally:
         if scroll_id:
-            call("/_search/scroll", {"scroll_id": [scroll_id]}, "DELETE")
+            try:
+                call("/_search/scroll", {"scroll_id": [scroll_id]}, "DELETE")
+            except HTTPError as error:
+                if error.code != 404:
+                    raise
     if created:
         scope = service or "tous les services"
         print(f"Import automatique — {created} demande(s) ajoutée(s) pour {scope}.", flush=True)
