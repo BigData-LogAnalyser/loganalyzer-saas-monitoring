@@ -151,3 +151,21 @@ Cette section actualise les anciens bilans sans effacer leur historique.
 
 Les expériences ne doivent pas être présentées comme des fonctions
 validées sur des données réelles.
+
+## Généralisation des demandes NLP et déploiement du worker
+
+- Analyse à la demande ouverte aux logs des index datés, sans restriction
+  de service ou d’ancienneté, dans les environnements activés.
+- Bouton proposé lorsqu’un message n’a pas encore d’analyse.
+- File de demandes propre au staging ; contrôle du cluster conservé.
+- Préparation des champs NLP des anciens index, sans réécriture des logs.
+- Comparaison des mappings compatible avec les types objet implicites.
+- Mise à jour du worker raccordée au déploiement automatique staging.
+- Restauration de sa configuration précédente et contrôle de disponibilité
+  si le démarrage ou la préparation des mappings échoue.
+- Validation locale : 689 tests Python, 63 tests frontend,
+  couverture Python 77,81 %.
+- Contrôles de séparation staging/production réussis.
+
+La généralisation reste à vérifier sur le staging après fusion et déploiement.
+L’analyse automatique de tout l’historique n’est pas activée.

@@ -80,7 +80,13 @@ async function mount(t, options = {}) {
     event: {id: "event-1"},
     loganalyzer: {nlp: analysis(options.nlp)}
   };
-  if (options.noAnalysis) delete document.loganalyzer.nlp;
+  if (
+    options.noAnalysis ||
+    (
+      (index === "loganalyzer-logs-2099.01.02" || options.analysisAvailable === true)
+      && !options.keepAnalysis
+    )
+  ) delete document.loganalyzer.nlp;
 
   const requests = [];
   window.fetch = async (url, request = {}) => {
@@ -106,7 +112,11 @@ async function mount(t, options = {}) {
     } else if (String(url).includes("/analysis?")) {
       data = {status: options.jobStatus || "not_requested"};
     } else {
-      data = {id: "log-1", index, document};
+      data = {
+        id: "log-1", index, document,
+        analysis_available: options.analysisAvailable
+          ?? (index === "loganalyzer-logs-2099.01.02")
+      };
     }
     return {ok: true, json: async () => data};
   };
@@ -313,4 +323,35 @@ test("NLP — erreur du serveur pendant l’analyse à la demande", async t => {
   });
   assert.match(page.$("#nlp-request-controls").textContent, /Analyse indisponible/);
   assert.equal(page.$("#nlp-request-controls button").disabled, false);
+});
+
+
+test("NLP — analyse disponible pour un index daté du staging", async t => {
+  const page = await mount(t, {
+    index: "loganalyzer-logs-2026.12.14",
+    analysisAvailable: true
+  });
+  const button = page.$("#nlp-request-controls button");
+  assert.ok(button);
+  button.click();
+  await flush();
+  assert.ok(page.requests.some(request =>
+    request.method === "POST"
+    && request.url.includes("/analysis?")
+    && request.url.includes("2026.12.14")
+  ));
+});
+
+test("NLP — aucun bouton lorsque le serveur désactive l’analyse", async t => {
+  const page = await mount(t, {analysisAvailable: false});
+  assert.equal(page.$("#nlp-request-controls"), null);
+});
+
+
+test("NLP — une analyse existante est affichée sans bouton de relance", async t => {
+  const page = await mount(t, {
+    analysisAvailable: true, keepAnalysis: true
+  });
+  assert.equal(page.$("#nlp-request-controls"), null);
+  assert.match(page.$("#log-nlp-fields").textContent, /Échec de notification/);
 });

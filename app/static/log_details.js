@@ -468,7 +468,10 @@
   function renderNlpAction(data, activeController) {
     const panel = byId("log-nlp-panel");
     byId("nlp-request-controls")?.remove();
-    if (!panel || data.index !== "loganalyzer-logs-2099.01.02") return;
+    if (
+      !panel || data.analysis_available !== true
+      || data.document.loganalyzer?.nlp
+    ) return;
     const controls = document.createElement("div");
     controls.id = "nlp-request-controls";
     const state = document.createElement("p");
