@@ -1,0 +1,36 @@
+#log-nlp-fields .nlp-review-card{
+  grid-column:1/-1;margin-top:16px;padding:20px;
+  background:#fff;border:1px solid #d5e1ee;border-radius:12px
+}
+#log-nlp-fields .nlp-review-card>dt{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin:0 0 10px;
+  color:#203c59;font-size:16px;font-weight:700
+}
+#log-nlp-fields .nlp-review-card>dd{margin:0;min-width:0}
+.nlp-review-help{margin:0 0 16px;color:#586b80}
+.nlp-review-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.nlp-review-label{flex:1;min-width:min(240px,100%);font-weight:600;color:#344b63}
+.nlp-review-label select{
+  display:block;width:100%;min-width:0;margin-top:7px;padding:11px 12px;
+  border:1px solid #bdcddd;border-radius:8px;background:#fff;
+  color:#243447;font:inherit;font-weight:400
+}
+#log-nlp-fields .nlp-review-save{
+  padding:11px 18px;border:1px solid #1464e9;border-radius:8px;
+  background:#1464e9;color:#fff;font:inherit;font-weight:650;cursor:pointer
+}
+#log-nlp-fields .nlp-review-save:disabled{
+  background:#edf2f7;border-color:#dce4ed;color:#718096;cursor:default
+}
+.nlp-review-badge{
+  padding:4px 10px;border-radius:20px;font-size:12px;font-weight:650;
+  background:#fff4da;color:#805800
+}
+.nlp-review-badge.is-saved{background:#e4f5eb;color:#17643c}
+.nlp-review-state{margin:12px 0 0;font-size:13px;color:#52677d;overflow-wrap:anywhere}
+@media(max-width:600px){
+  #log-nlp-fields .nlp-review-card{padding:15px}
+  .nlp-review-controls{display:block}
+  #log-nlp-fields .nlp-review-save{width:100%;margin-top:12px}
+}

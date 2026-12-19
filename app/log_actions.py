@@ -384,4 +384,138 @@ def register_log_actions(app):
             current_app.logger.exception("Lecture des sources ML impossible")
             return json_error("SOURCE_UNAVAILABLE", "Sources temporairement indisponibles.", 503)
 
+    # SCRUM39_HUMAN_REVIEW
+
+    @actions.route("/api/v1/ml/message-review", methods=["GET", "POST"])
+    def message_review():
+        from datetime import datetime, timezone
+        import hashlib
+        from uuid import UUID
+
+        from pymongo import MongoClient
+        from pymongo.errors import DuplicateKeyError, PyMongoError
+
+        if (
+            os.environ.get("NLP_DEMO_REQUESTS_ENABLED") != "1"
+            or os.environ.get("MONGODB_DATABASE") != "loganalyzer_ml"
+        ):
+            return json_error("REVIEW_DISABLED", "Vérification disponible au laboratoire uniquement.", 404)
+
+        if (
+            set(request.args) != {"index", "event_id"}
+            or any(len(request.args.getlist(key)) != 1 for key in request.args)
+        ):
+            return json_error("INVALID_PARAMETER", "Paramètres incorrects.", 400)
+
+        index = request.args["index"]
+        event_id = request.args["event_id"]
+        if not INDEX_PATTERN.fullmatch(index) or not event_id.strip() or len(event_id) > 200:
+            return json_error("INVALID_PARAMETER", "Index ou événement incorrect.", 400)
+
+        payload = None
+        if request.method == "POST":
+            if request.mimetype != "application/json":
+                return json_error("INVALID_PARAMETER", "Une demande JSON est requise.", 415)
+            origin = request.headers.get("Origin")
+            if origin and origin != request.host_url.rstrip("/"):
+                return json_error("INVALID_ORIGIN", "Origine refusée.", 403)
+            payload = request.get_json(silent=True)
+            categories = {
+                "auth_success", "auth_failure", "notification_success",
+                "notification_failure", "notification_pending", "sql_normal",
+                "sql_slow", "sql_cancelled", "sql_failure", "report_ready",
+                "report_pending", "report_failure", "connector_success",
+                "connector_retry", "connector_disabled", "undetermined",
+            }
+            if (
+                not isinstance(payload, dict)
+                or set(payload) != {"category", "source_sha256", "request_id"}
+                or not isinstance(payload.get("category"), str)
+                or payload["category"] not in categories
+                or not isinstance(payload.get("source_sha256"), str)
+                or not re.fullmatch(r"[a-f0-9]{64}", payload["source_sha256"])
+            ):
+                return json_error("INVALID_PARAMETER", "Vérification incorrecte.", 400)
+            try:
+                UUID(payload["request_id"])
+            except (ValueError, TypeError, AttributeError):
+                return json_error("INVALID_PARAMETER", "Identifiant de demande incorrect.", 400)
+
+        try:
+            import json
+            from copy import deepcopy
+
+            with elasticsearch_client() as client:
+                if client.info().get("cluster_name") != "loganalyzer-ml":
+                    return json_error("WRONG_CLUSTER", "Le laboratoire ML est requis.", 503)
+                result = client.search(
+                    index=index, query={"term": {"event.id": event_id}},
+                    size=2, track_total_hits=True,
+                    allow_partial_search_results=False, timeout="5s",
+                )
+            if result.get("timed_out") or result.get("_shards", {}).get("failed", 0):
+                raise RuntimeError("Lecture incomplète.")
+            total = result["hits"]["total"]
+            if total["relation"] != "eq" or total["value"] > 1:
+                return json_error("AMBIGUOUS_LOG", "Événement ambigu.", 409)
+            if not total["value"]:
+                return json_error("LOG_NOT_FOUND", "Événement introuvable.", 404)
+
+            hit = result["hits"]["hits"][0]
+            source = deepcopy(hit["_source"])
+            metadata = source.get("loganalyzer", {})
+            analysis = metadata.get("nlp", {})
+            if not isinstance(analysis, dict) or not analysis:
+                return json_error("ANALYSIS_REQUIRED", "Analyse NLP absente.", 409)
+            for field in ("nlp", "search_text", "search_values"):
+                metadata.pop(field, None)
+            fingerprint = hashlib.sha256(json.dumps(
+                source, sort_keys=True, ensure_ascii=False,
+                separators=(",", ":"), allow_nan=False,
+            ).encode()).hexdigest()
+
+            identity = {
+                "index": index, "log_id": hit["_id"], "source_sha256": fingerprint,
+            }
+            with MongoClient(
+                host=os.environ.get("MONGODB_HOST", "mongodb"),
+                port=int(os.environ.get("MONGODB_PORT", "27017")),
+                serverSelectionTimeoutMS=3000,
+                connectTimeoutMS=3000, socketTimeoutMS=5000,
+            ) as mongo:
+                collection = mongo["loganalyzer_ml"]["nlp_reviews"]
+                if payload is not None:
+                    if payload["source_sha256"] != fingerprint:
+                        return json_error("SOURCE_CHANGED", "Le log a changé. Rouvrez sa fiche.", 409)
+                    row = {
+                        "_id": payload["request_id"],
+                        **identity,
+                        "category": payload["category"],
+                        "reviewed_at": datetime.now(timezone.utc).isoformat(),
+                        "model_policy_id": analysis.get("policy_id"),
+                        "model_suggestion": analysis.get("suggested_category"),
+                        "scope": "laboratory_without_authenticated_reviewer",
+                        "eligible_for_training": False,
+                    }
+                    try:
+                        collection.insert_one(row)
+                    except DuplicateKeyError:
+                        previous = collection.find_one({"_id": row["_id"]})
+                        if not previous or any(
+                            previous.get(key) != row.get(key)
+                            for key in (*identity, "category")
+                        ):
+                            return json_error("REQUEST_CONFLICT", "Demande déjà utilisée.", 409)
+
+                review = collection.find_one(
+                    identity, sort=[("reviewed_at", -1), ("_id", -1)],
+                )
+            response = jsonify(source_sha256=fingerprint, review=review)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+        except (ApiError, TransportError, PyMongoError, OSError, ValueError,
+                KeyError, TypeError, RuntimeError):
+            current_app.logger.exception("Vérification humaine indisponible")
+            return json_error("REVIEW_UNAVAILABLE", "Vérification temporairement indisponible.", 503)
+
     app.register_blueprint(actions)

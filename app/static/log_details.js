@@ -48,13 +48,13 @@
 
     const decisionLabels = {
       known_topic_only:
-        "Sujet identifié ; la catégorie proposée par le modèle n’a pas été retenue. À vérifier.",
+        "Sujet identifié, mais aucun type de message retenu automatiquement. À vérifier.",
       confirmed_by_explicit_evidence:
         "Résultat confirmé par les informations du log et/ou les règles.",
       suggestion_only:
         "À vérifier : le modèle propose une catégorie sans confirmation explicite.",
       unknown_candidate:
-        "À vérifier : la proposition automatique n’a pas été retenue.",
+        "Formulation à examiner : le modèle n’a pas retenu de type de message.",
       review_required:
         "À vérifier : des informations sont ambiguës ou contradictoires.",
       undetermined:
@@ -92,6 +92,25 @@
     if (businessAction) add(fields, "Action enregistrée", businessAction.value);
     add(fields, "Proposition du modèle", label(nlp.suggested_category));
     add(fields, "Résultat confirmé", label(nlp.confirmed_category));
+
+    // SCRUM39_UNKNOWN_MESSAGE_EXPLANATION
+    if (
+      !nlp.confirmed_category &&
+      ["unknown_candidate", "known_topic_only"].includes(nlp.decision)
+    ) {
+      add(
+        fields,
+        "Comment comprendre ce résultat ?",
+        "Ce message peut être une autre façon de décrire un événement connu, " +
+        "ou appartenir à un type absent des exemples. Une vérification est nécessaire."
+      );
+      add(
+        fields,
+        "Nouveau type de message ?",
+        "Non déterminé automatiquement."
+      );
+    }
+
 
     const explanations = [];
     const reasons = Array.isArray(nlp.reasons) ? nlp.reasons : [];
@@ -307,6 +326,141 @@
     details.append(summary, technicalFields);
     technicalDescription.append(details);
     fields.append(technicalTerm, technicalDescription);
+
+    // SCRUM39_HUMAN_REVIEW
+    if (index && documentData.event?.id) {
+      const term = document.createElement("dt");
+      // SCRUM39_REVIEW_CARD
+      term.textContent = "Votre vérification";
+      const reviewBadge = document.createElement("span");
+      reviewBadge.className = "nlp-review-badge";
+      reviewBadge.textContent = "À vérifier";
+      term.append(reviewBadge);
+      const form = document.createElement("dd");
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Catégorie choisie après vérification");
+      for (const [value, title] of [
+        ["", "Choisir après vérification…"],
+        ...Object.entries(categories),
+        ["undetermined", "Indéterminé — je ne peux pas confirmer"]
+      ]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = title;
+        select.append(option);
+      }
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "nlp-review-save";
+      save.textContent = "Enregistrer ma vérification";
+      save.disabled = true;
+      const state = document.createElement("p");
+      state.setAttribute("aria-live", "polite");
+      state.className = "nlp-review-state";
+      state.textContent = "Chargement de votre dernière vérification…";
+      const help = document.createElement("p");
+      help.className = "nlp-review-help";
+      help.textContent = "Après lecture du message, choisissez la catégorie qui vous semble correcte.";
+      const choiceLabel = document.createElement("label");
+      choiceLabel.className = "nlp-review-label";
+      choiceLabel.textContent = "Catégorie retenue";
+      choiceLabel.append(select);
+      const controls = document.createElement("div");
+      controls.className = "nlp-review-controls";
+      controls.append(choiceLabel, save);
+      form.append(help, controls, state);
+      const card = document.createElement("div");
+      card.className = "nlp-review-card";
+      card.append(term, form);
+      fields.append(card);
+
+      const parameters = new URLSearchParams({
+        index, event_id: documentData.event.id
+      });
+      const endpoint = "/api/v1/ml/message-review?" + parameters;
+      const signal = controller?.signal;
+      let fingerprint = null;
+      let requestId = null;
+      let savedCategory = null;
+
+      function syncReview() {
+        const changed = Boolean(select.value) && select.value !== savedCategory;
+        save.disabled = !fingerprint || !changed;
+        save.textContent = savedCategory ? "Enregistrer la modification" : "Enregistrer";
+        reviewBadge.textContent = savedCategory
+          ? (changed ? "Modification en cours" : "Enregistré")
+          : "À vérifier";
+        reviewBadge.classList.toggle("is-saved", Boolean(savedCategory) && !changed);
+      }
+      select.addEventListener("change", () => {
+        requestId = null;
+        syncReview();
+      });
+
+      async function readReview(options = {}) {
+        const response = await fetch(endpoint, {
+          ...options, signal, cache: "no-store"
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error?.message || "Enregistrement impossible.");
+        }
+        return result;
+      }
+
+      readReview().then(result => {
+        if (!form.isConnected) return;
+        fingerprint = result.source_sha256;
+        if (result.review) {
+          select.value = result.review.category;
+          savedCategory = result.review.category;
+          state.textContent = "Vérification enregistrée : " +
+            (categories[result.review.category] || "Indéterminé") +
+            ".";
+        } else {
+          state.textContent =
+            "Vous pouvez aussi choisir « Indéterminé » si vous hésitez.";
+        }
+        syncReview();
+      }).catch(error => {
+        if (error.name !== "AbortError" && form.isConnected) {
+          state.textContent = error.message;
+        }
+      });
+
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        select.disabled = true;
+        save.textContent = "Enregistrement…";
+        requestId ||= crypto.randomUUID();
+        try {
+          await readReview({
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+              category: select.value,
+              source_sha256: fingerprint,
+              request_id: requestId
+            })
+          });
+          if (!form.isConnected) return;
+          state.textContent =
+            "Votre vérification a été enregistrée.";
+          savedCategory = select.value;
+          requestId = null;
+        } catch (error) {
+          if (error.name !== "AbortError" && form.isConnected) {
+            state.textContent = error.message;
+          }
+        } finally {
+          if (form.isConnected) {
+            select.disabled = false;
+            syncReview();
+          }
+        }
+      });
+    }
+
   }
 
 
