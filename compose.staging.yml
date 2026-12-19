@@ -2,6 +2,7 @@ services:
   webapp:
     environment:
       NLP_REQUESTS_ENABLED: "1"
+      NLP_REVIEWS_ENABLED: "1"
       NLP_EXPECTED_CLUSTER: loganalyzer-staging
     restart: unless-stopped
     build: !reset null

@@ -424,11 +424,31 @@ def register_log_actions(app):
         from pymongo import MongoClient
         from pymongo.errors import DuplicateKeyError, PyMongoError
 
+        expected_cluster = os.environ.get(
+            "NLP_EXPECTED_CLUSTER", "loganalyzer-ml"
+        )
+        databases = {
+            "loganalyzer-ml": "loganalyzer_ml",
+            "loganalyzer-staging": "loganalyzer_staging",
+        }
+        database_name = databases.get(expected_cluster)
+        enabled = (
+            os.environ.get("NLP_REVIEWS_ENABLED") == "1"
+            or (
+                expected_cluster == "loganalyzer-ml"
+                and os.environ.get("NLP_DEMO_REQUESTS_ENABLED") == "1"
+            )
+        )
         if (
-            os.environ.get("NLP_DEMO_REQUESTS_ENABLED") != "1"
-            or os.environ.get("MONGODB_DATABASE") != "loganalyzer_ml"
+            not enabled
+            or database_name is None
+            or os.environ.get("MONGODB_DATABASE") != database_name
         ):
-            return json_error("REVIEW_DISABLED", "Vérification disponible au laboratoire uniquement.", 404)
+            return json_error(
+                "REVIEW_DISABLED",
+                "Vérification humaine non activée dans cet environnement.",
+                404,
+            )
 
         if (
             set(request.args) != {"index", "event_id"}
@@ -475,8 +495,12 @@ def register_log_actions(app):
             from copy import deepcopy
 
             with elasticsearch_client() as client:
-                if client.info().get("cluster_name") != "loganalyzer-ml":
-                    return json_error("WRONG_CLUSTER", "Le laboratoire ML est requis.", 503)
+                if client.info().get("cluster_name") != expected_cluster:
+                    return json_error(
+                        "WRONG_CLUSTER",
+                        "Cluster différent de l’environnement de vérification.",
+                        503,
+                    )
                 result = client.search(
                     index=index, query={"term": {"event.id": event_id}},
                     size=2, track_total_hits=True,
@@ -512,7 +536,7 @@ def register_log_actions(app):
                 serverSelectionTimeoutMS=3000,
                 connectTimeoutMS=3000, socketTimeoutMS=5000,
             ) as mongo:
-                collection = mongo["loganalyzer_ml"]["nlp_reviews"]
+                collection = mongo[database_name]["nlp_reviews"]
                 if payload is not None:
                     if payload["source_sha256"] != fingerprint:
                         return json_error("SOURCE_CHANGED", "Le log a changé. Rouvrez sa fiche.", 409)
@@ -523,7 +547,11 @@ def register_log_actions(app):
                         "reviewed_at": datetime.now(timezone.utc).isoformat(),
                         "model_policy_id": analysis.get("policy_id"),
                         "model_suggestion": analysis.get("suggested_category"),
-                        "scope": "laboratory_without_authenticated_reviewer",
+                        "scope": (
+                            "staging_without_authenticated_reviewer"
+                            if expected_cluster == "loganalyzer-staging"
+                            else "laboratory_without_authenticated_reviewer"
+                        ),
                         "eligible_for_training": False,
                     }
                     try:
