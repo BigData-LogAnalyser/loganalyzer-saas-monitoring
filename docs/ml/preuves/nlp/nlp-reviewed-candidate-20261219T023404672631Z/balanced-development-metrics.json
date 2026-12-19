@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-19T02:36:38.611688+00:00",
+  "training_distinct_forms": 121,
+  "training_sources_sha256": {
+    "nlp-reviewed-candidate-20261219T023404672631Z/train.jsonl": "acc8845ff7319164e82c4bd1b226f313fec3f0082864dcf8ab41b71a0f629dc7",
+    "nlp-reviewed-candidate-20261219T023404672631Z/train-truth.jsonl": "31f648858bcf1362fb886070d311483dd2e109b23a18e2e2c87c78bfd58d6b1a"
+  },
+  "excluded_validation_overlap": 0,
+  "by_topic": {
+    "database": {
+      "total": 8,
+      "topic_correct": 8,
+      "category_correct": 8,
+      "result_correct_with_expected_topic": 8
+    },
+    "notification": {
+      "total": 6,
+      "topic_correct": 6,
+      "category_correct": 5,
+      "result_correct_with_expected_topic": 5
+    },
+    "report": {
+      "total": 6,
+      "topic_correct": 6,
+      "category_correct": 5,
+      "result_correct_with_expected_topic": 5
+    },
+    "connector": {
+      "total": 6,
+      "topic_correct": 6,
+      "category_correct": 6,
+      "result_correct_with_expected_topic": 6
+    },
+    "authentication": {
+      "total": 4,
+      "topic_correct": 4,
+      "category_correct": 4,
+      "result_correct_with_expected_topic": 4
+    }
+  },
+  "known_correct": 28,
+  "known_total": 30,
+  "normalization_sha256": "74856bcadc11bb6646a4e06d5f05f5e4510c82b1c5f8757d39f9ad34e3890a90",
+  "script_sha256": "cd3ffee98e19ca56959f4b529990d63c329101e2fa5b8fc10d4be8a26532acf5",
+  "limitations": [
+    "Validation de développement déjà examinée.",
+    "Corpus synthétique équilibré, pas de données réelles.",
+    "Même architecture que la variante hiérarchique précédente ; corpus différent.",
+    "Aucun rejet des inconnus validé par cette expérience.",
+    "Les sorties restent des propositions ML."
+  ]
+}

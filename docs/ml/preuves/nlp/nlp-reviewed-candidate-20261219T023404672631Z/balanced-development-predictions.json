@@ -1,0 +1,590 @@
+[
+  {
+    "message": "La base a répondu au-delà du délai de référence",
+    "expected": {
+      "source_line": 1,
+      "category": "sql_slow",
+      "topic": "database",
+      "result": "slow",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": "slow"
+  },
+  {
+    "message": "La notification est préparée mais son envoi reste à effectuer",
+    "expected": {
+      "source_line": 2,
+      "category": "notification_pending",
+      "topic": "notification",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "pending",
+    "proposed_category": "notification_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "Le message de notification a bien été remis",
+    "expected": {
+      "source_line": 3,
+      "category": "notification_success",
+      "topic": "notification",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "success",
+    "proposed_category": "notification_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "Le document de synthèse demandé est prêt à être ouvert",
+    "expected": {
+      "source_line": 4,
+      "category": "report_ready",
+      "topic": "report",
+      "result": "ready",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "diagnostic_result_given_expected_topic": "ready"
+  },
+  {
+    "message": "Le certificat TLS a dépassé sa date de validité",
+    "expected": {
+      "source_line": 5,
+      "category": "certificate_expired",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Le message de notification attend le prochain passage du service",
+    "expected": {
+      "source_line": 6,
+      "category": "notification_pending",
+      "topic": "notification",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "pending",
+    "proposed_category": "notification_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "La base a répondu dans le délai de référence",
+    "expected": {
+      "source_line": 7,
+      "category": "sql_normal",
+      "topic": "database",
+      "result": "normal",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "normal",
+    "proposed_category": "sql_normal",
+    "diagnostic_result_given_expected_topic": "normal"
+  },
+  {
+    "message": "Le compte a été verrouillé par un administrateur",
+    "expected": {
+      "source_line": 8,
+      "category": "account_locked",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Le message de notification n'a pas pu être remis",
+    "expected": {
+      "source_line": 9,
+      "category": "notification_failure",
+      "topic": "notification",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La banque a refusé le paiement",
+    "expected": {
+      "source_line": 10,
+      "category": "payment_failure",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Une erreur empêche définitivement la livraison de la notification",
+    "expected": {
+      "source_line": 11,
+      "category": "notification_failure",
+      "topic": "notification",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La liaison interservices est hors service par décision administrative",
+    "expected": {
+      "source_line": 12,
+      "category": "connector_disabled",
+      "topic": "connector",
+      "result": "disabled",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "disabled",
+    "proposed_category": "connector_disabled",
+    "diagnostic_result_given_expected_topic": "disabled"
+  },
+  {
+    "message": "La mesure du temps SQL correspond au fonctionnement normal",
+    "expected": {
+      "source_line": 13,
+      "category": "sql_normal",
+      "topic": "database",
+      "result": "normal",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "normal",
+    "proposed_category": "sql_normal",
+    "diagnostic_result_given_expected_topic": "normal"
+  },
+  {
+    "message": "Le schéma de la base de données a été migré",
+    "expected": {
+      "source_line": 14,
+      "category": "database_migration",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Les informations de connexion permettent l'accès au compte",
+    "expected": {
+      "source_line": 15,
+      "category": "auth_success",
+      "topic": "authentication",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "success",
+    "proposed_category": "auth_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "Le demandeur a mis fin au traitement SQL",
+    "expected": {
+      "source_line": 16,
+      "category": "sql_cancelled",
+      "topic": "database",
+      "result": "cancelled",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "cancelled",
+    "proposed_category": "sql_cancelled",
+    "diagnostic_result_given_expected_topic": "cancelled"
+  },
+  {
+    "message": "Le document de synthèse demandé attend encore d'être finalisé",
+    "expected": {
+      "source_line": 17,
+      "category": "report_pending",
+      "topic": "report",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "pending",
+    "proposed_category": "report_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "Le traitement de la requête SQL se solde par un échec",
+    "expected": {
+      "source_line": 18,
+      "category": "sql_failure",
+      "topic": "database",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La version logicielle du connecteur a été mise à jour",
+    "expected": {
+      "source_line": 19,
+      "category": "connector_updated",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La session a expiré après une longue inactivité",
+    "expected": {
+      "source_line": 20,
+      "category": "session_expired",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La production du rapport est achevée et son résultat est disponible",
+    "expected": {
+      "source_line": 21,
+      "category": "report_ready",
+      "topic": "report",
+      "result": "ready",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "diagnostic_result_given_expected_topic": "ready"
+  },
+  {
+    "message": "Le contrôle d'identité est négatif, la session ne peut pas être établie",
+    "expected": {
+      "source_line": 22,
+      "category": "auth_failure",
+      "topic": "authentication",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La notification a été supprimée de l'historique",
+    "expected": {
+      "source_line": 23,
+      "category": "notification_deleted",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La liaison interservices nécessite une tentative supplémentaire",
+    "expected": {
+      "source_line": 24,
+      "category": "connector_retry",
+      "topic": "connector",
+      "result": "retry",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": "retry"
+  },
+  {
+    "message": "La sauvegarde du serveur a échoué",
+    "expected": {
+      "source_line": 25,
+      "category": "backup_failure",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "disabled",
+    "proposed_category": "connector_disabled",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La sauvegarde du serveur est terminée",
+    "expected": {
+      "source_line": 26,
+      "category": "backup_success",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "disabled",
+    "proposed_category": "connector_disabled",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La mesure du temps SQL révèle une dégradation de la durée",
+    "expected": {
+      "source_line": 27,
+      "category": "sql_slow",
+      "topic": "database",
+      "result": "slow",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": "slow"
+  },
+  {
+    "message": "La production du rapport se poursuit, son résultat reste indisponible",
+    "expected": {
+      "source_line": 28,
+      "category": "report_pending",
+      "topic": "report",
+      "result": "pending",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "Le système prévoit de joindre une nouvelle fois le service distant",
+    "expected": {
+      "source_line": 29,
+      "category": "connector_retry",
+      "topic": "connector",
+      "result": "retry",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "diagnostic_result_given_expected_topic": "retry"
+  },
+  {
+    "message": "La préparation du document de synthèse s'est soldée par un échec",
+    "expected": {
+      "source_line": 30,
+      "category": "report_failure",
+      "topic": "report",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La notification est livrée, aucune nouvelle livraison n'est nécessaire",
+    "expected": {
+      "source_line": 31,
+      "category": "notification_success",
+      "topic": "notification",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "pending",
+    "proposed_category": "notification_pending",
+    "diagnostic_result_given_expected_topic": "pending"
+  },
+  {
+    "message": "La construction du rapport a été interrompue par une erreur technique",
+    "expected": {
+      "source_line": 32,
+      "category": "report_failure",
+      "topic": "report",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "La liaison interservices est active et utilisable",
+    "expected": {
+      "source_line": 33,
+      "category": "connector_success",
+      "topic": "connector",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "success",
+    "proposed_category": "connector_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "Le service externe répond normalement au connecteur",
+    "expected": {
+      "source_line": 34,
+      "category": "connector_success",
+      "topic": "connector",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "success",
+    "proposed_category": "connector_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "L'ordre d'annuler la requête de base de données a été appliqué",
+    "expected": {
+      "source_line": 35,
+      "category": "sql_cancelled",
+      "topic": "database",
+      "result": "cancelled",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "cancelled",
+    "proposed_category": "sql_cancelled",
+    "diagnostic_result_given_expected_topic": "cancelled"
+  },
+  {
+    "message": "Le disque ne possède plus d'espace libre",
+    "expected": {
+      "source_line": 36,
+      "category": "disk_full",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "Les informations de connexion empêchent l'accès au compte",
+    "expected": {
+      "source_line": 37,
+      "category": "auth_failure",
+      "topic": "authentication",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "Le contrôle d'identité est concluant, la session est établie",
+    "expected": {
+      "source_line": 38,
+      "category": "auth_success",
+      "topic": "authentication",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "success",
+    "proposed_category": "auth_success",
+    "diagnostic_result_given_expected_topic": "success"
+  },
+  {
+    "message": "Le rapport a été effacé par son propriétaire",
+    "expected": {
+      "source_line": 39,
+      "category": "report_deleted",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "report",
+    "proposed_result": "failure",
+    "proposed_category": "report_failure",
+    "diagnostic_result_given_expected_topic": null
+  },
+  {
+    "message": "La base ne peut pas exécuter la requête à cause d'une erreur technique",
+    "expected": {
+      "source_line": 40,
+      "category": "sql_failure",
+      "topic": "database",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": "sql_failure",
+    "diagnostic_result_given_expected_topic": "failure"
+  },
+  {
+    "message": "Le système interdit désormais les échanges du connecteur externe",
+    "expected": {
+      "source_line": 41,
+      "category": "connector_disabled",
+      "topic": "connector",
+      "result": "disabled",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "disabled",
+    "proposed_category": "connector_disabled",
+    "diagnostic_result_given_expected_topic": "disabled"
+  },
+  {
+    "message": "Le paiement a été confirmé par la banque",
+    "expected": {
+      "source_line": 42,
+      "category": "payment_success",
+      "topic": null,
+      "result": null,
+      "known_type": false
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "success",
+    "proposed_category": "notification_success",
+    "diagnostic_result_given_expected_topic": null
+  }
+]
