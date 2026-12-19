@@ -101,6 +101,9 @@ if ! git diff --quiet "$revision" -- docker-compose.yml "compose.$target.yml" .e
   echo "Configuration locale différente de celle du commit demandé." >&2
   exit 1
 fi
+if [[ $target == staging ]]; then
+  python3 ci/staging_nlp.py preflight "$revision"
+fi
 command -v curl >/dev/null
 up=("${compose[@]}" up -d --no-build --wait --wait-timeout 600)
 bash ci/pull-retry.sh "${compose[@]}" pull --policy missing redis mongodb elasticsearch kafka logstash kibana
@@ -124,4 +127,7 @@ http=(curl --noproxy '*' -sS --max-time 60)
 "${http[@]}" -f "http://127.0.0.1:$WEB_PORT/health" |
   python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("status") != "ok")'
 "${compose[@]}" ps -a
+if [[ $target == staging ]]; then
+  python3 ci/staging_nlp.py deploy "$revision"
+fi
 echo "$target opérationnel sur http://localhost:$WEB_PORT et $KIBANA_PUBLIC_URL"

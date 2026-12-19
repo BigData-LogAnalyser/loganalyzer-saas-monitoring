@@ -138,3 +138,86 @@ def test_concurrent_creation_returns_conflict(analysis_api):
     response = client.post(URL, json={})
     assert response.status_code == 409
     assert response.json["error"]["code"] == "REQUEST_CONFLICT"
+
+
+@pytest.mark.parametrize("service", [
+    "task-service", "report-service", "autre-service",
+])
+def test_staging_queues_a_dated_log_from_any_service(
+    analysis_api, monkeypatch, service,
+):
+    import hashlib
+
+    client, backend = analysis_api
+    monkeypatch.setenv("NLP_REQUESTS_ENABLED", "1")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-staging")
+    monkeypatch.delenv("NLP_DEMO_REQUESTS_ENABLED", raising=False)
+    backend.info.return_value = {"cluster_name": "loganalyzer-staging"}
+    staging_queue = "loganalyzer-staging-nlp-requests-v1"
+    target = "loganalyzer-logs-2026.12.14"
+    backend.indices.get_mapping.return_value = {
+        staging_queue: {"mappings": {
+            "_meta": {"purpose": "scrum39-nlp-requests"},
+        }},
+    }
+
+    def get_document(*, index, id):
+        if index == staging_queue:
+            raise NotFoundError(
+                "absent", meta=SimpleNamespace(status=404), body={},
+            )
+        assert index == target
+        return {"_source": {
+            "message": "Événement à analyser", "service": {"name": service},
+        }}
+
+    backend.get.side_effect = get_document
+    response = client.post(
+        "/api/v1/logs/example/analysis?index=" + target, json={},
+    )
+    assert response.status_code == 202
+    options = backend.index.call_args.kwargs
+    assert options["index"] == staging_queue
+    assert options["document"]["target_index"] == target
+    expected = hashlib.sha256((target + "\0example").encode()).hexdigest()
+    assert options["id"] == expected
+
+
+def test_staging_refuses_a_connection_to_the_laboratory(analysis_api, monkeypatch):
+    client, backend = analysis_api
+    monkeypatch.setenv("NLP_REQUESTS_ENABLED", "1")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-staging")
+    backend.info.return_value = {"cluster_name": "loganalyzer-ml"}
+    response = client.post(
+        "/api/v1/logs/example/analysis?index=loganalyzer-logs-2026.12.14",
+        json={},
+    )
+    assert response.status_code == 503
+    backend.index.assert_not_called()
+
+
+@pytest.mark.parametrize("has_analysis", [False, True])
+def test_detail_exposes_analysis_only_when_missing(
+    analysis_api, monkeypatch, has_analysis,
+):
+    client, backend = analysis_api
+    monkeypatch.setenv("NLP_REQUESTS_ENABLED", "1")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-staging")
+    source = {"message": "Message de test", "loganalyzer": {}}
+    if has_analysis:
+        source["loganalyzer"]["nlp"] = {"decision": "undetermined"}
+    backend.search.return_value = {
+        "timed_out": False, "_shards": {"failed": 0},
+        "hits": {
+            "total": {"value": 1, "relation": "eq"},
+            "hits": [{
+                "_id": "example", "_index": "loganalyzer-logs-2026.12.14",
+                "_source": source,
+            }],
+        },
+    }
+    response = client.get(
+        "/api/v1/logs/example?index=loganalyzer-logs-2026.12.14",
+    )
+    assert response.status_code == 200
+    assert response.json["analysis_available"] is (not has_analysis)

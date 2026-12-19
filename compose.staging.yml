@@ -1,5 +1,8 @@
 services:
   webapp:
+    environment:
+      NLP_REQUESTS_ENABLED: "1"
+      NLP_EXPECTED_CLUSTER: loganalyzer-staging
     restart: unless-stopped
     build: !reset null
     image: ghcr.io/bigdata-loganalyser/loganalyzer-webapp:${STAGING_REVISION:?Révision manquante}

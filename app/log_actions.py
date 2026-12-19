@@ -112,6 +112,21 @@ def register_log_actions(app):
             id=hit["_id"],
             index=hit["_index"],
             document=hit["_source"],
+            analysis_available=(
+                (
+                    os.environ.get("NLP_REQUESTS_ENABLED") == "1"
+                    or os.environ.get("NLP_DEMO_REQUESTS_ENABLED") == "1"
+                )
+                and os.environ.get(
+                    "NLP_EXPECTED_CLUSTER", "loganalyzer-ml"
+                ) in {"loganalyzer-ml", "loganalyzer-staging"}
+                and re.fullmatch(
+                    r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}", hit["_index"]
+                ) is not None
+                and isinstance(hit["_source"].get("message"), str)
+                and bool(hit["_source"]["message"].strip())
+                and not hit["_source"].get("loganalyzer", {}).get("nlp")
+            ),
         )
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -214,21 +229,35 @@ def register_log_actions(app):
     from datetime import datetime, timezone
     from elasticsearch import ConflictError, NotFoundError
 
-    queue_index = "loganalyzer-ml-nlp-requests-v1"
-    demo_index = "loganalyzer-logs-2099.01.02"
+    queues = {
+        "loganalyzer-ml": "loganalyzer-ml-nlp-requests-v1",
+        "loganalyzer-staging": "loganalyzer-staging-nlp-requests-v1",
+    }
 
-    def nlp_request_key(log_id):
-        return hashlib.sha256((demo_index + "\0" + log_id).encode()).hexdigest()
+    def nlp_request_key(index, log_id):
+        return hashlib.sha256((index + "\0" + log_id).encode()).hexdigest()
 
     @actions.route("/api/v1/logs/<string:log_id>/analysis", methods=["GET", "POST"])
     def nlp_analysis_request(log_id):
-        if os.environ.get("NLP_DEMO_REQUESTS_ENABLED") != "1":
+        if (
+            os.environ.get("NLP_REQUESTS_ENABLED") != "1"
+            and os.environ.get("NLP_DEMO_REQUESTS_ENABLED") != "1"
+        ):
             return json_error("NLP_DISABLED", "Analyse ponctuelle non activée.", 404)
+        expected_cluster = os.environ.get(
+            "NLP_EXPECTED_CLUSTER", "loganalyzer-ml"
+        )
+        if expected_cluster not in queues:
+            return json_error("NLP_DISABLED", "Environnement NLP non autorisé.", 503)
+        queue_index = queues[expected_cluster]
+        target_index = request.args.get("index", "")
         if (set(request.args) != {"index"}
             or len(request.args.getlist("index")) != 1
-            or request.args.get("index") != demo_index
+            or not re.fullmatch(
+                r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}", target_index
+            )
                 or not log_id.strip() or len(log_id) > 200):
-            return json_error("INVALID_PARAMETER", "Seul l’index de démonstration est autorisé.", 400)
+            return json_error("INVALID_PARAMETER", "Un index de logs daté et un identifiant sont requis.", 400)
         if request.method == "POST":
             # Une requête JSON ne peut pas être soumise par un formulaire tiers.
             # Aucun CORS n'est ajouté pour cette route.
@@ -242,13 +271,13 @@ def register_log_actions(app):
 
         try:
             with elasticsearch_client() as client:
-                if client.info().get("cluster_name") != "loganalyzer-ml":
-                    return json_error("WRONG_CLUSTER", "Le laboratoire ML est requis.", 503)
-                client.get(index=demo_index, id=log_id)
+                if client.info().get("cluster_name") != expected_cluster:
+                    return json_error("WRONG_CLUSTER", "Cluster différent de l’environnement NLP autorisé.", 503)
+                client.get(index=target_index, id=log_id)
                 mapping = client.indices.get_mapping(index=queue_index)
                 if mapping[queue_index]["mappings"].get("_meta", {}).get("purpose") != "scrum39-nlp-requests":
                     return json_error("INVALID_QUEUE", "File d’analyse non reconnue.", 503)
-                key = nlp_request_key(log_id)
+                key = nlp_request_key(target_index, log_id)
                 try:
                     previous = client.get(index=queue_index, id=key)
                 except NotFoundError:
@@ -260,7 +289,7 @@ def register_log_actions(app):
                     job = previous["_source"]
                 else:
                     job = {
-                        "status": "queued", "target_index": demo_index,
+                        "status": "queued", "target_index": target_index,
                         "log_id": log_id,
                         "requested_at": datetime.now(timezone.utc).isoformat(),
                     }

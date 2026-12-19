@@ -26,6 +26,20 @@ def call(path, body=None):
         return json.load(response)
 
 
+def normalized_mapping(value):
+    """Un champ contenant des propriétés est implicitement un objet."""
+    if isinstance(value, list):
+        return [normalized_mapping(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    result = {
+        key: normalized_mapping(item) for key, item in value.items()
+    }
+    if "properties" in result:
+        result.setdefault("type", "object")
+    return result
+
+
 if call("/").get("cluster_name") != "loganalyzer-staging":
     raise SystemExit("Cluster staging requis.")
 
@@ -39,10 +53,10 @@ fields = updated.setdefault("template", {}).setdefault(
 ).setdefault("properties", {})
 existing = fields.get("nlp")
 
-if existing is not None and existing != mapping:
+if existing is not None and normalized_mapping(existing) != normalized_mapping(mapping):
     raise SystemExit("Mapping NLP différent : aucune modification.")
 
-if existing == mapping:
+if normalized_mapping(existing) == normalized_mapping(mapping):
     print("DÉJÀ CONFORME : aucune modification nécessaire.")
 else:
     fields["nlp"] = mapping
@@ -59,12 +73,53 @@ else:
         if not call(endpoint, updated).get("acknowledged"):
             raise SystemExit("Installation non confirmée.")
         stored = call(endpoint)["index_templates"][0]["index_template"]
-        if stored != updated:
+        if normalized_mapping(stored) != normalized_mapping(updated):
             raise SystemExit("Vérification du template échouée.")
         print("INSTALLÉ : mapping des futurs index staging.")
         print("Sauvegarde :", backup)
 
-print("Les index existants et les documents ne sont pas modifiés.")
+# Préparer également les anciens index de logs, sans réécrire leurs documents.
+import re
+
+indices = call(
+    "/loganalyzer-logs-*/_mapping?allow_no_indices=true&ignore_unavailable=true"
+)
+pending = {}
+for index, definition in indices.items():
+    if not re.fullmatch(r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}", index):
+        continue
+    current = definition["mappings"]
+    existing = current.get("properties", {}).get(
+        "loganalyzer", {}
+    ).get("properties", {}).get("nlp")
+    if existing is None:
+        pending[index] = current
+    elif normalized_mapping(existing) != normalized_mapping(mapping):
+        raise SystemExit("Mapping NLP différent dans " + index + " : arrêt.")
+
+print("Anciens index à préparer :", len(pending))
+if apply and pending:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup = Path("/state") / ("indices-before-nlp-" + stamp + ".json")
+    backup.write_text(
+        json.dumps(pending, indent=2), encoding="utf-8",
+    )
+    for index in pending:
+        body = {"properties": {
+            "loganalyzer": {"properties": {"nlp": mapping}},
+        }}
+        if not call("/" + index + "/_mapping", body).get("acknowledged"):
+            raise SystemExit("Mapping non confirmé : " + index)
+        stored = call("/" + index + "/_mapping")[index]["mappings"]
+        actual = stored["properties"]["loganalyzer"]["properties"].get("nlp")
+        if normalized_mapping(actual) != normalized_mapping(mapping):
+            raise SystemExit("Vérification du mapping échouée : " + index)
+        print("PRÉPARÉ :", index)
+    print("Sauvegarde :", backup)
+elif pending:
+    print("APERÇU uniquement : aucun ancien index modifié.")
+
+print("Aucun document réécrit ; aucune analyse déclenchée.")
 '''
 
 
