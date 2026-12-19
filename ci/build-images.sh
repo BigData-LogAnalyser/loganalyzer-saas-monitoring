@@ -22,4 +22,12 @@ docker run --rm --network none -e ELASTICSEARCH_HOST=elasticsearch -e ELASTICSEA
 docker run --rm --network none "$live_worker" python -c \
   'from main import run_simulation; assert callable(run_simulation)'
 
+nlp_worker="loganalyzer-nlp:$revision"
+docker build "${labels[@]}" --tag "$nlp_worker" \
+  --file ml/Dockerfile.runtime .
+
+# Contrôle hors réseau, sans modèles ni accès aux données.
+docker run --rm --network none "$nlp_worker" python -c \
+  'import joblib, sklearn, sentence_transformers; import ml.enrichment; import nlp_request_worker; assert nlp_request_worker.EXPECTED_CLUSTER == "loganalyzer-ml"'
+
 printf 'Images vérifiées pour le commit %s\n' "$revision"

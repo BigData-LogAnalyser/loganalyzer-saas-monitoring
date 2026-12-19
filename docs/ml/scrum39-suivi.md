@@ -115,3 +115,39 @@ Ce contrôle ne valide pas encore le déploiement en production.
 - Déploiement complet des interfaces SCRUM-39 et production encore à finaliser.
 
 Preuve : preuves/nlp/staging-import-d01114e0-7b0a-44df-ae10-505e7168b7fa.json
+
+
+## État consolidé après le pilote staging
+
+Cette section actualise les anciens bilans sans effacer leur historique.
+
+### Vérifié
+
+- Dernière exécution globale locale : 615 tests Python réussis,
+  7 tests désélectionnés et 28 tests frontend réussis.
+- Worker NLP conteneurisé et pilote validé dans le laboratoire.
+- Pilote staging : deux logs importés et analysés automatiquement.
+- Catégories, utilisateurs, IP et groupes vérifiés.
+- Analyses inchangées après redémarrage du worker staging.
+- Mapping NLP versionné ; commande d’installation staging réexécutable.
+- Vérifications humaines enregistrées au laboratoire, avec 12 tests dédiés.
+- Candidat entraîné séparément avec une correction humaine :
+  aucun gain global sur la validation, modèle actif conservé.
+- Regroupement sémantique expérimental documenté :
+  aucune fusion automatique activée.
+
+### Limites actuelles
+
+- Automatisation staging limitée au service nlp-staging-pilot.
+- Vérification humaine encore limitée au laboratoire.
+- Interfaces complètes SCRUM-39 non encore déployées en staging.
+- Prévisions affichées issues d’une démonstration synthétique ;
+  utilisation réelle et notifications préventives non validées.
+- Image NLP construite localement, non intégrée à la publication GHCR.
+- Modèles chargés depuis des fichiers locaux montés en lecture seule.
+- Exécution GitHub Actions de cette révision non encore confirmée.
+- Licence Elasticsearch ML à prévoir après la période d’essai.
+- Production non déployée pour ce module.
+
+Les expériences ne doivent pas être présentées comme des fonctions
+validées sur des données réelles.

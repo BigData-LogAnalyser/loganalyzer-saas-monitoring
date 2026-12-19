@@ -110,7 +110,7 @@ jobs:
         if: matrix.python == '3.11'
         run: |
           npm ci --prefix tests/frontend --ignore-scripts --no-audit
-          node --test --experimental-test-coverage --test-coverage-include='app/static/*.js' \
+          node --test --experimental-test-coverage --test-coverage-include='app/static/*.js' --test-coverage-include='app/static/ml/*.js' \
             --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=lcov --test-reporter-destination=reports/frontend.lcov \
             tests/frontend/*.test.cjs
@@ -213,20 +213,21 @@ jobs:
       archive_id: ${{ steps.archive.outputs.artifact-id }}
     needs: [lint, tests]
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: Récupérer le code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Construire et tester les trois images
+      - name: Construire et tester les quatre images
         run: bash ci/build-images.sh
       - name: Archiver les images testées
         run: |
           docker image save \
             "loganalyzer-webapp:${GITHUB_SHA}" \
             "loganalyzer-tracker:${GITHUB_SHA}" \
-            "loganalyzer-live-worker:${GITHUB_SHA}" | gzip -1 > "$RUNNER_TEMP/images.tar.gz"
+            "loganalyzer-live-worker:${GITHUB_SHA}" \
+            "loganalyzer-nlp:${GITHUB_SHA}" | gzip -1 > "$RUNNER_TEMP/images.tar.gz"
       - name: Conserver les images de cette version
         id: archive
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -278,10 +279,10 @@ jobs:
           artifact-ids: ${{ needs.images.outputs.archive_id }}
           path: ${{ runner.temp }}/archive
           merge-multiple: true
-      - name: Charger les trois images et vérifier leur révision
+      - name: Charger les quatre images et vérifier leur révision
         run: |
           docker image load --input "$RUNNER_TEMP/archive/images.tar.gz"
-          for service in webapp tracker live-worker; do
+          for service in webapp tracker live-worker nlp; do
             image="loganalyzer-$service:$GITHUB_SHA"
             revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")
             test "$revision" = "$GITHUB_SHA"
@@ -291,7 +292,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for service in webapp tracker live-worker; do
+          for service in webapp tracker live-worker nlp; do
             image="loganalyzer-$service:$GITHUB_SHA"
             target="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
             docker tag "$image" "$target"
@@ -316,7 +317,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for service in webapp tracker live-worker; do
+          for service in webapp tracker live-worker nlp; do
             image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/loganalyzer-$service:$GITHUB_SHA"
             bash ci/pull-retry.sh docker pull "$image"
             revision=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")
