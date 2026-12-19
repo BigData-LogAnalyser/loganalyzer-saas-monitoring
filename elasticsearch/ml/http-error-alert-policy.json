@@ -1,0 +1,7 @@
+{
+  "version": "candidate-v1",
+  "score_threshold": 25,
+  "require_above_model_upper_bound": true,
+  "minimum_http_requests_per_5m": 5,
+  "status": "candidate choisie sur validation, à tester indépendamment"
+}

@@ -1,0 +1,968 @@
+[
+  {
+    "category": "auth_success",
+    "message": "Les identifiants sont corrects, l'utilisateur entre dans son espace",
+    "known": true,
+    "proposed_category": "auth_success",
+    "similarity": 0.6293221712112427,
+    "topic_margin": 0.7690252300241979,
+    "result_margin": 0.8517107435092757,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "auth_success",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "auth_success",
+    "message": "La tentative d'authentification aboutit à une session active",
+    "known": true,
+    "proposed_category": "auth_success",
+    "similarity": 0.6279003024101257,
+    "topic_margin": 0.44790690183727966,
+    "result_margin": 0.4354592486212916,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "auth_success",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "auth_failure",
+    "message": "Le mot de passe incorrect empêche l'utilisateur de se connecter",
+    "known": true,
+    "proposed_category": "auth_failure",
+    "similarity": 0.741524875164032,
+    "topic_margin": 0.9360658899668881,
+    "result_margin": 0.6606595406095064,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "auth_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "auth_failure",
+    "message": "La tentative d'authentification est rejetée et aucune session n'est créée",
+    "known": true,
+    "proposed_category": "auth_failure",
+    "similarity": 0.6946007013320923,
+    "topic_margin": 0.6681267369333834,
+    "result_margin": 0.8846174618851277,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "review_required",
+      "confirmed_category": null,
+      "suggested_category": "auth_failure",
+      "evidence": [],
+      "reasons": [
+        "ambiguous_auth_text"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_success",
+    "message": "Le service confirme que la notification a atteint son destinataire",
+    "known": true,
+    "proposed_category": "notification_success",
+    "similarity": 0.9418213963508606,
+    "topic_margin": 0.9417663406616167,
+    "result_margin": 0.8928358821770608,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_success",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_success",
+    "message": "La remise de la notification est achevée avec succès",
+    "known": true,
+    "proposed_category": "notification_success",
+    "similarity": 0.9249778985977173,
+    "topic_margin": 0.9382610257204119,
+    "result_margin": 0.9189947757630496,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_success",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_failure",
+    "message": "La remise de la notification est impossible en raison d'une erreur",
+    "known": true,
+    "proposed_category": "notification_failure",
+    "similarity": 0.8836605548858643,
+    "topic_margin": 0.878527327706842,
+    "result_margin": 0.8556103965765209,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_failure",
+    "message": "Le service d'envoi a échoué à transmettre la notification",
+    "known": true,
+    "proposed_category": "notification_failure",
+    "similarity": 0.9033412933349609,
+    "topic_margin": 0.8913265024391824,
+    "result_margin": 0.8462292930293678,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_pending",
+    "message": "La notification reste en file avant sa transmission",
+    "known": true,
+    "proposed_category": "notification_pending",
+    "similarity": 0.813296377658844,
+    "topic_margin": 0.8841740413004419,
+    "result_margin": 0.5436621120226108,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_pending",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_pending",
+    "message": "Le message de notification est conservé jusqu'à son envoi programmé",
+    "known": true,
+    "proposed_category": "notification_pending",
+    "similarity": 0.8232421875,
+    "topic_margin": 0.9353487212453042,
+    "result_margin": 0.46978090139553774,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_pending",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_normal",
+    "message": "Le délai mesuré pour la lecture SQL reste conforme à la référence",
+    "known": true,
+    "proposed_category": "sql_normal",
+    "similarity": 0.8107526302337646,
+    "topic_margin": 0.9638048440004695,
+    "result_margin": 0.7955999145543221,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_normal",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_normal",
+    "message": "La requête de base de données s'exécute avec une latence normale",
+    "known": true,
+    "proposed_category": "sql_normal",
+    "similarity": 0.706054151058197,
+    "topic_margin": 0.9586179528213408,
+    "result_margin": 0.5995885587649189,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_normal",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_slow",
+    "message": "La latence mesurée pour la lecture SQL excède fortement la référence",
+    "known": true,
+    "proposed_category": "sql_slow",
+    "similarity": 0.7843025922775269,
+    "topic_margin": 0.981396040080988,
+    "result_margin": 0.3686000577601636,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_slow",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_slow",
+    "message": "La requête de base de données prend un temps anormalement long",
+    "known": true,
+    "proposed_category": "sql_slow",
+    "similarity": 0.8130098581314087,
+    "topic_margin": 0.9608465007676068,
+    "result_margin": 0.6872421126739934,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_slow",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "La requête de base de données est interrompue à la demande du client",
+    "known": true,
+    "proposed_category": "sql_cancelled",
+    "similarity": 0.799239993095398,
+    "topic_margin": 0.9452348262062378,
+    "result_margin": 0.4147412411644845,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_cancelled",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_cancelled",
+    "message": "Le demandeur annule volontairement l'opération SQL en cours",
+    "known": true,
+    "proposed_category": "sql_cancelled",
+    "similarity": 0.8345073461532593,
+    "topic_margin": 0.9292196892530071,
+    "result_margin": 0.7173735822925097,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_cancelled",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_failure",
+    "message": "Une erreur de syntaxe provoque l'échec de l'opération SQL",
+    "known": true,
+    "proposed_category": "sql_failure",
+    "similarity": 0.8944563865661621,
+    "topic_margin": 0.9111625171865756,
+    "result_margin": 0.848899750889618,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_failure",
+    "message": "Le serveur de base de données ne parvient pas à traiter la requête",
+    "known": true,
+    "proposed_category": "sql_failure",
+    "similarity": 0.8072720766067505,
+    "topic_margin": 0.7518431715443818,
+    "result_margin": 0.5776560491481602,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_ready",
+    "message": "La préparation du rapport est achevée, son fichier peut être récupéré",
+    "known": true,
+    "proposed_category": "report_ready",
+    "similarity": 0.7760926485061646,
+    "topic_margin": 0.9723562931621803,
+    "result_margin": 0.6133470871483571,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_ready",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport finalisé est accessible dans l'espace de téléchargement",
+    "known": true,
+    "proposed_category": "report_ready",
+    "similarity": 0.8260115385055542,
+    "topic_margin": 0.9057610709699075,
+    "result_margin": 0.6059143565183349,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_ready",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_pending",
+    "message": "Le service travaille encore à la production du rapport",
+    "known": true,
+    "proposed_category": "report_pending",
+    "similarity": 0.774080753326416,
+    "topic_margin": 0.9275544954804513,
+    "result_margin": 0.38983959890368847,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_pending",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_pending",
+    "message": "Le fichier du rapport n'est pas finalisé car sa génération continue",
+    "known": true,
+    "proposed_category": "report_pending",
+    "similarity": 0.7101309299468994,
+    "topic_margin": 0.9700938763239257,
+    "result_margin": 0.550755838777721,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_pending",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_failure",
+    "message": "La production du rapport ne peut pas aboutir à cause d'une erreur",
+    "known": true,
+    "proposed_category": "report_failure",
+    "similarity": 0.8091809153556824,
+    "topic_margin": 0.8522870181709872,
+    "result_margin": 0.906266788978373,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_failure",
+    "message": "Le service a rencontré un échec pendant la génération du document de rapport",
+    "known": true,
+    "proposed_category": "report_failure",
+    "similarity": 0.9204522371292114,
+    "topic_margin": 0.8829090451253959,
+    "result_margin": 0.7411189937404514,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_failure",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_success",
+    "message": "Le connecteur échange normalement avec le serveur distant",
+    "known": true,
+    "proposed_category": "connector_success",
+    "similarity": 0.8244525194168091,
+    "topic_margin": 0.9829935539832244,
+    "result_margin": 0.4842106619681018,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_success",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_success",
+    "message": "La liaison externe du connecteur a été établie avec succès",
+    "known": true,
+    "proposed_category": "connector_success",
+    "similarity": 0.759910523891449,
+    "topic_margin": 0.9527167177557889,
+    "result_margin": 0.7480224956610995,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_success",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_retry",
+    "message": "Le connecteur effectuera un autre essai pour joindre le serveur",
+    "known": true,
+    "proposed_category": "connector_retry",
+    "similarity": 0.8100190162658691,
+    "topic_margin": 0.9503218814636722,
+    "result_margin": 0.5159292558930293,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_retry",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une tentative supplémentaire de communication externe est planifiée",
+    "known": true,
+    "proposed_category": "connector_retry",
+    "similarity": 0.6566301584243774,
+    "topic_margin": 0.7893120202976,
+    "result_margin": 0.6957131227069803,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "connector_retry",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Un administrateur a coupé volontairement la liaison du connecteur",
+    "known": true,
+    "proposed_category": "connector_disabled",
+    "similarity": 0.8100954294204712,
+    "topic_margin": 0.891614637446736,
+    "result_margin": 0.8258719875163358,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_disabled",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Les échanges externes du connecteur sont désactivés par configuration",
+    "known": true,
+    "proposed_category": "connector_disabled",
+    "similarity": 0.7662129402160645,
+    "topic_margin": 0.9646857209864725,
+    "result_margin": 0.5114411515176314,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_disabled",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "cache_eviction",
+    "message": "Le cache a évincé plusieurs entrées anciennes",
+    "known": false,
+    "proposed_category": "connector_disabled",
+    "similarity": 0.36006438732147217,
+    "topic_margin": 0.08465089000237552,
+    "result_margin": 0.32096079493577834,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "connector_disabled",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "cache_warmup",
+    "message": "Le préchargement du cache est en cours",
+    "known": false,
+    "proposed_category": "report_pending",
+    "similarity": 0.5050509572029114,
+    "topic_margin": 0.1945181070270378,
+    "result_margin": 0.9373058990533695,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "report_pending",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "replication_lag",
+    "message": "Le réplica présente un retard de synchronisation",
+    "known": false,
+    "proposed_category": "sql_slow",
+    "similarity": 0.3757101595401764,
+    "topic_margin": 0.17102348304357956,
+    "result_margin": 0.5188790125182045,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "sql_slow",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "replication_success",
+    "message": "La réplication des données est terminée",
+    "known": false,
+    "proposed_category": "sql_normal",
+    "similarity": 0.6028388738632202,
+    "topic_margin": 0.2865205192364041,
+    "result_margin": 0.08911591265313618,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "sql_normal",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "deployment_rollback",
+    "message": "Le déploiement a été annulé au profit de la version précédente",
+    "known": false,
+    "proposed_category": "sql_cancelled",
+    "similarity": 0.4732367992401123,
+    "topic_margin": 0.13407035709352322,
+    "result_margin": 0.6957080478121846,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "sql_cancelled",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "key_rotation",
+    "message": "La clé de chiffrement vient d'être renouvelée",
+    "known": false,
+    "proposed_category": "auth_success",
+    "similarity": 0.46313226222991943,
+    "topic_margin": 0.06257307525198919,
+    "result_margin": 0.5048937248658389,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "auth_success",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "dns_changed",
+    "message": "L'adresse DNS du service a été modifiée",
+    "known": false,
+    "proposed_category": "connector_disabled",
+    "similarity": 0.4386676847934723,
+    "topic_margin": 0.2030767618606972,
+    "result_margin": 0.27104090003977455,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "connector_disabled",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "resource_scaled",
+    "message": "Le nombre d'instances du service a été augmenté",
+    "known": false,
+    "proposed_category": "connector_success",
+    "similarity": 0.4551256000995636,
+    "topic_margin": 0.13539796069094026,
+    "result_margin": 0.37182190512960916,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "connector_success",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "notification_read",
+    "message": "Le destinataire a ouvert et lu la notification",
+    "known": false,
+    "proposed_category": "notification_success",
+    "similarity": 0.8834754228591919,
+    "topic_margin": 0.9180571621874177,
+    "result_margin": 0.7499704098251632,
+    "accepted_proposal": true,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "notification_success",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "report_shared",
+    "message": "Le propriétaire a partagé son rapport avec un collègue",
+    "known": false,
+    "proposed_category": "report_ready",
+    "similarity": 0.5065320730209351,
+    "topic_margin": 0.45200487030593406,
+    "result_margin": 0.41126865982165084,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "report_ready",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "sql_plan",
+    "message": "Le plan d'exécution SQL a été affiché sans exécuter la requête",
+    "known": false,
+    "proposed_category": "sql_normal",
+    "similarity": 0.6821162700653076,
+    "topic_margin": 0.9526276277275729,
+    "result_margin": 0.04196332218264154,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "sql_normal",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  },
+  {
+    "category": "connector_configured",
+    "message": "L'adresse cible du connecteur a été reconfigurée",
+    "known": false,
+    "proposed_category": "connector_disabled",
+    "similarity": 0.5452022552490234,
+    "topic_margin": 0.7960633168559438,
+    "result_margin": 0.016424957561104125,
+    "accepted_proposal": false,
+    "hybrid_decision": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "connector_disabled",
+      "evidence": [],
+      "reasons": [
+        "frozen_policy_rejection"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    }
+  }
+]

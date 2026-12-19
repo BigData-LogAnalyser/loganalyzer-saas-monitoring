@@ -1,0 +1,42 @@
+{
+  "scope": "Validation de développement déjà connue",
+  "policy": {
+    "similarity_threshold": 0.7,
+    "topic_margin_threshold": 0.0,
+    "result_margin_threshold": 0.2,
+    "known_correct_accepted": 22,
+    "known_wrong_accepted": 0,
+    "known_rejected": 8,
+    "unknown_accepted": 0,
+    "unknown_rejected": 12,
+    "balanced_development_score": 0.8666666666666667
+  },
+  "models": {
+    "active": {
+      "version": "nlp-balanced-v1",
+      "model_sha256": "f810139ce2fe8356cea47350bc249552905fa5e15373c1cb47f955b8c1ace71d",
+      "known_total": 30,
+      "known_raw_correct": 28,
+      "known_correct_accepted": 22,
+      "known_wrong_accepted": 0,
+      "known_rejected": 8,
+      "unknown_total": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 12
+    },
+    "candidate": {
+      "version": "nlp-reviewed-candidate-20261219T023404672631Z",
+      "model_sha256": "c6b8d26a14ed48f76b0f2b187f69e3a3ccb2a5e65c8492b0c16e5f367dccd176",
+      "known_total": 30,
+      "known_raw_correct": 28,
+      "known_correct_accepted": 22,
+      "known_wrong_accepted": 0,
+      "known_rejected": 8,
+      "unknown_total": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 12
+    }
+  },
+  "active_model_changed": false,
+  "final_test_used": false
+}

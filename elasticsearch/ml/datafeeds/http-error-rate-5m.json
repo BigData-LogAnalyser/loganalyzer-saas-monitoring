@@ -1,0 +1,36 @@
+{
+  "job_id": "loganalyzer-http-error-rate-5m-v1",
+  "indices": [
+    "loganalyzer-logs-ml-train-v1",
+    "loganalyzer-logs-ml-validation-v1"
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.dataset": "saas.http"
+          }
+        },
+        {
+          "exists": {
+            "field": "service.name"
+          }
+        },
+        {
+          "exists": {
+            "field": "http.response.status_code"
+          }
+        }
+      ]
+    }
+  },
+  "runtime_mappings": {
+    "ml_http_error": {
+      "type": "long",
+      "script": {
+        "source": "long status = doc['http.response.status_code'].value; emit(status >= 500 && status <= 599 ? 1L : 0L);"
+      }
+    }
+  }
+}

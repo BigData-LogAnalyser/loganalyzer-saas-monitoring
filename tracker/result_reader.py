@@ -1,6 +1,7 @@
 """Lecture des résultats confirmés dans Elasticsearch et des rejets."""
 
 import json
+import time
 from itertools import islice
 from pathlib import Path
 from urllib.error import URLError
@@ -84,6 +85,20 @@ def search_results(es_url, body):
         ) from error
 
 
+def search_complete_results(es_url, body):
+    """Réessayer deux fois une réponse partielle, sans accepter ses résultats."""
+    for attempt in range(3):
+        result = search_results(es_url, body)
+        if not (
+            result.get("timed_out")
+            or result.get("_shards", {}).get("failed", 0)
+        ):
+            break
+        if attempt < 2:
+            time.sleep(0.1 * (attempt + 1))
+    return result
+
+
 def read_indexed_lines(es_url, upload_id, source_lines):
     """Vérifier les identifiants attendus par lots de 500 événements."""
     indexed = set()
@@ -100,7 +115,7 @@ def read_indexed_lines(es_url, upload_id, source_lines):
             for number in batch
         }
 
-        result = search_results(es_url, {
+        result = search_complete_results(es_url, {
             "size": 501,
             "track_total_hits": True,
             "_source": ["event.id", "loganalyzer"],

@@ -10,6 +10,7 @@
         href="{{ url_for('static', filename='search.css') }}">
   <link rel="stylesheet"
         href="{{ url_for('static', filename='compact_filters.css') }}">
+<link rel="stylesheet" href="/static/nlp-review.css">
 </head>
 <body class="search-page">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -27,6 +28,10 @@
   <a href="{{ url_for('search_history.history_page') }}">Historique des recherches</a>
   <a href="{{ url_for('kibana.kibana_page') }}">Visualisations Kibana</a>
   <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
 </nav>
     <p class="sidebar-note">Analyse des logs et de l’activité SaaS</p>
   </aside>
@@ -50,6 +55,10 @@
   <a href="{{ url_for('search_history.history_page') }}">Historique des recherches</a>
   <a href="{{ url_for('kibana.kibana_page') }}">Visualisations Kibana</a>
   <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
 </nav>
     </details>
 <main id="main-content">
@@ -217,6 +226,11 @@
   </div>
   <p id="log-detail-message" class="hint" role="status" aria-live="polite"></p>
   <dl id="log-detail-summary" class="log-detail-summary"></dl>
+  <section id="log-nlp-panel" aria-labelledby="log-nlp-title">
+    <h3 id="log-nlp-title">Analyse du message — à vérifier</h3>
+    <p id="log-nlp-status" class="hint"></p>
+    <dl id="log-nlp-fields" class="log-detail-summary"></dl>
+  </section>
   <h3>Document JSON</h3>
   <pre id="log-detail-content"></pre>
   <div class="actions">
@@ -232,5 +246,5 @@
 <script src="{{ url_for('static', filename='log_details.js') }}" defer></script>
 <script src="{{ url_for('static', filename='search_ui.js') }}" defer></script>
 <script src="{{ url_for('static', filename='compact_filters.js') }}" defer></script>
-</body>
+<script src="/static/ml/forecast-badge.js" defer></script></body>
 </html>

@@ -1,0 +1,3862 @@
+[
+  {
+    "source_line": 1,
+    "message": "Session ouverte pour user=test_user_0001 depuis adresse 203.0.113.1",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 2,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0002",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 3,
+    "message": "Notification non distribuée via https://api.example.org/test/items/3 au destinataire test.person3@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 4,
+    "message": "Accès refusé depuis 2001:db8:3::4 pour username=test_user_0004",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 5,
+    "message": "Accès refusé depuis 203.0.113.5 pour username=test_user_0005",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 6,
+    "message": "Rapport disponible pour utilisateur=test_user_0006 sur https://api.example.org/test/items/6",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 7,
+    "message": "Authentification réussie depuis 203.0.113.7 pour username=test_user_0007",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 8,
+    "message": "Session ouverte pour user=test_user_0008 depuis adresse 2001:db8:3::8",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 9,
+    "message": "Requête SQL list_tasks lente : durée 1218 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 10,
+    "message": "Notification non distribuée via https://api.example.org/test/items/10 au destinataire test.person10@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 11,
+    "message": "Durée excessive de 3725 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 12,
+    "message": "Connexion au service externe https://api.example.org/test/items/12 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 13,
+    "message": "Échec de notification à test.person13@example.org via https://api.example.org/test/items/13",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 14,
+    "message": "Connexion au service externe https://api.example.org/test/items/14 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 15,
+    "message": "Rapport disponible pour utilisateur=test_user_0015 sur https://api.example.org/test/items/15",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 16,
+    "message": "Accès refusé depuis 2001:db8:3::10 pour username=test_user_0016",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 17,
+    "message": "Connexion acceptée pour utilisateur=test_user_0017 depuis 203.0.113.17",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 18,
+    "message": "Envoi du message impossible vers test.person18@example.org, destination https://api.example.org/test/items/18",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 19,
+    "message": "Notification non distribuée via https://api.example.org/test/items/19 au destinataire test.person19@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 20,
+    "message": "Limite de stockage atteinte par user=test_user_0020",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 21,
+    "message": "Accès refusé depuis 203.0.113.21 pour username=test_user_0021",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 22,
+    "message": "Génération du rapport terminée pour user=test_user_0022, lien https://api.example.org/test/items/22",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 23,
+    "message": "Le connecteur distant https://api.example.org/test/items/23 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 24,
+    "message": "Session ouverte pour user=test_user_0024 depuis adresse 2001:db8:3::18",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 25,
+    "message": "Connexion refusée pour utilisateur=test_user_0025 depuis 203.0.113.25",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 26,
+    "message": "Le connecteur distant https://api.example.org/test/items/26 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 27,
+    "message": "Échec d'authentification pour user=test_user_0027, adresse 203.0.113.27",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 28,
+    "message": "Connexion refusée pour utilisateur=test_user_0028 depuis 2001:db8:3::1c",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 29,
+    "message": "Connexion acceptée pour utilisateur=test_user_0029 depuis 203.0.113.29",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 30,
+    "message": "Envoi du message impossible vers test.person30@example.org, destination https://api.example.org/test/items/30",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 31,
+    "message": "Connexion acceptée pour utilisateur=test_user_0031 depuis 203.0.113.31",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 32,
+    "message": "Envoi du message impossible vers test.person32@example.org, destination https://api.example.org/test/items/32",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 33,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/33",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 34,
+    "message": "Échec de notification à test.person34@example.org via https://api.example.org/test/items/34",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 35,
+    "message": "Envoi du message impossible vers test.person35@example.org, destination https://api.example.org/test/items/35",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 36,
+    "message": "Connexion au service externe https://api.example.org/test/items/36 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 37,
+    "message": "Connexion refusée pour utilisateur=test_user_0037 depuis 203.0.113.37",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 38,
+    "message": "Connexion refusée pour utilisateur=test_user_0038 depuis 2001:db8:3::26",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 39,
+    "message": "Connexion refusée pour utilisateur=test_user_0039 depuis 203.0.113.39",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 40,
+    "message": "Envoi du message impossible vers test.person40@example.org, destination https://api.example.org/test/items/40",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 41,
+    "message": "Rapport disponible pour utilisateur=test_user_0041 sur https://api.example.org/test/items/41",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 42,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0042",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 43,
+    "message": "Limite de stockage atteinte par user=test_user_0043",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 44,
+    "message": "Le connecteur distant https://api.example.org/test/items/44 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 45,
+    "message": "Authentification réussie depuis 203.0.113.45 pour username=test_user_0045",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 46,
+    "message": "Connexion au service externe https://api.example.org/test/items/46 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 47,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/47",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 48,
+    "message": "La lecture SQL list_tasks a nécessité 2075 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 49,
+    "message": "Le rapport de username=test_user_0049 peut être consulté via https://api.example.org/test/items/49",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509504437446594,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 50,
+    "message": "La lecture SQL list_tasks a nécessité 3368 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 51,
+    "message": "Connexion au service externe https://api.example.org/test/items/51 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 52,
+    "message": "Notification non distribuée via https://api.example.org/test/items/52 au destinataire test.person52@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 53,
+    "message": "Authentification réussie depuis 203.0.113.53 pour username=test_user_0053",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 54,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0054",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 55,
+    "message": "Durée excessive de 2569 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 56,
+    "message": "Notification non distribuée via https://api.example.org/test/items/56 au destinataire test.person56@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 57,
+    "message": "La lecture SQL list_tasks a nécessité 3154 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 58,
+    "message": "Génération du rapport terminée pour user=test_user_0058, lien https://api.example.org/test/items/58",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 59,
+    "message": "Connexion acceptée pour utilisateur=test_user_0059 depuis 203.0.113.59",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 60,
+    "message": "Requête SQL list_tasks lente : durée 1126 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 61,
+    "message": "Échec de notification à test.person61@example.org via https://api.example.org/test/items/61",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 62,
+    "message": "Accès refusé depuis 2001:db8:3::3e pour username=test_user_0062",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 63,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/63",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 64,
+    "message": "Échec de notification à test.person64@example.org via https://api.example.org/test/items/64",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 65,
+    "message": "Le connecteur distant https://api.example.org/test/items/65 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 66,
+    "message": "Limite de stockage atteinte par user=test_user_0066",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 67,
+    "message": "La lecture SQL list_tasks a nécessité 3412 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 68,
+    "message": "Le connecteur distant https://api.example.org/test/items/68 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 69,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/69",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 70,
+    "message": "Durée excessive de 3842 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 71,
+    "message": "Authentification réussie depuis 203.0.113.71 pour username=test_user_0071",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 72,
+    "message": "Requête SQL list_tasks lente : durée 1908 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 73,
+    "message": "Durée excessive de 3509 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 74,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/74",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 75,
+    "message": "Connexion refusée pour utilisateur=test_user_0075 depuis 203.0.113.75",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 76,
+    "message": "Envoi du message impossible vers test.person76@example.org, destination https://api.example.org/test/items/76",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 77,
+    "message": "Le connecteur distant https://api.example.org/test/items/77 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 78,
+    "message": "Limite de stockage atteinte par user=test_user_0078",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 79,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/79",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 80,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0080",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 81,
+    "message": "Le connecteur distant https://api.example.org/test/items/81 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 82,
+    "message": "Génération du rapport terminée pour user=test_user_0082, lien https://api.example.org/test/items/82",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 83,
+    "message": "Limite de stockage atteinte par user=test_user_0083",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 84,
+    "message": "Génération du rapport terminée pour user=test_user_0084, lien https://api.example.org/test/items/84",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 85,
+    "message": "Envoi du message impossible vers test.person85@example.org, destination https://api.example.org/test/items/85",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 86,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/86",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 87,
+    "message": "Session ouverte pour user=test_user_0087 depuis adresse 203.0.113.87",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 88,
+    "message": "Le connecteur distant https://api.example.org/test/items/88 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 89,
+    "message": "Échec d'authentification pour user=test_user_0089, adresse 203.0.113.89",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 90,
+    "message": "Session ouverte pour user=test_user_0090 depuis adresse 2001:db8:3::5a",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 91,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/91",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 92,
+    "message": "Le rapport de username=test_user_0092 peut être consulté via https://api.example.org/test/items/92",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509504437446594,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 93,
+    "message": "Requête SQL list_tasks lente : durée 1774 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 94,
+    "message": "Durée excessive de 3789 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 95,
+    "message": "Session ouverte pour user=test_user_0095 depuis adresse 203.0.113.95",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 96,
+    "message": "Le rapport de username=test_user_0096 peut être consulté via https://api.example.org/test/items/96",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509504437446594,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 97,
+    "message": "Session ouverte pour user=test_user_0097 depuis adresse 203.0.113.97",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 98,
+    "message": "Durée excessive de 3433 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 99,
+    "message": "Échec d'authentification pour user=test_user_0099, adresse 203.0.113.99",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 100,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/100",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 101,
+    "message": "Limite de stockage atteinte par user=test_user_0101",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 102,
+    "message": "Le connecteur distant https://api.example.org/test/items/102 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 103,
+    "message": "Durée excessive de 2314 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 104,
+    "message": "Accès refusé depuis 2001:db8:3::68 pour username=test_user_0104",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 105,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0105",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 106,
+    "message": "Rapport disponible pour utilisateur=test_user_0106 sur https://api.example.org/test/items/106",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 107,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/107",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 108,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/108",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 109,
+    "message": "Session ouverte pour user=test_user_0109 depuis adresse 203.0.113.109",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 110,
+    "message": "Connexion au service externe https://api.example.org/test/items/110 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 111,
+    "message": "Authentification réussie depuis 203.0.113.111 pour username=test_user_0111",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 112,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/112",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 113,
+    "message": "Accès refusé depuis 203.0.113.113 pour username=test_user_0113",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 114,
+    "message": "Authentification réussie depuis 2001:db8:3::72 pour username=test_user_0114",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 115,
+    "message": "Connexion acceptée pour utilisateur=test_user_0115 depuis 203.0.113.115",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 116,
+    "message": "Échec d'authentification pour user=test_user_0116, adresse 2001:db8:3::74",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 117,
+    "message": "La lecture SQL list_tasks a nécessité 1813 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 118,
+    "message": "Génération du rapport terminée pour user=test_user_0118, lien https://api.example.org/test/items/118",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 119,
+    "message": "Limite de stockage atteinte par user=test_user_0119",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 120,
+    "message": "Authentification réussie depuis 2001:db8:3::78 pour username=test_user_0120",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 121,
+    "message": "Le connecteur distant https://api.example.org/test/items/121 nécessite une nouvelle tentative",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.868900716304779,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 122,
+    "message": "Échec de notification à test.person122@example.org via https://api.example.org/test/items/122",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 123,
+    "message": "Notification non distribuée via https://api.example.org/test/items/123 au destinataire test.person123@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 124,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/124",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 125,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/125",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 126,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/126",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 127,
+    "message": "Envoi du message impossible vers test.person127@example.org, destination https://api.example.org/test/items/127",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 128,
+    "message": "Limite de stockage atteinte par user=test_user_0128",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 129,
+    "message": "Accès refusé depuis 203.0.113.129 pour username=test_user_0129",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 130,
+    "message": "Le rapport de username=test_user_0130 peut être consulté via https://api.example.org/test/items/130",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509505033493042,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 131,
+    "message": "Requête SQL list_tasks lente : durée 1851 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 132,
+    "message": "Notification non distribuée via https://api.example.org/test/items/132 au destinataire test.person132@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 133,
+    "message": "Notification non distribuée via https://api.example.org/test/items/133 au destinataire test.person133@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 134,
+    "message": "Échec d'authentification pour user=test_user_0134, adresse 2001:db8:3::86",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 135,
+    "message": "Requête SQL list_tasks lente : durée 1276 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 136,
+    "message": "Génération du rapport terminée pour user=test_user_0136, lien https://api.example.org/test/items/136",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 137,
+    "message": "Échec d'authentification pour user=test_user_0137, adresse 203.0.113.137",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 138,
+    "message": "Le rapport de username=test_user_0138 peut être consulté via https://api.example.org/test/items/138",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509505033493042,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 139,
+    "message": "Échec d'authentification pour user=test_user_0139, adresse 203.0.113.139",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 140,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/140",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 141,
+    "message": "Notification non distribuée via https://api.example.org/test/items/141 au destinataire test.person141@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 142,
+    "message": "Requête SQL list_tasks lente : durée 1435 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 143,
+    "message": "La lecture SQL list_tasks a nécessité 1918 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 144,
+    "message": "Connexion refusée pour utilisateur=test_user_0144 depuis 2001:db8:3::90",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 145,
+    "message": "Génération du rapport terminée pour user=test_user_0145, lien https://api.example.org/test/items/145",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 146,
+    "message": "Le rapport de username=test_user_0146 peut être consulté via https://api.example.org/test/items/146",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509504437446594,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 147,
+    "message": "Accès refusé depuis 203.0.113.147 pour username=test_user_0147",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 148,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/148",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 149,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/149",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 150,
+    "message": "Échec de notification à test.person150@example.org via https://api.example.org/test/items/150",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 151,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0151",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 152,
+    "message": "Le rapport de username=test_user_0152 peut être consulté via https://api.example.org/test/items/152",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509504437446594,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 153,
+    "message": "Échec d'authentification pour user=test_user_0153, adresse 203.0.113.153",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 154,
+    "message": "Session ouverte pour user=test_user_0154 depuis adresse 2001:db8:3::9a",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 155,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/155",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 156,
+    "message": "Envoi du message impossible vers test.person156@example.org, destination https://api.example.org/test/items/156",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 157,
+    "message": "Rapport disponible pour utilisateur=test_user_0157 sur https://api.example.org/test/items/157",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 158,
+    "message": "Échec de notification à test.person158@example.org via https://api.example.org/test/items/158",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 159,
+    "message": "Échec de notification à test.person159@example.org via https://api.example.org/test/items/159",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 160,
+    "message": "Authentification réussie depuis 2001:db8:3::a0 pour username=test_user_0160",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 161,
+    "message": "Session ouverte pour user=test_user_0161 depuis adresse 203.0.113.161",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0000001192092896,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "session ouverte"
+      ]
+    }
+  },
+  {
+    "source_line": 162,
+    "message": "Génération du rapport terminée pour user=test_user_0162, lien https://api.example.org/test/items/162",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 163,
+    "message": "Rapport disponible pour utilisateur=test_user_0163 sur https://api.example.org/test/items/163",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 164,
+    "message": "Rapport disponible pour utilisateur=test_user_0164 sur https://api.example.org/test/items/164",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 165,
+    "message": "Authentification réussie depuis 203.0.113.165 pour username=test_user_0165",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 166,
+    "message": "Connexion refusée pour utilisateur=test_user_0166 depuis 2001:db8:3::a6",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 167,
+    "message": "Génération du rapport terminée pour user=test_user_0167, lien https://api.example.org/test/items/167",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 168,
+    "message": "Le rapport de username=test_user_0168 peut être consulté via https://api.example.org/test/items/168",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509505033493042,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 169,
+    "message": "Durée excessive de 1551 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 170,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/170",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 171,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/171",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 172,
+    "message": "Limite de stockage atteinte par user=test_user_0172",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 173,
+    "message": "Durée excessive de 1536 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 174,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/174",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 175,
+    "message": "Connexion au service externe https://api.example.org/test/items/175 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 176,
+    "message": "Rapport disponible pour utilisateur=test_user_0176 sur https://api.example.org/test/items/176",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 177,
+    "message": "Connexion acceptée pour utilisateur=test_user_0177 depuis 203.0.113.177",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 178,
+    "message": "Échec d'authentification pour user=test_user_0178, adresse 2001:db8:3::b2",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 179,
+    "message": "Connexion acceptée pour utilisateur=test_user_0179 depuis 203.0.113.179",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 180,
+    "message": "La lecture SQL list_tasks a nécessité 4385 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 181,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/181",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 182,
+    "message": "Connexion refusée pour utilisateur=test_user_0182 depuis 2001:db8:3::b6",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 183,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0183",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 184,
+    "message": "Notification non distribuée via https://api.example.org/test/items/184 au destinataire test.person184@example.org",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.8768297433853149,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 185,
+    "message": "La lecture SQL list_tasks a nécessité 3488 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 186,
+    "message": "Accès refusé depuis 2001:db8:3::ba pour username=test_user_0186",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.9516651034355164,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "acces refuse"
+      ]
+    }
+  },
+  {
+    "source_line": 187,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/187",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 188,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/188",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 189,
+    "message": "La lecture SQL list_tasks a nécessité 2269 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 190,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/190",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 191,
+    "message": "Nouvelle tentative de connexion au connecteur https://api.example.org/test/items/191",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 0.9999997019767761,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 192,
+    "message": "Authentification réussie depuis 2001:db8:3::c0 pour username=test_user_0192",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.8255628347396851,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "authentification reussie"
+      ]
+    }
+  },
+  {
+    "source_line": 193,
+    "message": "Rapport disponible pour utilisateur=test_user_0193 sur https://api.example.org/test/items/193",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 194,
+    "message": "Connexion au service externe https://api.example.org/test/items/194 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 195,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0195",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 196,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/196",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 197,
+    "message": "Connexion acceptée pour utilisateur=test_user_0197 depuis 203.0.113.197",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 198,
+    "message": "Le rapport de username=test_user_0198 peut être consulté via https://api.example.org/test/items/198",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509505033493042,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 199,
+    "message": "Connexion refusée pour utilisateur=test_user_0199 depuis 203.0.113.199",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion refusee"
+      ]
+    }
+  },
+  {
+    "source_line": 200,
+    "message": "Génération du rapport terminée pour user=test_user_0200, lien https://api.example.org/test/items/200",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 201,
+    "message": "Connexion au service externe https://api.example.org/test/items/201 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 202,
+    "message": "Connexion sécurisée bloquée par expiration du certificat de https://api.example.org/test/items/202",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "connector_retry",
+    "similarity": 0.6339445114135742,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 203,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0203",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 204,
+    "message": "Requête SQL list_tasks lente : durée 4078 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 205,
+    "message": "Connexion au service externe https://api.example.org/test/items/205 à réessayer",
+    "expected_category": "connector_retry",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "connector_retry",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "connector_retry",
+    "combined_decision": {
+      "model_category": "connector_retry",
+      "category": "connector_retry",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 206,
+    "message": "Certificat TLS expiré pour https://api.example.org/test/items/206",
+    "expected_category": "certificate_expired",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "notification_failure",
+    "similarity": 0.5431373119354248,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 207,
+    "message": "Échec d'authentification pour user=test_user_0207, adresse 203.0.113.7",
+    "expected_category": "auth_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_failure",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "auth_failure",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "echec d'authentification"
+      ]
+    }
+  },
+  {
+    "source_line": 208,
+    "message": "Requête SQL list_tasks lente : durée 3833 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 209,
+    "message": "Durée excessive de 1145 ms pour la requête SQL list_tasks",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 210,
+    "message": "Requête SQL list_tasks lente : durée 3329 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "sql_slow",
+    "similarity": 0.9999999403953552,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 211,
+    "message": "Échec de notification à test.person211@example.org via https://api.example.org/test/items/211",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 212,
+    "message": "Le rapport de username=test_user_0212 peut être consulté via https://api.example.org/test/items/212",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "report_ready",
+    "similarity": 0.9509505033493042,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 213,
+    "message": "Connexion acceptée pour utilisateur=test_user_0213 depuis 203.0.113.13",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 214,
+    "message": "Connexion acceptée pour utilisateur=test_user_0214 depuis 2001:db8:3::d6",
+    "expected_category": "auth_success",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "auth_success",
+    "similarity": 1.0,
+    "potentially_novel": false,
+    "proposed_tag": "auth_success",
+    "combined_decision": {
+      "model_category": "auth_success",
+      "category": "auth_success",
+      "decision_source": "explicit_auth_rule",
+      "auth_evidence": [
+        "connexion acceptee"
+      ]
+    }
+  },
+  {
+    "source_line": 215,
+    "message": "Envoi du message impossible vers test.person215@example.org, destination https://api.example.org/test/items/215",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 216,
+    "message": "Échec de notification à test.person216@example.org via https://api.example.org/test/items/216",
+    "expected_category": "notification_failure",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "notification_failure",
+    "similarity": 0.9999998807907104,
+    "potentially_novel": false,
+    "proposed_tag": "notification_failure",
+    "combined_decision": {
+      "model_category": "notification_failure",
+      "category": "notification_failure",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 217,
+    "message": "Limite de stockage atteinte par user=test_user_0217",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6963248252868652,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 218,
+    "message": "La lecture SQL list_tasks a nécessité 3472 ms",
+    "expected_category": "sql_slow",
+    "known_type": true,
+    "wording_seen_in_training": false,
+    "classifier_category": "sql_slow",
+    "similarity": 0.7973108291625977,
+    "potentially_novel": false,
+    "proposed_tag": "sql_slow",
+    "combined_decision": {
+      "model_category": "sql_slow",
+      "category": "sql_slow",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 219,
+    "message": "Quota de stockage dépassé pour utilisateur=test_user_0219",
+    "expected_category": "quota_exceeded",
+    "known_type": false,
+    "wording_seen_in_training": false,
+    "classifier_category": "auth_failure",
+    "similarity": 0.6486092805862427,
+    "potentially_novel": false,
+    "proposed_tag": "auth_failure",
+    "combined_decision": {
+      "model_category": "auth_failure",
+      "category": "undetermined",
+      "decision_source": "auth_abstention",
+      "auth_evidence": []
+    }
+  },
+  {
+    "source_line": 220,
+    "message": "Rapport disponible pour utilisateur=test_user_0220 sur https://api.example.org/test/items/220",
+    "expected_category": "report_ready",
+    "known_type": true,
+    "wording_seen_in_training": true,
+    "classifier_category": "report_ready",
+    "similarity": 1.000000238418579,
+    "potentially_novel": false,
+    "proposed_tag": "report_ready",
+    "combined_decision": {
+      "model_category": "report_ready",
+      "category": "report_ready",
+      "decision_source": "classifier",
+      "auth_evidence": []
+    }
+  }
+]

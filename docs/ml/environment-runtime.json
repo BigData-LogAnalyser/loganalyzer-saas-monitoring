@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-19T02:41:04.818897+00:00",
+  "python": "3.12.3",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "runtime_packages": {
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "classifier_sha256": "f810139ce2fe8356cea47350bc249552905fa5e15373c1cb47f955b8c1ace71d",
+  "classifier_load_without_sklearn_version_warning": true,
+  "category_count": 15,
+  "environment_freeze": "ml/requirements-runtime.freeze.txt",
+  "limitations": [
+    "Inventaire de l’environnement installé ; reconstruction Docker à vérifier.",
+    "Les versions sont figées, mais les empreintes des paquets restent à verrouiller.",
+    "La disponibilité des distributions, notamment torch CPU, reste à vérifier."
+  ]
+}

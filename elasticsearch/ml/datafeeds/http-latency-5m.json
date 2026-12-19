@@ -1,0 +1,28 @@
+{
+  "job_id": "loganalyzer-http-latency-5m-v1",
+  "indices": [
+    "loganalyzer-logs-ml-train-v1",
+    "loganalyzer-logs-ml-validation-v1"
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.dataset": "saas.http"
+          }
+        },
+        {
+          "exists": {
+            "field": "event.duration"
+          }
+        },
+        {
+          "exists": {
+            "field": "service.name"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "environment": "laboratoire-ml",
+  "mode": "comparaison sans écriture Elasticsearch",
+  "examples": [
+    {
+      "id": "ml-test-volume-v1:52760",
+      "message": "Action task-created effectuée",
+      "ancienne_decision": "unknown_candidate",
+      "nouvelle_decision": "known_topic_only",
+      "sujet": "business",
+      "resultat": "unknown",
+      "categorie_confirmee": null,
+      "statut_http": null,
+      "raisons": [
+        "model_topic_conflict",
+        "low_category_similarity"
+      ],
+      "preuves": [
+        {
+          "source": "event.dataset",
+          "value": "saas.business"
+        },
+        {
+          "source": "event.action",
+          "value": "task-created"
+        }
+      ]
+    },
+    {
+      "id": "ml-test-volume-v1:52761",
+      "message": "Requête SQL exécutée",
+      "ancienne_decision": "unknown_candidate",
+      "nouvelle_decision": "known_topic_only",
+      "sujet": "database",
+      "resultat": "unknown",
+      "categorie_confirmee": null,
+      "statut_http": null,
+      "raisons": [
+        "small_result_margin"
+      ],
+      "preuves": [
+        {
+          "source": "event.dataset",
+          "value": "saas.database"
+        }
+      ]
+    },
+    {
+      "id": "ml-test-volume-v1:52762",
+      "message": "Requête HTTP traitée",
+      "ancienne_decision": "unknown_candidate",
+      "nouvelle_decision": "known_topic_only",
+      "sujet": "http",
+      "resultat": "unknown",
+      "categorie_confirmee": null,
+      "statut_http": 200,
+      "raisons": [
+        "model_topic_conflict",
+        "low_category_similarity;small_result_margin"
+      ],
+      "preuves": [
+        {
+          "source": "event.dataset",
+          "value": "saas.http"
+        },
+        {
+          "source": "http.response.status_code",
+          "value": 200,
+          "scope": "http_response"
+        }
+      ]
+    },
+    {
+      "id": "ml-test-volume-v1:52764",
+      "message": "Traitement applicatif terminé",
+      "ancienne_decision": "unknown_candidate",
+      "nouvelle_decision": "known_topic_only",
+      "sujet": "application",
+      "resultat": "unknown",
+      "categorie_confirmee": null,
+      "statut_http": null,
+      "raisons": [
+        "low_category_similarity;small_result_margin"
+      ],
+      "preuves": [
+        {
+          "source": "event.dataset",
+          "value": "saas.application"
+        }
+      ]
+    }
+  ]
+}

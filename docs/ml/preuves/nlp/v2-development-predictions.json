@@ -1,0 +1,354 @@
+[
+  {
+    "source_line": 1,
+    "message": "Le contrôle des identifiants permet maintenant la connexion",
+    "expected": {
+      "source_line": 1,
+      "category": "auth_success",
+      "topic": "authentication",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "retry",
+    "proposed_category": null,
+    "similarity": 0.6386011242866516,
+    "minimum_classification_margin": 0.007588890868742149
+  },
+  {
+    "source_line": 2,
+    "message": "L'accès à la session vient d'être accordé",
+    "expected": {
+      "source_line": 2,
+      "category": "auth_success",
+      "topic": "authentication",
+      "result": "success",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.7548427581787109,
+    "minimum_classification_margin": 0.011589542266881248
+  },
+  {
+    "source_line": 3,
+    "message": "Le contrôle des identifiants empêche la connexion",
+    "expected": {
+      "source_line": 3,
+      "category": "auth_failure",
+      "topic": "authentication",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.5816083550453186,
+    "minimum_classification_margin": 0.10760794833823989
+  },
+  {
+    "source_line": 4,
+    "message": "L'accès à la session vient d'être rejeté",
+    "expected": {
+      "source_line": 4,
+      "category": "auth_failure",
+      "topic": "authentication",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.7783147096633911,
+    "minimum_classification_margin": 0.45815437276510895
+  },
+  {
+    "source_line": 5,
+    "message": "Le service n'a pas réussi à distribuer la notification",
+    "expected": {
+      "source_line": 5,
+      "category": "notification_failure",
+      "topic": "notification",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "similarity": 0.8203607201576233,
+    "minimum_classification_margin": 0.4220889890391668
+  },
+  {
+    "source_line": 6,
+    "message": "La notification reste non livrée après une erreur d'envoi",
+    "expected": {
+      "source_line": 6,
+      "category": "notification_failure",
+      "topic": "notification",
+      "result": "failure",
+      "known_type": true
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "similarity": 0.9091396331787109,
+    "minimum_classification_margin": 0.4380258223325586
+  },
+  {
+    "source_line": 7,
+    "message": "La base répond trop lentement à cette requête",
+    "expected": {
+      "source_line": 7,
+      "category": "sql_slow",
+      "topic": "database",
+      "result": "slow",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "similarity": 0.8270931243896484,
+    "minimum_classification_margin": 0.27158142782529204
+  },
+  {
+    "source_line": 8,
+    "message": "Une durée d'exécution inhabituellement élevée affecte le SQL",
+    "expected": {
+      "source_line": 8,
+      "category": "sql_slow",
+      "topic": "database",
+      "result": "slow",
+      "known_type": true
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "similarity": 0.8739259243011475,
+    "minimum_classification_margin": 0.45543566822005177
+  },
+  {
+    "source_line": 9,
+    "message": "La fabrication du rapport est achevée et son fichier est accessible",
+    "expected": {
+      "source_line": 9,
+      "category": "report_ready",
+      "topic": "report",
+      "result": "ready",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "similarity": 0.7313979864120483,
+    "minimum_classification_margin": 0.4599450533731927
+  },
+  {
+    "source_line": 10,
+    "message": "Le résultat du rapport est prêt à être consulté",
+    "expected": {
+      "source_line": 10,
+      "category": "report_ready",
+      "topic": "report",
+      "result": "ready",
+      "known_type": true
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "similarity": 0.8657311201095581,
+    "minimum_classification_margin": 0.5650812835702066
+  },
+  {
+    "source_line": 11,
+    "message": "Le système prévoit de joindre encore une fois le connecteur",
+    "expected": {
+      "source_line": 11,
+      "category": "connector_retry",
+      "topic": "connector",
+      "result": "retry",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "similarity": 0.8555030822753906,
+    "minimum_classification_margin": 0.39086240623718493
+  },
+  {
+    "source_line": 12,
+    "message": "La liaison distante doit faire l'objet d'un nouvel essai",
+    "expected": {
+      "source_line": 12,
+      "category": "connector_retry",
+      "topic": "connector",
+      "result": "retry",
+      "known_type": true
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "similarity": 0.7031019926071167,
+    "minimum_classification_margin": 0.2301602432539389
+  },
+  {
+    "source_line": 13,
+    "message": "La notification a été transmise correctement",
+    "expected": {
+      "source_line": 13,
+      "category": "notification_success",
+      "topic": "notification",
+      "result": "success",
+      "known_type": false
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "similarity": 0.6705633401870728,
+    "minimum_classification_margin": 0.25451464041679983
+  },
+  {
+    "source_line": 14,
+    "message": "La notification est programmée pour demain",
+    "expected": {
+      "source_line": 14,
+      "category": "notification_pending",
+      "topic": "notification",
+      "result": "pending",
+      "known_type": false
+    },
+    "proposed_topic": "notification",
+    "proposed_result": "failure",
+    "proposed_category": "notification_failure",
+    "similarity": 0.6221792697906494,
+    "minimum_classification_margin": 0.18513756441584586
+  },
+  {
+    "source_line": 15,
+    "message": "La requête SQL répond rapidement",
+    "expected": {
+      "source_line": 15,
+      "category": "sql_normal",
+      "topic": "database",
+      "result": "normal",
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "slow",
+    "proposed_category": "sql_slow",
+    "similarity": 0.7819451689720154,
+    "minimum_classification_margin": 0.43698167613297784
+  },
+  {
+    "source_line": 16,
+    "message": "L'exécution SQL a été annulée par son auteur",
+    "expected": {
+      "source_line": 16,
+      "category": "sql_cancelled",
+      "topic": "database",
+      "result": "cancelled",
+      "known_type": false
+    },
+    "proposed_topic": "database",
+    "proposed_result": "failure",
+    "proposed_category": null,
+    "similarity": 0.5716080069541931,
+    "minimum_classification_margin": 0.03024259191800882
+  },
+  {
+    "source_line": 17,
+    "message": "La fabrication du rapport s'est arrêtée sur une erreur",
+    "expected": {
+      "source_line": 17,
+      "category": "report_failure",
+      "topic": "report",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "report",
+    "proposed_result": "ready",
+    "proposed_category": "report_ready",
+    "similarity": 0.641394853591919,
+    "minimum_classification_margin": 0.12039221648971721
+  },
+  {
+    "source_line": 18,
+    "message": "Le connecteur est désactivé jusqu'à nouvel ordre",
+    "expected": {
+      "source_line": 18,
+      "category": "connector_disabled",
+      "topic": "connector",
+      "result": "disabled",
+      "known_type": false
+    },
+    "proposed_topic": "connector",
+    "proposed_result": "retry",
+    "proposed_category": "connector_retry",
+    "similarity": 0.6759742498397827,
+    "minimum_classification_margin": 0.07232647269821157
+  },
+  {
+    "source_line": 19,
+    "message": "La session est arrivée à expiration",
+    "expected": {
+      "source_line": 19,
+      "category": "session_expired",
+      "topic": "authentication",
+      "result": "expired",
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.675277829170227,
+    "minimum_classification_margin": 0.27909745942999176
+  },
+  {
+    "source_line": 20,
+    "message": "Le compte est verrouillé et nécessite une intervention",
+    "expected": {
+      "source_line": 20,
+      "category": "account_locked",
+      "topic": "authentication",
+      "result": "locked",
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.4517401456832886,
+    "minimum_classification_margin": 0.16107888375461626
+  },
+  {
+    "source_line": 21,
+    "message": "La copie de sauvegarde n'a pas pu être terminée",
+    "expected": {
+      "source_line": 21,
+      "category": "backup_failure",
+      "topic": "backup",
+      "result": "failure",
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.3763710856437683,
+    "minimum_classification_margin": 0.04725359133950641
+  },
+  {
+    "source_line": 22,
+    "message": "Le certificat du serveur est périmé",
+    "expected": {
+      "source_line": 22,
+      "category": "certificate_expired",
+      "topic": "security",
+      "result": "expired",
+      "known_type": false
+    },
+    "proposed_topic": "authentication",
+    "proposed_result": "failure",
+    "proposed_category": "auth_failure",
+    "similarity": 0.551552414894104,
+    "minimum_classification_margin": 0.03790651238925505
+  }
+]

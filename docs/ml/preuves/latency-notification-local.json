@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-19T01:45:26.665270+00:00",
+  "mode": "historical_replay_local_only",
+  "alert": {
+    "status": "warning",
+    "id": "historical-test:40f8511432725a069042f37bbcf1873bf1b58f2c2182cb04eb3112497a536998",
+    "service": "task-service",
+    "timestamp": 1795083000000,
+    "score": 98.66368852973926,
+    "observed_ms": 2153.6,
+    "threshold_ms": 500,
+    "message": "Temps de réponse moyen inhabituellement élevé.",
+    "test": true,
+    "mode": "historical_replay"
+  },
+  "delivery": {
+    "status": "delivered"
+  },
+  "repeat": {
+    "status": "already_recorded"
+  },
+  "received_count": 1,
+  "validated": true
+}

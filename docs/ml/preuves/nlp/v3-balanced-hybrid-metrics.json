@@ -1,0 +1,13 @@
+{
+  "similarity_threshold": 0.7,
+  "margin_threshold": 0.02,
+  "known_total": 15,
+  "known_correct_accepted_proposals": 7,
+  "known_wrong_accepted_proposals": 1,
+  "known_rejected": 7,
+  "unknown_total": 8,
+  "unknown_accepted_proposals": 0,
+  "confirmed_categories": 0,
+  "wrong_confirmations": 0,
+  "scope": "Validation de développement, pas test final indépendant"
+}

@@ -1,0 +1,277 @@
+{
+  "result_distribution": {
+    "success": 9,
+    "failure": 12,
+    "pending": 6,
+    "normal": 3,
+    "slow": 3,
+    "cancelled": 3,
+    "ready": 3,
+    "retry": 3,
+    "disabled": 3
+  },
+  "experiments": {
+    "balanced-strength-1": {
+      "training": {
+        "known_messages": 45,
+        "topic_correct": 45,
+        "result_correct": 45,
+        "both_correct": 45,
+        "errors": []
+      },
+      "validation": {
+        "known_messages": 15,
+        "topic_correct": 14,
+        "result_correct": 11,
+        "both_correct": 10,
+        "errors": [
+          {
+            "source_line": 1,
+            "expected_topic": "authentication",
+            "expected_result": "success",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          },
+          {
+            "source_line": 3,
+            "expected_topic": "notification",
+            "expected_result": "success",
+            "predicted_topic": "notification",
+            "predicted_result": "pending"
+          },
+          {
+            "source_line": 9,
+            "expected_topic": "database",
+            "expected_result": "failure",
+            "predicted_topic": "database",
+            "predicted_result": "cancelled"
+          },
+          {
+            "source_line": 10,
+            "expected_topic": "report",
+            "expected_result": "ready",
+            "predicted_topic": "report",
+            "predicted_result": "pending"
+          },
+          {
+            "source_line": 14,
+            "expected_topic": "connector",
+            "expected_result": "retry",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          }
+        ]
+      }
+    },
+    "balanced-strength-10": {
+      "training": {
+        "known_messages": 45,
+        "topic_correct": 45,
+        "result_correct": 45,
+        "both_correct": 45,
+        "errors": []
+      },
+      "validation": {
+        "known_messages": 15,
+        "topic_correct": 14,
+        "result_correct": 12,
+        "both_correct": 11,
+        "errors": [
+          {
+            "source_line": 1,
+            "expected_topic": "authentication",
+            "expected_result": "success",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          },
+          {
+            "source_line": 3,
+            "expected_topic": "notification",
+            "expected_result": "success",
+            "predicted_topic": "notification",
+            "predicted_result": "pending"
+          },
+          {
+            "source_line": 10,
+            "expected_topic": "report",
+            "expected_result": "ready",
+            "predicted_topic": "report",
+            "predicted_result": "success"
+          },
+          {
+            "source_line": 14,
+            "expected_topic": "connector",
+            "expected_result": "retry",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          }
+        ]
+      }
+    },
+    "balanced-strength-100": {
+      "training": {
+        "known_messages": 45,
+        "topic_correct": 45,
+        "result_correct": 45,
+        "both_correct": 45,
+        "errors": []
+      },
+      "validation": {
+        "known_messages": 15,
+        "topic_correct": 14,
+        "result_correct": 12,
+        "both_correct": 11,
+        "errors": [
+          {
+            "source_line": 1,
+            "expected_topic": "authentication",
+            "expected_result": "success",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          },
+          {
+            "source_line": 3,
+            "expected_topic": "notification",
+            "expected_result": "success",
+            "predicted_topic": "notification",
+            "predicted_result": "pending"
+          },
+          {
+            "source_line": 10,
+            "expected_topic": "report",
+            "expected_result": "ready",
+            "predicted_topic": "report",
+            "predicted_result": "success"
+          },
+          {
+            "source_line": 14,
+            "expected_topic": "connector",
+            "expected_result": "retry",
+            "predicted_topic": "connector",
+            "predicted_result": "success"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Diagnostic et sélection sur développement uniquement",
+  "limitations": [
+    "Aucune mesure de rejet des inconnus dans cette comparaison.",
+    "Les variantes utilisent la même validation de développement.",
+    "Un test indépendant reste nécessaire."
+  ],
+  "original_training": {
+    "known_messages": 45,
+    "topic_correct": 45,
+    "result_correct": 43,
+    "both_correct": 43,
+    "errors": [
+      {
+        "source_line": 24,
+        "expected_topic": "database",
+        "expected_result": "cancelled",
+        "predicted_topic": "database",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 41,
+        "expected_topic": "connector",
+        "expected_result": "retry",
+        "predicted_topic": "connector",
+        "predicted_result": "success"
+      }
+    ]
+  },
+  "original_validation": {
+    "known_messages": 15,
+    "topic_correct": 12,
+    "result_correct": 6,
+    "both_correct": 3,
+    "errors": [
+      {
+        "source_line": 1,
+        "expected_topic": "authentication",
+        "expected_result": "success",
+        "predicted_topic": "connector",
+        "predicted_result": "success"
+      },
+      {
+        "source_line": 2,
+        "expected_topic": "authentication",
+        "expected_result": "failure",
+        "predicted_topic": "connector",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 3,
+        "expected_topic": "notification",
+        "expected_result": "success",
+        "predicted_topic": "notification",
+        "predicted_result": "pending"
+      },
+      {
+        "source_line": 5,
+        "expected_topic": "notification",
+        "expected_result": "pending",
+        "predicted_topic": "notification",
+        "predicted_result": "success"
+      },
+      {
+        "source_line": 6,
+        "expected_topic": "database",
+        "expected_result": "normal",
+        "predicted_topic": "database",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 7,
+        "expected_topic": "database",
+        "expected_result": "slow",
+        "predicted_topic": "database",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 8,
+        "expected_topic": "database",
+        "expected_result": "cancelled",
+        "predicted_topic": "database",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 10,
+        "expected_topic": "report",
+        "expected_result": "ready",
+        "predicted_topic": "report",
+        "predicted_result": "success"
+      },
+      {
+        "source_line": 11,
+        "expected_topic": "report",
+        "expected_result": "pending",
+        "predicted_topic": "report",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 12,
+        "expected_topic": "report",
+        "expected_result": "failure",
+        "predicted_topic": "database",
+        "predicted_result": "failure"
+      },
+      {
+        "source_line": 14,
+        "expected_topic": "connector",
+        "expected_result": "retry",
+        "predicted_topic": "connector",
+        "predicted_result": "success"
+      },
+      {
+        "source_line": 15,
+        "expected_topic": "connector",
+        "expected_result": "disabled",
+        "predicted_topic": "connector",
+        "predicted_result": "failure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-18T20:33:19.212892+00:00",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.16.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  }
+}

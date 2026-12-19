@@ -1,0 +1,189 @@
+[
+  {
+    "id": "auth-success",
+    "document": {
+      "message": "Contrôle utilisateur achevé",
+      "event": {
+        "category": [
+          "authentication"
+        ],
+        "outcome": "success"
+      }
+    },
+    "expected": "auth_success",
+    "decision": {
+      "topic": "authentication",
+      "outcome": "success",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_success",
+      "suggested_category": null,
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "correct": true
+  },
+  {
+    "id": "auth-failure",
+    "document": {
+      "message": "Contrôle utilisateur achevé",
+      "event": {
+        "category": [
+          "authentication"
+        ],
+        "outcome": "failure"
+      }
+    },
+    "expected": "auth_failure",
+    "decision": {
+      "topic": "authentication",
+      "outcome": "failure",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_failure",
+      "suggested_category": null,
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "failure"
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "correct": true
+  },
+  {
+    "id": "http-only",
+    "document": {
+      "message": "Réponse du serveur",
+      "event": {
+        "dataset": "saas.http"
+      },
+      "http": {
+        "response": {
+          "status_code": 200
+        }
+      }
+    },
+    "expected": null,
+    "decision": {
+      "topic": "http",
+      "outcome": "unknown",
+      "decision": "undetermined",
+      "confirmed_category": null,
+      "suggested_category": null,
+      "evidence": [],
+      "reasons": [
+        "insufficient_evidence"
+      ],
+      "http_status_code": 200,
+      "http_status_class": "2xx"
+    },
+    "correct": true
+  },
+  {
+    "id": "conflicting-auth",
+    "document": {
+      "message": "Connexion refusée",
+      "event": {
+        "category": [
+          "authentication"
+        ],
+        "outcome": "success"
+      }
+    },
+    "expected": null,
+    "decision": {
+      "topic": "authentication",
+      "outcome": "unknown",
+      "decision": "review_required",
+      "confirmed_category": null,
+      "suggested_category": null,
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        },
+        {
+          "source": "auth_text_rule",
+          "value": "failure",
+          "matches": [
+            "connexion refusee"
+          ]
+        }
+      ],
+      "reasons": [
+        "outcome_conflict"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "correct": true
+  },
+  {
+    "id": "database-success-not-proof-of-speed",
+    "document": {
+      "message": "Opération de base terminée",
+      "event": {
+        "dataset": "saas.database",
+        "outcome": "success"
+      }
+    },
+    "expected": null,
+    "decision": {
+      "topic": "database",
+      "outcome": "success",
+      "decision": "undetermined",
+      "confirmed_category": null,
+      "suggested_category": null,
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        }
+      ],
+      "reasons": [
+        "insufficient_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "correct": true
+  },
+  {
+    "id": "http-error-not-auth-failure",
+    "document": {
+      "message": "Serveur indisponible",
+      "event": {
+        "dataset": "saas.http"
+      },
+      "http": {
+        "response": {
+          "status_code": 503
+        }
+      }
+    },
+    "expected": null,
+    "decision": {
+      "topic": "http",
+      "outcome": "unknown",
+      "decision": "undetermined",
+      "confirmed_category": null,
+      "suggested_category": null,
+      "evidence": [],
+      "reasons": [
+        "insufficient_evidence"
+      ],
+      "http_status_code": 503,
+      "http_status_class": "5xx"
+    },
+    "correct": true
+  }
+]

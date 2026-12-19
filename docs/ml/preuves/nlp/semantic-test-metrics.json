@@ -1,0 +1,12 @@
+{
+  "threshold": 0.4,
+  "known_messages": 18,
+  "known_falsely_flagged_new": 2,
+  "known_correctly_associated": 14,
+  "new_messages": 6,
+  "new_correctly_detected": 5,
+  "new_missed": 1,
+  "novelty_precision": 0.7142857142857143,
+  "novelty_recall": 0.8333333333333334,
+  "scope": "Petit test synthétique de reformulation et de sens opposés"
+}

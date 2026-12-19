@@ -1,0 +1,176 @@
+[
+  {
+    "analysis": "http-latency",
+    "policy": "score seul",
+    "correct": 36,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 5,
+    "precision": 0.8780487804878049,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-http-day",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-night",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      }
+    ]
+  },
+  {
+    "analysis": "http-latency",
+    "policy": "score et bornes",
+    "correct": 36,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-http-day",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-night",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      }
+    ]
+  },
+  {
+    "analysis": "http-latency",
+    "policy": "notification importante",
+    "correct": 24,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-http-day",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-night",
+        "important": true,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      },
+      {
+        "incident": "test-http-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 0
+      }
+    ]
+  },
+  {
+    "analysis": "sql-latency",
+    "policy": "score seul",
+    "correct": 28,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 3,
+    "precision": 0.9032258064516129,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-sql-day",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-night",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      }
+    ]
+  },
+  {
+    "analysis": "sql-latency",
+    "policy": "score et bornes",
+    "correct": 28,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-sql-day",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-night",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 12
+      }
+    ]
+  },
+  {
+    "analysis": "sql-latency",
+    "policy": "notification importante",
+    "correct": 16,
+    "missed_observable_intervals": 0,
+    "outside_expected_intervals": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "details": [
+      {
+        "incident": "test-sql-day",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-night",
+        "important": true,
+        "observable_intervals": 8,
+        "flagged_intervals": 8
+      },
+      {
+        "incident": "test-sql-moderate",
+        "important": false,
+        "observable_intervals": 12,
+        "flagged_intervals": 0
+      }
+    ]
+  }
+]

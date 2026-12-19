@@ -1,0 +1,215 @@
+{
+  "created_at": "2026-12-18T19:55:23.221237+00:00",
+  "purpose": "development_validation",
+  "known_count": 12,
+  "unknown_count": 8,
+  "measurements": [
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.0,
+      "known_correctly_classified_and_accepted": 7,
+      "known_rejected": 3,
+      "unknown_accepted": 3,
+      "unknown_rejected": 5
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.02,
+      "known_correctly_classified_and_accepted": 7,
+      "known_rejected": 5,
+      "unknown_accepted": 1,
+      "unknown_rejected": 7
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.05,
+      "known_correctly_classified_and_accepted": 5,
+      "known_rejected": 7,
+      "unknown_accepted": 1,
+      "unknown_rejected": 7
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.1,
+      "known_correctly_classified_and_accepted": 4,
+      "known_rejected": 8,
+      "unknown_accepted": 1,
+      "unknown_rejected": 7
+    },
+    {
+      "similarity_threshold": 0.4,
+      "margin_threshold": 0.2,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.0,
+      "known_correctly_classified_and_accepted": 7,
+      "known_rejected": 5,
+      "unknown_accepted": 2,
+      "unknown_rejected": 6
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.02,
+      "known_correctly_classified_and_accepted": 7,
+      "known_rejected": 5,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.05,
+      "known_correctly_classified_and_accepted": 5,
+      "known_rejected": 7,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.1,
+      "known_correctly_classified_and_accepted": 4,
+      "known_rejected": 8,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.5,
+      "margin_threshold": 0.2,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.0,
+      "known_correctly_classified_and_accepted": 5,
+      "known_rejected": 7,
+      "unknown_accepted": 1,
+      "unknown_rejected": 7
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.02,
+      "known_correctly_classified_and_accepted": 5,
+      "known_rejected": 7,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.05,
+      "known_correctly_classified_and_accepted": 3,
+      "known_rejected": 9,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.1,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.6,
+      "margin_threshold": 0.2,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.0,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.02,
+      "known_correctly_classified_and_accepted": 2,
+      "known_rejected": 10,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.05,
+      "known_correctly_classified_and_accepted": 1,
+      "known_rejected": 11,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.1,
+      "known_correctly_classified_and_accepted": 1,
+      "known_rejected": 11,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.7,
+      "margin_threshold": 0.2,
+      "known_correctly_classified_and_accepted": 1,
+      "known_rejected": 11,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.8,
+      "margin_threshold": 0.0,
+      "known_correctly_classified_and_accepted": 0,
+      "known_rejected": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.8,
+      "margin_threshold": 0.02,
+      "known_correctly_classified_and_accepted": 0,
+      "known_rejected": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.8,
+      "margin_threshold": 0.05,
+      "known_correctly_classified_and_accepted": 0,
+      "known_rejected": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.8,
+      "margin_threshold": 0.1,
+      "known_correctly_classified_and_accepted": 0,
+      "known_rejected": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    },
+    {
+      "similarity_threshold": 0.8,
+      "margin_threshold": 0.2,
+      "known_correctly_classified_and_accepted": 0,
+      "known_rejected": 12,
+      "unknown_accepted": 0,
+      "unknown_rejected": 8
+    }
+  ],
+  "policy_applied": false,
+  "limitations": [
+    "Petit ensemble synthétique.",
+    "Les scores du classificateur ne sont pas calibrés.",
+    "Un rejet signifie indéterminé, pas nouveauté démontrée.",
+    "Une évaluation indépendante reste nécessaire."
+  ]
+}

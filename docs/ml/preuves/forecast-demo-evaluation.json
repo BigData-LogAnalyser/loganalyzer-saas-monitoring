@@ -1,0 +1,27 @@
+{
+  "purpose": "Évaluation de transfert sur un corpus synthétique connu",
+  "service": "ml-forecast-demo",
+  "source_sha256": "ac1c177c867f160dbc63da796fdf6069fc8cfc52237a2b1262dab96868e3cc4d",
+  "model_changed": false,
+  "comparison_hours": 24,
+  "baseline": {
+    "mae": 1.0416666666666667,
+    "rmse": 1.20761472884912,
+    "wape": 0.23148148148148148
+  },
+  "candidate": {
+    "mae": 0.9600832428749445,
+    "rmse": 1.209649508670006,
+    "wape": 0.21335183174998765
+  },
+  "candidate_better_on_this_day": true,
+  "indicative_radius": 2.7938386732288976,
+  "observed_interval_coverage": 1.0,
+  "production_validated": false,
+  "limitations": [
+    "Une seule journée comparée, sur des données synthétiques.",
+    "Corpus déjà consulté pendant le développement.",
+    "Cette comparaison ne constitue pas un nouveau test final indépendant.",
+    "La marge et la qualité ne sont pas garanties sur les jours suivants."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "10 paires synthétiques de développement",
+  "threshold": 0.7,
+  "counts": {
+    "correct_proposals": 1,
+    "incorrect_proposals": 0,
+    "equivalent_pairs_not_proposed": 4,
+    "different_pairs_not_proposed": 5,
+    "review_required": 2
+  },
+  "limitations": [
+    "Petit corpus connu des développeurs.",
+    "Aucune conclusion générale sur la qualité du regroupement.",
+    "Les règles de confirmation couvrent surtout l’authentification.",
+    "Les cas à vérifier ne sont pas des regroupements réussis."
+  ]
+}

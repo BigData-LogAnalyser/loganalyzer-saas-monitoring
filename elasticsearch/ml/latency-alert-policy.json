@@ -1,0 +1,11 @@
+{
+  "version": "candidate-v1",
+  "purpose": "notification de lenteur moyenne importante",
+  "score_threshold": 25,
+  "require_above_model_upper_bound": true,
+  "mean_duration_must_exceed_ms": {
+    "http-latency": 500,
+    "sql-latency": 1000
+  },
+  "status": "candidate choisie sur validation, à tester indépendamment"
+}

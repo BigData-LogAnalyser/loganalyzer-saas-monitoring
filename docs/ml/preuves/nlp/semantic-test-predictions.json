@@ -1,0 +1,218 @@
+[
+  {
+    "category": "auth_success",
+    "message": "Authentification validée pour utilisateur=alice",
+    "known": true,
+    "similarity": 0.775961697101593,
+    "predicted_new": false,
+    "nearest_reference": "échec d'authentification pour utilisateur=entity_user , adresse entity_ip",
+    "associated_category": "auth_failure"
+  },
+  {
+    "category": "auth_success",
+    "message": "L'utilisateur a réussi à se connecter",
+    "known": true,
+    "similarity": 0.5575820207595825,
+    "predicted_new": false,
+    "nearest_reference": "connexion acceptée pour utilisateur=entity_user depuis entity_ip",
+    "associated_category": "auth_success"
+  },
+  {
+    "category": "auth_success",
+    "message": "Connexion autorisée, une session a été créée",
+    "known": true,
+    "similarity": 0.5942556858062744,
+    "predicted_new": false,
+    "nearest_reference": "session ouverte pour utilisateur=entity_user depuis adresse entity_ip",
+    "associated_category": "auth_success"
+  },
+  {
+    "category": "auth_failure",
+    "message": "Authentification rejetée pour utilisateur=bob",
+    "known": true,
+    "similarity": 0.8358883857727051,
+    "predicted_new": false,
+    "nearest_reference": "échec d'authentification pour utilisateur=entity_user , adresse entity_ip",
+    "associated_category": "auth_failure"
+  },
+  {
+    "category": "auth_failure",
+    "message": "L'utilisateur ne parvient pas à ouvrir sa session",
+    "known": true,
+    "similarity": 0.6566627025604248,
+    "predicted_new": false,
+    "nearest_reference": "session ouverte pour utilisateur=entity_user depuis adresse entity_ip",
+    "associated_category": "auth_success"
+  },
+  {
+    "category": "auth_failure",
+    "message": "Accès interdit : identifiants de connexion incorrects",
+    "known": true,
+    "similarity": 0.6696258187294006,
+    "predicted_new": false,
+    "nearest_reference": "connexion refusée pour utilisateur=entity_user depuis entity_ip",
+    "associated_category": "auth_failure"
+  },
+  {
+    "category": "notification_failure",
+    "message": "La notification destinée à client@example.org n'a pas pu être envoyée",
+    "known": true,
+    "similarity": 0.8505889773368835,
+    "predicted_new": false,
+    "nearest_reference": "échec de notification à entity_email via entity_url",
+    "associated_category": "notification_failure"
+  },
+  {
+    "category": "notification_failure",
+    "message": "Impossible de transmettre le message au destinataire",
+    "known": true,
+    "similarity": 0.650521993637085,
+    "predicted_new": false,
+    "nearest_reference": "envoi du message impossible vers entity_email , destination entity_url",
+    "associated_category": "notification_failure"
+  },
+  {
+    "category": "notification_failure",
+    "message": "La livraison de la notification a échoué",
+    "known": true,
+    "similarity": 0.585421621799469,
+    "predicted_new": false,
+    "nearest_reference": "échec de notification à entity_email via entity_url",
+    "associated_category": "notification_failure"
+  },
+  {
+    "category": "sql_slow",
+    "message": "L'exécution de list_tasks dans la base SQL prend trop de temps",
+    "known": true,
+    "similarity": 0.7340183258056641,
+    "predicted_new": false,
+    "nearest_reference": "durée excessive de entity_number ms pour la requête sql list_tasks",
+    "associated_category": "sql_slow"
+  },
+  {
+    "category": "sql_slow",
+    "message": "La requête SQL list_tasks dépasse la durée habituelle",
+    "known": true,
+    "similarity": 0.8191516399383545,
+    "predicted_new": false,
+    "nearest_reference": "durée excessive de entity_number ms pour la requête sql list_tasks",
+    "associated_category": "sql_slow"
+  },
+  {
+    "category": "sql_slow",
+    "message": "Lecture SQL list_tasks anormalement longue : 2800 ms",
+    "known": true,
+    "similarity": 0.8553778529167175,
+    "predicted_new": false,
+    "nearest_reference": "durée excessive de entity_number ms pour la requête sql list_tasks",
+    "associated_category": "sql_slow"
+  },
+  {
+    "category": "report_ready",
+    "message": "Le rapport est prêt pour utilisateur=carol",
+    "known": true,
+    "similarity": 0.7608574032783508,
+    "predicted_new": false,
+    "nearest_reference": "rapport disponible pour utilisateur=entity_user sur entity_url",
+    "associated_category": "report_ready"
+  },
+  {
+    "category": "report_ready",
+    "message": "Le document de rapport a été généré et peut être téléchargé",
+    "known": true,
+    "similarity": 0.4103867709636688,
+    "predicted_new": false,
+    "nearest_reference": "génération du rapport terminée pour utilisateur=entity_user , lien entity_url",
+    "associated_category": "report_ready"
+  },
+  {
+    "category": "report_ready",
+    "message": "Création du rapport achevée, résultat disponible",
+    "known": true,
+    "similarity": 0.3899710178375244,
+    "predicted_new": true,
+    "nearest_reference": "génération du rapport terminée pour utilisateur=entity_user , lien entity_url",
+    "associated_category": "report_ready"
+  },
+  {
+    "category": "connector_retry",
+    "message": "Il faut retenter la connexion au connecteur distant",
+    "known": true,
+    "similarity": 0.3725547790527344,
+    "predicted_new": true,
+    "nearest_reference": "nouvelle tentative de connexion au connecteur entity_url",
+    "associated_category": "connector_retry"
+  },
+  {
+    "category": "connector_retry",
+    "message": "Une nouvelle connexion au service externe sera tentée",
+    "known": true,
+    "similarity": 0.6400132775306702,
+    "predicted_new": false,
+    "nearest_reference": "connexion au service externe entity_url à réessayer",
+    "associated_category": "connector_retry"
+  },
+  {
+    "category": "connector_retry",
+    "message": "Réessayer de joindre le connecteur après cet échec",
+    "known": true,
+    "similarity": 0.402006059885025,
+    "predicted_new": false,
+    "nearest_reference": "nouvelle tentative de connexion au connecteur entity_url",
+    "associated_category": "connector_retry"
+  },
+  {
+    "category": "report_failure",
+    "message": "La génération du rapport a échoué définitivement",
+    "known": false,
+    "similarity": 0.252774715423584,
+    "predicted_new": true,
+    "nearest_reference": "génération du rapport terminée pour utilisateur=entity_user , lien entity_url",
+    "associated_category": "report_ready"
+  },
+  {
+    "category": "notification_success",
+    "message": "La notification a été livrée avec succès au destinataire",
+    "known": false,
+    "similarity": 0.38750341534614563,
+    "predicted_new": true,
+    "nearest_reference": "échec de notification à entity_email via entity_url",
+    "associated_category": "notification_failure"
+  },
+  {
+    "category": "sql_success",
+    "message": "La requête SQL list_tasks s'est terminée rapidement",
+    "known": false,
+    "similarity": 0.6876786947250366,
+    "predicted_new": false,
+    "nearest_reference": "requête sql list_tasks lente : durée entity_number ms",
+    "associated_category": "sql_slow"
+  },
+  {
+    "category": "connector_disabled",
+    "message": "Le connecteur externe est désactivé définitivement",
+    "known": false,
+    "similarity": 0.2566799819469452,
+    "predicted_new": true,
+    "nearest_reference": "connexion au service externe entity_url à réessayer",
+    "associated_category": "connector_retry"
+  },
+  {
+    "category": "memory_exhausted",
+    "message": "Allocation impossible : mémoire disponible épuisée",
+    "known": false,
+    "similarity": 0.3611551523208618,
+    "predicted_new": true,
+    "nearest_reference": "échec d'authentification pour utilisateur=entity_user , adresse entity_ip",
+    "associated_category": "auth_failure"
+  },
+  {
+    "category": "data_corruption",
+    "message": "Le fichier importé est corrompu, contrôle d'intégrité invalide",
+    "known": false,
+    "similarity": 0.22914937138557434,
+    "predicted_new": true,
+    "nearest_reference": "échec d'authentification pour utilisateur=entity_user , adresse entity_ip",
+    "associated_category": "auth_failure"
+  }
+]

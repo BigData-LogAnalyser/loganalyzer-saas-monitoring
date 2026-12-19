@@ -1,0 +1,100 @@
+"""Apprendre et analyser le taux d'erreurs HTTP du laboratoire."""
+
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+
+from evaluate_ml_volume_intervals import fetch_records
+from run_ml_volume_intervals import wait_finished
+from setup_ml import call
+
+
+def main():
+    if call("/").get("cluster_name") != "loganalyzer-ml":
+        raise RuntimeError("Cluster différent du laboratoire.")
+
+    job = json.loads(
+        Path("elasticsearch/ml/jobs/http-error-rate-5m.json").read_text()
+    )
+    feed = json.loads(
+        Path("elasticsearch/ml/datafeeds/http-error-rate-5m.json").read_text()
+    )
+    job_id = feed["job_id"]
+    feed_id = f"datafeed-{job_id}"
+
+    created = call(f"/_ml/anomaly_detectors/{job_id}", job, "PUT")
+    if created.get("job_id") != job_id:
+        raise RuntimeError("Création du job non confirmée.")
+    created = call(f"/_ml/datafeeds/{feed_id}", feed, "PUT")
+    if created.get("datafeed_id") != feed_id:
+        raise RuntimeError("Création du datafeed non confirmée.")
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    folder = (
+        Path.home()
+        / ".local/state/loganalyzer/ml/reports"
+        / f"http-errors-validation-{stamp}"
+    )
+    folder.mkdir(parents=True, exist_ok=False)
+
+    for phase, start, end, expected in (
+        (
+            "training", "2026-11-01T00:00:00Z",
+            "2026-11-15T00:00:00Z", 73292,
+        ),
+        (
+            "validation", "2026-11-15T00:00:00Z",
+            "2026-11-22T00:00:00Z", 110715,
+        ),
+    ):
+        opened = call(
+            f"/_ml/anomaly_detectors/{job_id}/_open", method="POST"
+        )
+        if not opened.get("opened"):
+            raise RuntimeError("Ouverture non confirmée.")
+
+        started = call(
+            f"/_ml/datafeeds/{feed_id}/_start",
+            {"start": start, "end": end},
+            "POST",
+        )
+        if not started.get("started"):
+            raise RuntimeError("Démarrage non confirmé.")
+
+        stats = wait_finished(job_id, expected)
+        (folder / f"{phase}-stats.json").write_text(
+            json.dumps(stats, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(
+            f"OK — {phase} : {expected} requêtes HTTP cumulées",
+            flush=True,
+        )
+
+    records = fetch_records(
+        job_id, "2026-11-15T00:00:00Z", "2026-11-22T00:00:00Z"
+    )
+    (folder / "records.json").write_text(
+        json.dumps(records, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print("\nCinq résultats aux scores les plus élevés :")
+    for record in sorted(
+        records, key=lambda row: row["record_score"], reverse=True
+    )[:5]:
+        date = datetime.fromtimestamp(
+            record["timestamp"] / 1000, timezone.utc
+        ).isoformat()
+        print(
+            f"{date} | {record['partition_field_value']} | "
+            f"score={record['record_score']:.2f} | "
+            f"taux observé={record['actual'][0]:.1%} | "
+            f"habituel estimé={record['typical'][0]:.1%}"
+        )
+
+    print(f"\nPreuves enregistrées : {folder}")
+
+
+if __name__ == "__main__":
+    main()

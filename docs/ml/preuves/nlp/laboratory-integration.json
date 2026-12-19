@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-18T21:28:49.029795+00:00",
+  "cluster": "loganalyzer-ml",
+  "index": "loganalyzer-logs-2099.01.01",
+  "documents": [
+    {
+      "id": "nlp-demo-1",
+      "api_matches_elasticsearch": true,
+      "decision": "unknown_candidate"
+    },
+    {
+      "id": "nlp-demo-2",
+      "api_matches_elasticsearch": true,
+      "decision": "unknown_candidate"
+    },
+    {
+      "id": "nlp-demo-3",
+      "api_matches_elasticsearch": true,
+      "decision": "unknown_candidate"
+    },
+    {
+      "id": "nlp-demo-4",
+      "api_matches_elasticsearch": true,
+      "decision": "confirmed_by_explicit_evidence"
+    },
+    {
+      "id": "nlp-demo-5",
+      "api_matches_elasticsearch": true,
+      "decision": "confirmed_by_explicit_evidence"
+    },
+    {
+      "id": "nlp-demo-6",
+      "api_matches_elasticsearch": true,
+      "decision": "unknown_candidate"
+    },
+    {
+      "id": "nlp-demo-7",
+      "api_matches_elasticsearch": true,
+      "decision": "review_required"
+    }
+  ],
+  "panel_served": true,
+  "renderer_served": true,
+  "limitations": [
+    "Vérification HTTP et données, pas automatisation du navigateur.",
+    "Affichage visuel vérifié séparément par l'utilisateur.",
+    "Aucune validation du déploiement staging ou production."
+  ]
+}

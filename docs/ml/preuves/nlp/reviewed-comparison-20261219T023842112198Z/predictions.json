@@ -1,0 +1,594 @@
+{
+  "active": [
+    {
+      "message": "La base a répondu au-delà du délai de référence",
+      "expected": "sql_slow",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.6929317116737366
+    },
+    {
+      "message": "La notification est préparée mais son envoi reste à effectuer",
+      "expected": "notification_pending",
+      "proposed": "notification_pending",
+      "accepted": true,
+      "similarity": 0.9050111174583435
+    },
+    {
+      "message": "Le message de notification a bien été remis",
+      "expected": "notification_success",
+      "proposed": "notification_success",
+      "accepted": true,
+      "similarity": 0.9420076608657837
+    },
+    {
+      "message": "Le document de synthèse demandé est prêt à être ouvert",
+      "expected": "report_ready",
+      "proposed": "report_ready",
+      "accepted": false,
+      "similarity": 0.570879340171814
+    },
+    {
+      "message": "Le certificat TLS a dépassé sa date de validité",
+      "expected": "certificate_expired",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.3502555787563324
+    },
+    {
+      "message": "Le message de notification attend le prochain passage du service",
+      "expected": "notification_pending",
+      "proposed": "notification_pending",
+      "accepted": true,
+      "similarity": 0.885570228099823
+    },
+    {
+      "message": "La base a répondu dans le délai de référence",
+      "expected": "sql_normal",
+      "proposed": "sql_normal",
+      "accepted": true,
+      "similarity": 0.7637386322021484
+    },
+    {
+      "message": "Le compte a été verrouillé par un administrateur",
+      "expected": "account_locked",
+      "proposed": "auth_failure",
+      "accepted": false,
+      "similarity": 0.5734548568725586
+    },
+    {
+      "message": "Le message de notification n'a pas pu être remis",
+      "expected": "notification_failure",
+      "proposed": "notification_failure",
+      "accepted": true,
+      "similarity": 0.9207839965820312
+    },
+    {
+      "message": "La banque a refusé le paiement",
+      "expected": "payment_failure",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.3809167444705963
+    },
+    {
+      "message": "Une erreur empêche définitivement la livraison de la notification",
+      "expected": "notification_failure",
+      "proposed": "notification_failure",
+      "accepted": true,
+      "similarity": 0.8673334121704102
+    },
+    {
+      "message": "La liaison interservices est hors service par décision administrative",
+      "expected": "connector_disabled",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6340987682342529
+    },
+    {
+      "message": "La mesure du temps SQL correspond au fonctionnement normal",
+      "expected": "sql_normal",
+      "proposed": "sql_normal",
+      "accepted": true,
+      "similarity": 0.8631017208099365
+    },
+    {
+      "message": "Le schéma de la base de données a été migré",
+      "expected": "database_migration",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.5727179646492004
+    },
+    {
+      "message": "Les informations de connexion permettent l'accès au compte",
+      "expected": "auth_success",
+      "proposed": "auth_success",
+      "accepted": true,
+      "similarity": 0.7771157622337341
+    },
+    {
+      "message": "Le demandeur a mis fin au traitement SQL",
+      "expected": "sql_cancelled",
+      "proposed": "sql_cancelled",
+      "accepted": true,
+      "similarity": 0.8653064966201782
+    },
+    {
+      "message": "Le document de synthèse demandé attend encore d'être finalisé",
+      "expected": "report_pending",
+      "proposed": "report_pending",
+      "accepted": true,
+      "similarity": 0.7236489653587341
+    },
+    {
+      "message": "Le traitement de la requête SQL se solde par un échec",
+      "expected": "sql_failure",
+      "proposed": "sql_failure",
+      "accepted": true,
+      "similarity": 0.9236717224121094
+    },
+    {
+      "message": "La version logicielle du connecteur a été mise à jour",
+      "expected": "connector_updated",
+      "proposed": "connector_retry",
+      "accepted": false,
+      "similarity": 0.5237596035003662
+    },
+    {
+      "message": "La session a expiré après une longue inactivité",
+      "expected": "session_expired",
+      "proposed": "auth_failure",
+      "accepted": false,
+      "similarity": 0.6392040848731995
+    },
+    {
+      "message": "La production du rapport est achevée et son résultat est disponible",
+      "expected": "report_ready",
+      "proposed": "report_ready",
+      "accepted": true,
+      "similarity": 0.8096070289611816
+    },
+    {
+      "message": "Le contrôle d'identité est négatif, la session ne peut pas être établie",
+      "expected": "auth_failure",
+      "proposed": "auth_failure",
+      "accepted": true,
+      "similarity": 0.7348161339759827
+    },
+    {
+      "message": "La notification a été supprimée de l'historique",
+      "expected": "notification_deleted",
+      "proposed": "notification_failure",
+      "accepted": false,
+      "similarity": 0.7107841968536377
+    },
+    {
+      "message": "La liaison interservices nécessite une tentative supplémentaire",
+      "expected": "connector_retry",
+      "proposed": "connector_retry",
+      "accepted": true,
+      "similarity": 0.790715217590332
+    },
+    {
+      "message": "La sauvegarde du serveur a échoué",
+      "expected": "backup_failure",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6931439638137817
+    },
+    {
+      "message": "La sauvegarde du serveur est terminée",
+      "expected": "backup_success",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6743577718734741
+    },
+    {
+      "message": "La mesure du temps SQL révèle une dégradation de la durée",
+      "expected": "sql_slow",
+      "proposed": "sql_slow",
+      "accepted": true,
+      "similarity": 0.7668744325637817
+    },
+    {
+      "message": "La production du rapport se poursuit, son résultat reste indisponible",
+      "expected": "report_pending",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.6526870727539062
+    },
+    {
+      "message": "Le système prévoit de joindre une nouvelle fois le service distant",
+      "expected": "connector_retry",
+      "proposed": "connector_retry",
+      "accepted": true,
+      "similarity": 0.7538155317306519
+    },
+    {
+      "message": "La préparation du document de synthèse s'est soldée par un échec",
+      "expected": "report_failure",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.6801325082778931
+    },
+    {
+      "message": "La notification est livrée, aucune nouvelle livraison n'est nécessaire",
+      "expected": "notification_success",
+      "proposed": "notification_pending",
+      "accepted": false,
+      "similarity": 0.7258545756340027
+    },
+    {
+      "message": "La construction du rapport a été interrompue par une erreur technique",
+      "expected": "report_failure",
+      "proposed": "report_failure",
+      "accepted": true,
+      "similarity": 0.8108819127082825
+    },
+    {
+      "message": "La liaison interservices est active et utilisable",
+      "expected": "connector_success",
+      "proposed": "connector_success",
+      "accepted": true,
+      "similarity": 0.7373585104942322
+    },
+    {
+      "message": "Le service externe répond normalement au connecteur",
+      "expected": "connector_success",
+      "proposed": "connector_success",
+      "accepted": true,
+      "similarity": 0.8271905183792114
+    },
+    {
+      "message": "L'ordre d'annuler la requête de base de données a été appliqué",
+      "expected": "sql_cancelled",
+      "proposed": "sql_cancelled",
+      "accepted": true,
+      "similarity": 0.7711778283119202
+    },
+    {
+      "message": "Le disque ne possède plus d'espace libre",
+      "expected": "disk_full",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.33740922808647156
+    },
+    {
+      "message": "Les informations de connexion empêchent l'accès au compte",
+      "expected": "auth_failure",
+      "proposed": "auth_failure",
+      "accepted": true,
+      "similarity": 0.753298819065094
+    },
+    {
+      "message": "Le contrôle d'identité est concluant, la session est établie",
+      "expected": "auth_success",
+      "proposed": "auth_success",
+      "accepted": false,
+      "similarity": 0.6684260368347168
+    },
+    {
+      "message": "Le rapport a été effacé par son propriétaire",
+      "expected": "report_deleted",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.613243043422699
+    },
+    {
+      "message": "La base ne peut pas exécuter la requête à cause d'une erreur technique",
+      "expected": "sql_failure",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.6792712211608887
+    },
+    {
+      "message": "Le système interdit désormais les échanges du connecteur externe",
+      "expected": "connector_disabled",
+      "proposed": "connector_disabled",
+      "accepted": true,
+      "similarity": 0.743992805480957
+    },
+    {
+      "message": "Le paiement a été confirmé par la banque",
+      "expected": "payment_success",
+      "proposed": "notification_success",
+      "accepted": false,
+      "similarity": 0.5068802237510681
+    }
+  ],
+  "candidate": [
+    {
+      "message": "La base a répondu au-delà du délai de référence",
+      "expected": "sql_slow",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.6929317116737366
+    },
+    {
+      "message": "La notification est préparée mais son envoi reste à effectuer",
+      "expected": "notification_pending",
+      "proposed": "notification_pending",
+      "accepted": true,
+      "similarity": 0.9050111174583435
+    },
+    {
+      "message": "Le message de notification a bien été remis",
+      "expected": "notification_success",
+      "proposed": "notification_success",
+      "accepted": true,
+      "similarity": 0.9420076608657837
+    },
+    {
+      "message": "Le document de synthèse demandé est prêt à être ouvert",
+      "expected": "report_ready",
+      "proposed": "report_ready",
+      "accepted": false,
+      "similarity": 0.570879340171814
+    },
+    {
+      "message": "Le certificat TLS a dépassé sa date de validité",
+      "expected": "certificate_expired",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.3502555787563324
+    },
+    {
+      "message": "Le message de notification attend le prochain passage du service",
+      "expected": "notification_pending",
+      "proposed": "notification_pending",
+      "accepted": true,
+      "similarity": 0.885570228099823
+    },
+    {
+      "message": "La base a répondu dans le délai de référence",
+      "expected": "sql_normal",
+      "proposed": "sql_normal",
+      "accepted": true,
+      "similarity": 0.7637386322021484
+    },
+    {
+      "message": "Le compte a été verrouillé par un administrateur",
+      "expected": "account_locked",
+      "proposed": "auth_failure",
+      "accepted": false,
+      "similarity": 0.5734548568725586
+    },
+    {
+      "message": "Le message de notification n'a pas pu être remis",
+      "expected": "notification_failure",
+      "proposed": "notification_failure",
+      "accepted": true,
+      "similarity": 0.9207839965820312
+    },
+    {
+      "message": "La banque a refusé le paiement",
+      "expected": "payment_failure",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.3809167146682739
+    },
+    {
+      "message": "Une erreur empêche définitivement la livraison de la notification",
+      "expected": "notification_failure",
+      "proposed": "notification_failure",
+      "accepted": true,
+      "similarity": 0.8673334717750549
+    },
+    {
+      "message": "La liaison interservices est hors service par décision administrative",
+      "expected": "connector_disabled",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6340987682342529
+    },
+    {
+      "message": "La mesure du temps SQL correspond au fonctionnement normal",
+      "expected": "sql_normal",
+      "proposed": "sql_normal",
+      "accepted": true,
+      "similarity": 0.8631017208099365
+    },
+    {
+      "message": "Le schéma de la base de données a été migré",
+      "expected": "database_migration",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.5727180242538452
+    },
+    {
+      "message": "Les informations de connexion permettent l'accès au compte",
+      "expected": "auth_success",
+      "proposed": "auth_success",
+      "accepted": true,
+      "similarity": 0.7771157622337341
+    },
+    {
+      "message": "Le demandeur a mis fin au traitement SQL",
+      "expected": "sql_cancelled",
+      "proposed": "sql_cancelled",
+      "accepted": true,
+      "similarity": 0.8653064966201782
+    },
+    {
+      "message": "Le document de synthèse demandé attend encore d'être finalisé",
+      "expected": "report_pending",
+      "proposed": "report_pending",
+      "accepted": true,
+      "similarity": 0.7236489653587341
+    },
+    {
+      "message": "Le traitement de la requête SQL se solde par un échec",
+      "expected": "sql_failure",
+      "proposed": "sql_failure",
+      "accepted": true,
+      "similarity": 0.9236717224121094
+    },
+    {
+      "message": "La version logicielle du connecteur a été mise à jour",
+      "expected": "connector_updated",
+      "proposed": "connector_retry",
+      "accepted": false,
+      "similarity": 0.5237596035003662
+    },
+    {
+      "message": "La session a expiré après une longue inactivité",
+      "expected": "session_expired",
+      "proposed": "auth_failure",
+      "accepted": false,
+      "similarity": 0.6392040848731995
+    },
+    {
+      "message": "La production du rapport est achevée et son résultat est disponible",
+      "expected": "report_ready",
+      "proposed": "report_ready",
+      "accepted": true,
+      "similarity": 0.8096070289611816
+    },
+    {
+      "message": "Le contrôle d'identité est négatif, la session ne peut pas être établie",
+      "expected": "auth_failure",
+      "proposed": "auth_failure",
+      "accepted": true,
+      "similarity": 0.7348161339759827
+    },
+    {
+      "message": "La notification a été supprimée de l'historique",
+      "expected": "notification_deleted",
+      "proposed": "notification_failure",
+      "accepted": false,
+      "similarity": 0.7107841968536377
+    },
+    {
+      "message": "La liaison interservices nécessite une tentative supplémentaire",
+      "expected": "connector_retry",
+      "proposed": "connector_retry",
+      "accepted": true,
+      "similarity": 0.7907152771949768
+    },
+    {
+      "message": "La sauvegarde du serveur a échoué",
+      "expected": "backup_failure",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6931439638137817
+    },
+    {
+      "message": "La sauvegarde du serveur est terminée",
+      "expected": "backup_success",
+      "proposed": "connector_disabled",
+      "accepted": false,
+      "similarity": 0.6743577718734741
+    },
+    {
+      "message": "La mesure du temps SQL révèle une dégradation de la durée",
+      "expected": "sql_slow",
+      "proposed": "sql_slow",
+      "accepted": true,
+      "similarity": 0.7668744325637817
+    },
+    {
+      "message": "La production du rapport se poursuit, son résultat reste indisponible",
+      "expected": "report_pending",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.6526870727539062
+    },
+    {
+      "message": "Le système prévoit de joindre une nouvelle fois le service distant",
+      "expected": "connector_retry",
+      "proposed": "connector_retry",
+      "accepted": true,
+      "similarity": 0.7538154721260071
+    },
+    {
+      "message": "La préparation du document de synthèse s'est soldée par un échec",
+      "expected": "report_failure",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.6801325082778931
+    },
+    {
+      "message": "La notification est livrée, aucune nouvelle livraison n'est nécessaire",
+      "expected": "notification_success",
+      "proposed": "notification_pending",
+      "accepted": false,
+      "similarity": 0.7258545756340027
+    },
+    {
+      "message": "La construction du rapport a été interrompue par une erreur technique",
+      "expected": "report_failure",
+      "proposed": "report_failure",
+      "accepted": true,
+      "similarity": 0.8108819127082825
+    },
+    {
+      "message": "La liaison interservices est active et utilisable",
+      "expected": "connector_success",
+      "proposed": "connector_success",
+      "accepted": true,
+      "similarity": 0.7373585104942322
+    },
+    {
+      "message": "Le service externe répond normalement au connecteur",
+      "expected": "connector_success",
+      "proposed": "connector_success",
+      "accepted": true,
+      "similarity": 0.8271905183792114
+    },
+    {
+      "message": "L'ordre d'annuler la requête de base de données a été appliqué",
+      "expected": "sql_cancelled",
+      "proposed": "sql_cancelled",
+      "accepted": true,
+      "similarity": 0.7711778283119202
+    },
+    {
+      "message": "Le disque ne possède plus d'espace libre",
+      "expected": "disk_full",
+      "proposed": "sql_slow",
+      "accepted": false,
+      "similarity": 0.33740922808647156
+    },
+    {
+      "message": "Les informations de connexion empêchent l'accès au compte",
+      "expected": "auth_failure",
+      "proposed": "auth_failure",
+      "accepted": true,
+      "similarity": 0.753298819065094
+    },
+    {
+      "message": "Le contrôle d'identité est concluant, la session est établie",
+      "expected": "auth_success",
+      "proposed": "auth_success",
+      "accepted": false,
+      "similarity": 0.6684260368347168
+    },
+    {
+      "message": "Le rapport a été effacé par son propriétaire",
+      "expected": "report_deleted",
+      "proposed": "report_failure",
+      "accepted": false,
+      "similarity": 0.613243043422699
+    },
+    {
+      "message": "La base ne peut pas exécuter la requête à cause d'une erreur technique",
+      "expected": "sql_failure",
+      "proposed": "sql_failure",
+      "accepted": false,
+      "similarity": 0.6792712211608887
+    },
+    {
+      "message": "Le système interdit désormais les échanges du connecteur externe",
+      "expected": "connector_disabled",
+      "proposed": "connector_disabled",
+      "accepted": true,
+      "similarity": 0.743992805480957
+    },
+    {
+      "message": "Le paiement a été confirmé par la banque",
+      "expected": "payment_success",
+      "proposed": "notification_success",
+      "accepted": false,
+      "similarity": 0.5068802237510681
+    }
+  ]
+}

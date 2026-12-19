@@ -1,0 +1,1010 @@
+[
+  {
+    "timestamp": "2026-11-22T00:00:00.000Z",
+    "key": 1795305600000,
+    "http_requests": 137,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T01:00:00.000Z",
+    "key": 1795309200000,
+    "http_requests": 135,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-22T02:00:00.000Z",
+    "key": 1795312800000,
+    "http_requests": 146,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T03:00:00.000Z",
+    "key": 1795316400000,
+    "http_requests": 141,
+    "errors_5xx": 0
+  },
+  {
+    "timestamp": "2026-11-22T04:00:00.000Z",
+    "key": 1795320000000,
+    "http_requests": 147,
+    "errors_5xx": 0
+  },
+  {
+    "timestamp": "2026-11-22T05:00:00.000Z",
+    "key": 1795323600000,
+    "http_requests": 131,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-22T06:00:00.000Z",
+    "key": 1795327200000,
+    "http_requests": 121,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-22T07:00:00.000Z",
+    "key": 1795330800000,
+    "http_requests": 140,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-22T08:00:00.000Z",
+    "key": 1795334400000,
+    "http_requests": 329,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-22T09:00:00.000Z",
+    "key": 1795338000000,
+    "http_requests": 320,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T10:00:00.000Z",
+    "key": 1795341600000,
+    "http_requests": 333,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-22T11:00:00.000Z",
+    "key": 1795345200000,
+    "http_requests": 343,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-22T12:00:00.000Z",
+    "key": 1795348800000,
+    "http_requests": 331,
+    "errors_5xx": 11
+  },
+  {
+    "timestamp": "2026-11-22T13:00:00.000Z",
+    "key": 1795352400000,
+    "http_requests": 320,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-22T14:00:00.000Z",
+    "key": 1795356000000,
+    "http_requests": 320,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-22T15:00:00.000Z",
+    "key": 1795359600000,
+    "http_requests": 310,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-22T16:00:00.000Z",
+    "key": 1795363200000,
+    "http_requests": 330,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T17:00:00.000Z",
+    "key": 1795366800000,
+    "http_requests": 353,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T18:00:00.000Z",
+    "key": 1795370400000,
+    "http_requests": 139,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-22T19:00:00.000Z",
+    "key": 1795374000000,
+    "http_requests": 156,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-22T20:00:00.000Z",
+    "key": 1795377600000,
+    "http_requests": 132,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-22T21:00:00.000Z",
+    "key": 1795381200000,
+    "http_requests": 134,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-22T22:00:00.000Z",
+    "key": 1795384800000,
+    "http_requests": 129,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-22T23:00:00.000Z",
+    "key": 1795388400000,
+    "http_requests": 130,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-23T00:00:00.000Z",
+    "key": 1795392000000,
+    "http_requests": 127,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-23T01:00:00.000Z",
+    "key": 1795395600000,
+    "http_requests": 146,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-23T02:00:00.000Z",
+    "key": 1795399200000,
+    "http_requests": 158,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-23T03:00:00.000Z",
+    "key": 1795402800000,
+    "http_requests": 149,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-23T04:00:00.000Z",
+    "key": 1795406400000,
+    "http_requests": 127,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-23T05:00:00.000Z",
+    "key": 1795410000000,
+    "http_requests": 161,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-23T06:00:00.000Z",
+    "key": 1795413600000,
+    "http_requests": 148,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-23T07:00:00.000Z",
+    "key": 1795417200000,
+    "http_requests": 142,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-23T08:00:00.000Z",
+    "key": 1795420800000,
+    "http_requests": 330,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-23T09:00:00.000Z",
+    "key": 1795424400000,
+    "http_requests": 320,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-23T10:00:00.000Z",
+    "key": 1795428000000,
+    "http_requests": 344,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-23T11:00:00.000Z",
+    "key": 1795431600000,
+    "http_requests": 328,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-23T12:00:00.000Z",
+    "key": 1795435200000,
+    "http_requests": 345,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-23T13:00:00.000Z",
+    "key": 1795438800000,
+    "http_requests": 329,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-23T14:00:00.000Z",
+    "key": 1795442400000,
+    "http_requests": 728,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-23T15:00:00.000Z",
+    "key": 1795446000000,
+    "http_requests": 307,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-23T16:00:00.000Z",
+    "key": 1795449600000,
+    "http_requests": 321,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-23T17:00:00.000Z",
+    "key": 1795453200000,
+    "http_requests": 324,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-23T18:00:00.000Z",
+    "key": 1795456800000,
+    "http_requests": 158,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-23T19:00:00.000Z",
+    "key": 1795460400000,
+    "http_requests": 144,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-23T20:00:00.000Z",
+    "key": 1795464000000,
+    "http_requests": 115,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-23T21:00:00.000Z",
+    "key": 1795467600000,
+    "http_requests": 134,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-23T22:00:00.000Z",
+    "key": 1795471200000,
+    "http_requests": 132,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-23T23:00:00.000Z",
+    "key": 1795474800000,
+    "http_requests": 161,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-24T00:00:00.000Z",
+    "key": 1795478400000,
+    "http_requests": 158,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-24T01:00:00.000Z",
+    "key": 1795482000000,
+    "http_requests": 151,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-24T02:00:00.000Z",
+    "key": 1795485600000,
+    "http_requests": 122,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-24T03:00:00.000Z",
+    "key": 1795489200000,
+    "http_requests": 126,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-24T04:00:00.000Z",
+    "key": 1795492800000,
+    "http_requests": 140,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-24T05:00:00.000Z",
+    "key": 1795496400000,
+    "http_requests": 154,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-24T06:00:00.000Z",
+    "key": 1795500000000,
+    "http_requests": 152,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-24T07:00:00.000Z",
+    "key": 1795503600000,
+    "http_requests": 156,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-24T08:00:00.000Z",
+    "key": 1795507200000,
+    "http_requests": 332,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-24T09:00:00.000Z",
+    "key": 1795510800000,
+    "http_requests": 219,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-24T10:00:00.000Z",
+    "key": 1795514400000,
+    "http_requests": 290,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-24T11:00:00.000Z",
+    "key": 1795518000000,
+    "http_requests": 344,
+    "errors_5xx": 12
+  },
+  {
+    "timestamp": "2026-11-24T12:00:00.000Z",
+    "key": 1795521600000,
+    "http_requests": 333,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-24T13:00:00.000Z",
+    "key": 1795525200000,
+    "http_requests": 326,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-24T14:00:00.000Z",
+    "key": 1795528800000,
+    "http_requests": 309,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-24T15:00:00.000Z",
+    "key": 1795532400000,
+    "http_requests": 326,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-24T16:00:00.000Z",
+    "key": 1795536000000,
+    "http_requests": 330,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-24T17:00:00.000Z",
+    "key": 1795539600000,
+    "http_requests": 334,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-24T18:00:00.000Z",
+    "key": 1795543200000,
+    "http_requests": 141,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-24T19:00:00.000Z",
+    "key": 1795546800000,
+    "http_requests": 141,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-24T20:00:00.000Z",
+    "key": 1795550400000,
+    "http_requests": 148,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-24T21:00:00.000Z",
+    "key": 1795554000000,
+    "http_requests": 126,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-24T22:00:00.000Z",
+    "key": 1795557600000,
+    "http_requests": 149,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-24T23:00:00.000Z",
+    "key": 1795561200000,
+    "http_requests": 141,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-25T00:00:00.000Z",
+    "key": 1795564800000,
+    "http_requests": 140,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-25T01:00:00.000Z",
+    "key": 1795568400000,
+    "http_requests": 134,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-25T02:00:00.000Z",
+    "key": 1795572000000,
+    "http_requests": 139,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-25T03:00:00.000Z",
+    "key": 1795575600000,
+    "http_requests": 154,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-25T04:00:00.000Z",
+    "key": 1795579200000,
+    "http_requests": 129,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-25T05:00:00.000Z",
+    "key": 1795582800000,
+    "http_requests": 129,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-25T06:00:00.000Z",
+    "key": 1795586400000,
+    "http_requests": 136,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-25T07:00:00.000Z",
+    "key": 1795590000000,
+    "http_requests": 148,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-25T08:00:00.000Z",
+    "key": 1795593600000,
+    "http_requests": 341,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-25T09:00:00.000Z",
+    "key": 1795597200000,
+    "http_requests": 300,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-25T10:00:00.000Z",
+    "key": 1795600800000,
+    "http_requests": 319,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-25T11:00:00.000Z",
+    "key": 1795604400000,
+    "http_requests": 328,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-25T12:00:00.000Z",
+    "key": 1795608000000,
+    "http_requests": 327,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-25T13:00:00.000Z",
+    "key": 1795611600000,
+    "http_requests": 325,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-25T14:00:00.000Z",
+    "key": 1795615200000,
+    "http_requests": 321,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-25T15:00:00.000Z",
+    "key": 1795618800000,
+    "http_requests": 328,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-25T16:00:00.000Z",
+    "key": 1795622400000,
+    "http_requests": 319,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-25T17:00:00.000Z",
+    "key": 1795626000000,
+    "http_requests": 327,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-25T18:00:00.000Z",
+    "key": 1795629600000,
+    "http_requests": 135,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-25T19:00:00.000Z",
+    "key": 1795633200000,
+    "http_requests": 134,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-25T20:00:00.000Z",
+    "key": 1795636800000,
+    "http_requests": 148,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-25T21:00:00.000Z",
+    "key": 1795640400000,
+    "http_requests": 140,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-25T22:00:00.000Z",
+    "key": 1795644000000,
+    "http_requests": 137,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-25T23:00:00.000Z",
+    "key": 1795647600000,
+    "http_requests": 151,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-26T00:00:00.000Z",
+    "key": 1795651200000,
+    "http_requests": 140,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-26T01:00:00.000Z",
+    "key": 1795654800000,
+    "http_requests": 148,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-26T02:00:00.000Z",
+    "key": 1795658400000,
+    "http_requests": 241,
+    "errors_5xx": 0
+  },
+  {
+    "timestamp": "2026-11-26T03:00:00.000Z",
+    "key": 1795662000000,
+    "http_requests": 127,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T04:00:00.000Z",
+    "key": 1795665600000,
+    "http_requests": 129,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T05:00:00.000Z",
+    "key": 1795669200000,
+    "http_requests": 157,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-26T06:00:00.000Z",
+    "key": 1795672800000,
+    "http_requests": 159,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T07:00:00.000Z",
+    "key": 1795676400000,
+    "http_requests": 145,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T08:00:00.000Z",
+    "key": 1795680000000,
+    "http_requests": 334,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-26T09:00:00.000Z",
+    "key": 1795683600000,
+    "http_requests": 321,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-26T10:00:00.000Z",
+    "key": 1795687200000,
+    "http_requests": 318,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-26T11:00:00.000Z",
+    "key": 1795690800000,
+    "http_requests": 321,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-26T12:00:00.000Z",
+    "key": 1795694400000,
+    "http_requests": 319,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-26T13:00:00.000Z",
+    "key": 1795698000000,
+    "http_requests": 320,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-26T14:00:00.000Z",
+    "key": 1795701600000,
+    "http_requests": 320,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-26T15:00:00.000Z",
+    "key": 1795705200000,
+    "http_requests": 323,
+    "errors_5xx": 11
+  },
+  {
+    "timestamp": "2026-11-26T16:00:00.000Z",
+    "key": 1795708800000,
+    "http_requests": 328,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-26T17:00:00.000Z",
+    "key": 1795712400000,
+    "http_requests": 325,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-26T18:00:00.000Z",
+    "key": 1795716000000,
+    "http_requests": 152,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-26T19:00:00.000Z",
+    "key": 1795719600000,
+    "http_requests": 144,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T20:00:00.000Z",
+    "key": 1795723200000,
+    "http_requests": 153,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-26T21:00:00.000Z",
+    "key": 1795726800000,
+    "http_requests": 144,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-26T22:00:00.000Z",
+    "key": 1795730400000,
+    "http_requests": 134,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-26T23:00:00.000Z",
+    "key": 1795734000000,
+    "http_requests": 142,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-27T00:00:00.000Z",
+    "key": 1795737600000,
+    "http_requests": 148,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-27T01:00:00.000Z",
+    "key": 1795741200000,
+    "http_requests": 128,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-27T02:00:00.000Z",
+    "key": 1795744800000,
+    "http_requests": 128,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-27T03:00:00.000Z",
+    "key": 1795748400000,
+    "http_requests": 67,
+    "errors_5xx": 0
+  },
+  {
+    "timestamp": "2026-11-27T04:00:00.000Z",
+    "key": 1795752000000,
+    "http_requests": 142,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-27T05:00:00.000Z",
+    "key": 1795755600000,
+    "http_requests": 141,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-27T06:00:00.000Z",
+    "key": 1795759200000,
+    "http_requests": 136,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-27T07:00:00.000Z",
+    "key": 1795762800000,
+    "http_requests": 144,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-27T08:00:00.000Z",
+    "key": 1795766400000,
+    "http_requests": 318,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-27T09:00:00.000Z",
+    "key": 1795770000000,
+    "http_requests": 340,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-27T10:00:00.000Z",
+    "key": 1795773600000,
+    "http_requests": 314,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-27T11:00:00.000Z",
+    "key": 1795777200000,
+    "http_requests": 315,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-27T12:00:00.000Z",
+    "key": 1795780800000,
+    "http_requests": 329,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-27T13:00:00.000Z",
+    "key": 1795784400000,
+    "http_requests": 339,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-27T14:00:00.000Z",
+    "key": 1795788000000,
+    "http_requests": 340,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-27T15:00:00.000Z",
+    "key": 1795791600000,
+    "http_requests": 338,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-27T16:00:00.000Z",
+    "key": 1795795200000,
+    "http_requests": 324,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-27T17:00:00.000Z",
+    "key": 1795798800000,
+    "http_requests": 313,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-27T18:00:00.000Z",
+    "key": 1795802400000,
+    "http_requests": 138,
+    "errors_5xx": 0
+  },
+  {
+    "timestamp": "2026-11-27T19:00:00.000Z",
+    "key": 1795806000000,
+    "http_requests": 127,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-27T20:00:00.000Z",
+    "key": 1795809600000,
+    "http_requests": 145,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-27T21:00:00.000Z",
+    "key": 1795813200000,
+    "http_requests": 159,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-27T22:00:00.000Z",
+    "key": 1795816800000,
+    "http_requests": 144,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-27T23:00:00.000Z",
+    "key": 1795820400000,
+    "http_requests": 141,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-28T00:00:00.000Z",
+    "key": 1795824000000,
+    "http_requests": 134,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-28T01:00:00.000Z",
+    "key": 1795827600000,
+    "http_requests": 132,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-28T02:00:00.000Z",
+    "key": 1795831200000,
+    "http_requests": 137,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-28T03:00:00.000Z",
+    "key": 1795834800000,
+    "http_requests": 140,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-28T04:00:00.000Z",
+    "key": 1795838400000,
+    "http_requests": 152,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-28T05:00:00.000Z",
+    "key": 1795842000000,
+    "http_requests": 152,
+    "errors_5xx": 1
+  },
+  {
+    "timestamp": "2026-11-28T06:00:00.000Z",
+    "key": 1795845600000,
+    "http_requests": 149,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-28T07:00:00.000Z",
+    "key": 1795849200000,
+    "http_requests": 121,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-28T08:00:00.000Z",
+    "key": 1795852800000,
+    "http_requests": 317,
+    "errors_5xx": 7
+  },
+  {
+    "timestamp": "2026-11-28T09:00:00.000Z",
+    "key": 1795856400000,
+    "http_requests": 357,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-28T10:00:00.000Z",
+    "key": 1795860000000,
+    "http_requests": 328,
+    "errors_5xx": 9
+  },
+  {
+    "timestamp": "2026-11-28T11:00:00.000Z",
+    "key": 1795863600000,
+    "http_requests": 308,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-28T12:00:00.000Z",
+    "key": 1795867200000,
+    "http_requests": 324,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-28T13:00:00.000Z",
+    "key": 1795870800000,
+    "http_requests": 324,
+    "errors_5xx": 8
+  },
+  {
+    "timestamp": "2026-11-28T14:00:00.000Z",
+    "key": 1795874400000,
+    "http_requests": 328,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-28T15:00:00.000Z",
+    "key": 1795878000000,
+    "http_requests": 338,
+    "errors_5xx": 10
+  },
+  {
+    "timestamp": "2026-11-28T16:00:00.000Z",
+    "key": 1795881600000,
+    "http_requests": 315,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-28T17:00:00.000Z",
+    "key": 1795885200000,
+    "http_requests": 304,
+    "errors_5xx": 5
+  },
+  {
+    "timestamp": "2026-11-28T18:00:00.000Z",
+    "key": 1795888800000,
+    "http_requests": 127,
+    "errors_5xx": 3
+  },
+  {
+    "timestamp": "2026-11-28T19:00:00.000Z",
+    "key": 1795892400000,
+    "http_requests": 140,
+    "errors_5xx": 6
+  },
+  {
+    "timestamp": "2026-11-28T20:00:00.000Z",
+    "key": 1795896000000,
+    "http_requests": 132,
+    "errors_5xx": 4
+  },
+  {
+    "timestamp": "2026-11-28T21:00:00.000Z",
+    "key": 1795899600000,
+    "http_requests": 135,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-28T22:00:00.000Z",
+    "key": 1795903200000,
+    "http_requests": 131,
+    "errors_5xx": 2
+  },
+  {
+    "timestamp": "2026-11-28T23:00:00.000Z",
+    "key": 1795906800000,
+    "http_requests": 143,
+    "errors_5xx": 3
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "dynamic": "strict",
+  "properties": {
+    "suggested_topic": {
+      "type": "keyword"
+    },
+    "reasons": {
+      "type": "keyword"
+    },
+    "decision": {
+      "type": "keyword"
+    },
+    "evidence": {
+      "type": "object",
+      "enabled": false
+    },
+    "policy_id": {
+      "type": "keyword"
+    },
+    "model_id": {
+      "type": "keyword"
+    },
+    "suggested_category": {
+      "type": "keyword"
+    },
+    "confirmed_category": {
+      "type": "keyword"
+    },
+    "result_margin": {
+      "type": "double"
+    },
+    "schema_version": {
+      "type": "keyword"
+    },
+    "model_sha256": {
+      "type": "keyword"
+    },
+    "topic_margin": {
+      "type": "double"
+    },
+    "entities": {
+      "dynamic": "strict",
+      "properties": {
+        "emails": {
+          "type": "keyword"
+        },
+        "urls": {
+          "type": "wildcard"
+        },
+        "usernames": {
+          "type": "keyword"
+        },
+        "ips": {
+          "type": "ip"
+        }
+      }
+    },
+    "source_sha256": {
+      "type": "keyword"
+    },
+    "similarity": {
+      "type": "double"
+    },
+    "suggested_result": {
+      "type": "keyword"
+    },
+    "analyzed_at": {
+      "format": "strict_date_optional_time",
+      "type": "date"
+    },
+    "group": {
+      "dynamic": "strict",
+      "properties": {
+        "template": {
+          "type": "match_only_text"
+        },
+        "method": {
+          "type": "keyword"
+        },
+        "id": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}

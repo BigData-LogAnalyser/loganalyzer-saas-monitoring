@@ -1,0 +1,24 @@
+{
+  "created_at": "2026-12-18T20:29:55.816863+00:00",
+  "text_metrics": {
+    "known_total": 30,
+    "known_raw_correct": 30,
+    "known_correct_accepted": 26,
+    "known_wrong_accepted": 0,
+    "known_rejected": 4,
+    "unknown_total": 12,
+    "unknown_accepted": 1,
+    "unknown_rejected": 11,
+    "accepted_proposal_precision": 0.9629629629629629,
+    "known_correct_accepted_fraction": 0.8666666666666667
+  },
+  "structured_checks_correct": 6,
+  "structured_checks_total": 6,
+  "limitations": [
+    "Nouveau test synthétique rédigé dans le même projet.",
+    "Pas un audit indépendant ni une mesure sur des logs réels.",
+    "Les contrôles structurés ne sont pas des performances ML.",
+    "Les propositions acceptées ne sont pas des tags confirmés.",
+    "Toute adaptation après examen impose un nouveau test."
+  ]
+}

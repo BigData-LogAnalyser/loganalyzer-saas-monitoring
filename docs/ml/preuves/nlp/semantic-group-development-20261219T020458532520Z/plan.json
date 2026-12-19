@@ -1,0 +1,57 @@
+{
+  "purpose": "Développement uniquement ; aucun test final indépendant",
+  "threshold": 0.7,
+  "automatic_merge": false,
+  "cases": [
+    {
+      "first": "Connexion autorisée",
+      "second": "Authentification réussie",
+      "equivalent": true
+    },
+    {
+      "first": "Connexion refusée",
+      "second": "Authentification échouée",
+      "equivalent": true
+    },
+    {
+      "first": "Connexion refusée pour utilisateur=alice",
+      "second": "Connexion refusée pour utilisateur=bob",
+      "equivalent": true
+    },
+    {
+      "first": "Le rapport est disponible",
+      "second": "Le document du rapport est prêt",
+      "equivalent": true
+    },
+    {
+      "first": "La requête SQL est lente",
+      "second": "La lecture en base prend trop de temps",
+      "equivalent": true
+    },
+    {
+      "first": "Connexion autorisée",
+      "second": "Connexion refusée",
+      "equivalent": false
+    },
+    {
+      "first": "Authentification réussie",
+      "second": "Authentification échouée",
+      "equivalent": false
+    },
+    {
+      "first": "La requête SQL est lente",
+      "second": "La requête SQL se termine rapidement",
+      "equivalent": false
+    },
+    {
+      "first": "Le rapport est prêt",
+      "second": "La génération du rapport a échoué",
+      "equivalent": false
+    },
+    {
+      "first": "Connexion autorisée",
+      "second": "La requête SQL est lente",
+      "equivalent": false
+    }
+  ]
+}

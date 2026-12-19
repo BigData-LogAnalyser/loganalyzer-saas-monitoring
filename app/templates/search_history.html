@@ -21,6 +21,10 @@
      aria-current="page">Historique des recherches</a>
   <a href="{{ url_for('kibana.kibana_page') }}">Visualisations Kibana</a>
   <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
 </nav>
 {% endmacro %}
 
@@ -156,5 +160,5 @@
 <script src="{{ url_for('static', filename='dashboard_tooltips.js') }}" defer></script>
 <script src="{{ url_for('static', filename='search_history.js') }}" defer></script>
 <script src="{{ url_for('static', filename='details_motion.js') }}" defer></script>
-</body>
+<script src="/static/ml/forecast-badge.js" defer></script></body>
 </html>

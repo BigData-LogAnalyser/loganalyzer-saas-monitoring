@@ -1,0 +1,142 @@
+{
+  "checked_at": "2026-12-19T03:27:03.460966+00:00",
+  "environment": "staging",
+  "upload_id": "d01114e0-7b0a-44df-ae10-505e7168b7fa",
+  "status": "validated",
+  "scope": "Deux messages synthétiques du service pilote.",
+  "documents": [
+    {
+      "index": "loganalyzer-logs-2026.12.19",
+      "id": "d01114e0-7b0a-44df-ae10-505e7168b7fa:1",
+      "message": "Connexion autorisée pour utilisateur=alice depuis 192.0.2.10",
+      "nlp": {
+        "suggested_topic": "authentication",
+        "reasons": [],
+        "policy_id": "balanced-70-20-99e6bf0b7d7201df",
+        "decision": "confirmed_by_explicit_evidence",
+        "evidence": {
+          "model_rejection_reasons": [],
+          "decision_topic": "authentication",
+          "decision_outcome": "success",
+          "items": [
+            {
+              "source": "event.dataset",
+              "value": "saas.application"
+            },
+            {
+              "source": "auth_text_rule",
+              "value": "success",
+              "matches": [
+                "connexion autorisee"
+              ]
+            }
+          ]
+        },
+        "model_id": "nlp-balanced-v1",
+        "suggested_category": "auth_success",
+        "confirmed_category": "auth_success",
+        "result_margin": 0.5530868296416505,
+        "schema_version": "1.0",
+        "model_sha256": "f810139ce2fe8356cea47350bc249552905fa5e15373c1cb47f955b8c1ace71d",
+        "topic_margin": 0.9533985116145351,
+        "source_sha256": "314cfc2d93f228b36bb992bc41564c1cfa2fab9e033754424747eb39a481b116",
+        "entities": {
+          "emails": [],
+          "urls": [],
+          "usernames": [
+            "alice"
+          ],
+          "ips": [
+            "192.0.2.10"
+          ]
+        },
+        "similarity": 0.7460280060768127,
+        "suggested_result": "success",
+        "analyzed_at": "2026-12-19T03:26:16.695949+00:00",
+        "group": {
+          "template": "connexion autorisée pour utilisateur=entity_user depuis entity_ip",
+          "method": "entity-template-v1",
+          "id": "ed03afa95ac4f5fe16c850a8e058ff846ce89b567294147442c954f1562286b9"
+        }
+      }
+    },
+    {
+      "index": "loganalyzer-logs-2026.12.19",
+      "id": "d01114e0-7b0a-44df-ae10-505e7168b7fa:2",
+      "message": "Connexion refusée pour utilisateur=bob depuis 192.0.2.20",
+      "nlp": {
+        "suggested_topic": "authentication",
+        "reasons": [],
+        "policy_id": "balanced-70-20-99e6bf0b7d7201df",
+        "decision": "confirmed_by_explicit_evidence",
+        "evidence": {
+          "model_rejection_reasons": [],
+          "decision_topic": "authentication",
+          "decision_outcome": "failure",
+          "items": [
+            {
+              "source": "event.dataset",
+              "value": "saas.application"
+            },
+            {
+              "source": "auth_text_rule",
+              "value": "failure",
+              "matches": [
+                "connexion refusee"
+              ]
+            }
+          ]
+        },
+        "model_id": "nlp-balanced-v1",
+        "suggested_category": "auth_failure",
+        "confirmed_category": "auth_failure",
+        "result_margin": 0.5400870188152305,
+        "schema_version": "1.0",
+        "model_sha256": "f810139ce2fe8356cea47350bc249552905fa5e15373c1cb47f955b8c1ace71d",
+        "topic_margin": 0.954917951961697,
+        "source_sha256": "aa5478fcb7ef6dbcb186eb91c84352069072920f1943b90205f964cf2a9fb27e",
+        "entities": {
+          "emails": [],
+          "urls": [],
+          "usernames": [
+            "bob"
+          ],
+          "ips": [
+            "192.0.2.20"
+          ]
+        },
+        "similarity": 0.746869683265686,
+        "suggested_result": "failure",
+        "analyzed_at": "2026-12-19T03:26:18.704652+00:00",
+        "group": {
+          "template": "connexion refusée pour utilisateur=entity_user depuis entity_ip",
+          "method": "entity-template-v1",
+          "id": "ce42f9f57da81bb6acd47186f23480dc105fd2b39bdf97d534199c9d029d5b62"
+        }
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "status": "completed",
+      "target_index": "loganalyzer-logs-2026.12.19",
+      "log_id": "d01114e0-7b0a-44df-ae10-505e7168b7fa:1",
+      "requested_at": "2026-12-19T03:26:13.720160+00:00",
+      "started_at": "2026-12-19T03:26:15.686055+00:00",
+      "finished_at": "2026-12-19T03:26:17.307901+00:00"
+    },
+    {
+      "status": "completed",
+      "target_index": "loganalyzer-logs-2026.12.19",
+      "log_id": "d01114e0-7b0a-44df-ae10-505e7168b7fa:2",
+      "requested_at": "2026-12-19T03:26:14.659107+00:00",
+      "started_at": "2026-12-19T03:26:17.690275+00:00",
+      "finished_at": "2026-12-19T03:26:19.321451+00:00"
+    }
+  ],
+  "restart_check": {
+    "status": "validated",
+    "analysis_unchanged": true,
+    "observation_seconds_after_ready": 15
+  }
+}

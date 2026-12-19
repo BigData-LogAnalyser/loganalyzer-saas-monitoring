@@ -1,0 +1,25 @@
+{
+  "description": "SCRUM-39 : volume inhabituel par service, intervalles de 5 minutes",
+  "groups": ["loganalyzer", "scrum39", "volume"],
+  "analysis_config": {
+    "bucket_span": "5m",
+    "detectors": [
+      {
+        "detector_description": "Nombre inhabituel de logs par service",
+        "function": "count",
+        "partition_field_name": "service.name"
+      }
+    ],
+    "influencers": ["service.name"]
+  },
+  "data_description": {
+    "time_field": "@timestamp",
+    "time_format": "epoch_ms"
+  },
+  "analysis_limits": {
+    "model_memory_limit": "64mb"
+  },
+  "model_plot_config": {
+    "enabled": true
+  }
+}

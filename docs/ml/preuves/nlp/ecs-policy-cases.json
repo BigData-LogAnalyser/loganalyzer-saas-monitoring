@@ -1,0 +1,425 @@
+[
+  {
+    "case": {
+      "id": "structured-auth-success",
+      "document": {
+        "message": "Vérification des identifiants terminée",
+        "event": {
+          "category": [
+            "authentication"
+          ],
+          "outcome": "success"
+        }
+      },
+      "suggestion": "auth_failure",
+      "expected": {
+        "topic": "authentication",
+        "outcome": "success",
+        "confirmed_category": "auth_success",
+        "decision": "confirmed_by_explicit_evidence"
+      }
+    },
+    "result": {
+      "topic": "authentication",
+      "outcome": "success",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_success",
+      "suggested_category": "auth_failure",
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "structured-auth-failure",
+      "document": {
+        "message": "Contrôle de session terminé",
+        "event": {
+          "category": [
+            "authentication"
+          ],
+          "outcome": "failure"
+        }
+      },
+      "suggestion": "auth_success",
+      "expected": {
+        "topic": "authentication",
+        "outcome": "failure",
+        "confirmed_category": "auth_failure",
+        "decision": "confirmed_by_explicit_evidence"
+      }
+    },
+    "result": {
+      "topic": "authentication",
+      "outcome": "failure",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_failure",
+      "suggested_category": "auth_success",
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "failure"
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "text-auth-success",
+      "document": {
+        "message": "Authentification acceptée pour utilisateur=demo42"
+      },
+      "suggestion": "auth_failure",
+      "expected": {
+        "topic": "authentication",
+        "outcome": "success",
+        "confirmed_category": "auth_success",
+        "decision": "confirmed_by_explicit_evidence"
+      }
+    },
+    "result": {
+      "topic": "authentication",
+      "outcome": "success",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_success",
+      "suggested_category": "auth_failure",
+      "evidence": [
+        {
+          "source": "auth_text_rule",
+          "value": "success",
+          "matches": [
+            "authentification acceptee"
+          ]
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "text-auth-failure",
+      "document": {
+        "message": "Accès interdit pour utilisateur=demo43"
+      },
+      "suggestion": "auth_success",
+      "expected": {
+        "topic": "authentication",
+        "outcome": "failure",
+        "confirmed_category": "auth_failure",
+        "decision": "confirmed_by_explicit_evidence"
+      }
+    },
+    "result": {
+      "topic": "authentication",
+      "outcome": "failure",
+      "decision": "confirmed_by_explicit_evidence",
+      "confirmed_category": "auth_failure",
+      "suggested_category": "auth_success",
+      "evidence": [
+        {
+          "source": "auth_text_rule",
+          "value": "failure",
+          "matches": [
+            "acces interdit"
+          ]
+        }
+      ],
+      "reasons": [],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "structured-text-disagreement",
+      "document": {
+        "message": "Authentification rejetée",
+        "event": {
+          "category": [
+            "authentication"
+          ],
+          "outcome": "success"
+        }
+      },
+      "suggestion": "auth_success",
+      "expected": {
+        "outcome": "unknown",
+        "confirmed_category": null,
+        "decision": "review_required"
+      }
+    },
+    "result": {
+      "topic": "authentication",
+      "outcome": "unknown",
+      "decision": "review_required",
+      "confirmed_category": null,
+      "suggested_category": "auth_success",
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        },
+        {
+          "source": "auth_text_rule",
+          "value": "failure",
+          "matches": [
+            "authentification rejetee"
+          ]
+        }
+      ],
+      "reasons": [
+        "outcome_conflict"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "ambiguous-negation",
+      "document": {
+        "message": "Accès non refusé"
+      },
+      "suggestion": "auth_success",
+      "expected": {
+        "confirmed_category": null,
+        "decision": "review_required"
+      }
+    },
+    "result": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "review_required",
+      "confirmed_category": null,
+      "suggested_category": "auth_success",
+      "evidence": [],
+      "reasons": [
+        "ambiguous_auth_text"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "http-success-not-business-success",
+      "document": {
+        "message": "Requête reçue, traitement métier en attente",
+        "event": {
+          "dataset": "saas.http"
+        },
+        "http": {
+          "response": {
+            "status_code": 202
+          }
+        }
+      },
+      "suggestion": "report_ready",
+      "expected": {
+        "topic": "http",
+        "outcome": "unknown",
+        "confirmed_category": null,
+        "decision": "suggestion_only",
+        "http_status_class": "2xx"
+      }
+    },
+    "result": {
+      "topic": "http",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_ready",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": 202,
+      "http_status_class": "2xx"
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "http-business-failure",
+      "document": {
+        "message": "Traitement métier échoué",
+        "event": {
+          "dataset": "saas.http",
+          "outcome": "failure"
+        },
+        "http": {
+          "response": {
+            "status_code": 200
+          }
+        }
+      },
+      "suggestion": "report_ready",
+      "expected": {
+        "topic": "http",
+        "outcome": "failure",
+        "confirmed_category": null,
+        "http_status_class": "2xx"
+      }
+    },
+    "result": {
+      "topic": "http",
+      "outcome": "failure",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "report_ready",
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "failure"
+        }
+      ],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": 200,
+      "http_status_class": "2xx"
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "database-duration-not-interpreted-as-outcome",
+      "document": {
+        "message": "Lecture de la base achevée",
+        "event": {
+          "dataset": "saas.database",
+          "duration": 2000000000,
+          "outcome": "success"
+        }
+      },
+      "suggestion": "sql_slow",
+      "expected": {
+        "topic": "database",
+        "outcome": "success",
+        "confirmed_category": null,
+        "decision": "suggestion_only"
+      }
+    },
+    "result": {
+      "topic": "database",
+      "outcome": "success",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "sql_slow",
+      "evidence": [
+        {
+          "source": "event.outcome",
+          "value": "success"
+        }
+      ],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "unfamiliar-message-without-rejection",
+      "document": {
+        "message": "Rotation de la clé de chiffrement programmée"
+      },
+      "suggestion": "connector_retry",
+      "expected": {
+        "topic": "unknown",
+        "confirmed_category": null,
+        "decision": "suggestion_only"
+      }
+    },
+    "result": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "suggestion_only",
+      "confirmed_category": null,
+      "suggested_category": "connector_retry",
+      "evidence": [],
+      "reasons": [
+        "insufficient_explicit_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "unfamiliar-message-with-rejection",
+      "document": {
+        "message": "Synchronisation des horloges interrompue"
+      },
+      "suggestion": "sql_slow",
+      "rejection_reason": "simulated_rejection_for_policy_test",
+      "expected": {
+        "confirmed_category": null,
+        "decision": "unknown_candidate"
+      }
+    },
+    "result": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "unknown_candidate",
+      "confirmed_category": null,
+      "suggested_category": "sql_slow",
+      "evidence": [],
+      "reasons": [
+        "simulated_rejection_for_policy_test"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  },
+  {
+    "case": {
+      "id": "missing-information",
+      "document": {
+        "message": "Opération en cours"
+      },
+      "suggestion": null,
+      "expected": {
+        "outcome": "unknown",
+        "confirmed_category": null,
+        "decision": "undetermined"
+      }
+    },
+    "result": {
+      "topic": "unknown",
+      "outcome": "unknown",
+      "decision": "undetermined",
+      "confirmed_category": null,
+      "suggested_category": null,
+      "evidence": [],
+      "reasons": [
+        "insufficient_evidence"
+      ],
+      "http_status_code": null,
+      "http_status_class": null
+    },
+    "differences": {}
+  }
+]

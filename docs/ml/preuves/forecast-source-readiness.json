@@ -1,0 +1,857 @@
+{
+  "service": "api-gateway",
+  "checked_at": "2026-12-19T01:03:35.062892+00:00",
+  "start": "2026-12-12T01:00:00+00:00",
+  "end_exclusive": "2026-12-19T01:00:00+00:00",
+  "hours": 168,
+  "hours_without_requests": 168,
+  "status": "insufficient_history",
+  "message": "Historique insuffisant ou heures sans requêtes : prévision automatique non activée.",
+  "limitations": [
+    "Une heure sans requête ne prouve pas une panne de collecte.",
+    "Des requêtes chaque heure ne prouvent pas une collecte complète.",
+    "Le modèle historique n’est pas encore validé sur ce service."
+  ],
+  "series": [
+    {
+      "timestamp": 1797037200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797040800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797044400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797048000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797051600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797055200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797058800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797062400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797066000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797069600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797073200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797076800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797080400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797084000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797087600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797091200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797094800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797098400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797102000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797105600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797109200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797112800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797116400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797120000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797123600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797127200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797130800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797134400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797138000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797141600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797145200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797148800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797152400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797156000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797159600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797163200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797166800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797170400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797174000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797177600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797181200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797184800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797188400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797192000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797195600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797199200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797202800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797206400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797210000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797213600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797217200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797220800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797224400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797228000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797231600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797235200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797238800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797242400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797246000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797249600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797253200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797256800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797260400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797264000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797267600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797271200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797274800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797278400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797282000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797285600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797289200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797292800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797296400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797300000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797303600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797307200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797310800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797314400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797318000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797321600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797325200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797328800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797332400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797336000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797339600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797343200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797346800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797350400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797354000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797357600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797361200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797364800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797368400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797372000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797375600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797379200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797382800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797386400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797390000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797393600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797397200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797400800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797404400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797408000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797411600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797415200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797418800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797422400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797426000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797429600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797433200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797436800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797440400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797444000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797447600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797451200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797454800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797458400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797462000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797465600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797469200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797472800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797476400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797480000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797483600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797487200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797490800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797494400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797498000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797501600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797505200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797508800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797512400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797516000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797519600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797523200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797526800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797530400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797534000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797537600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797541200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797544800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797548400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797552000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797555600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797559200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797562800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797566400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797570000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797573600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797577200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797580800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797584400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797588000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797591600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797595200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797598800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797602400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797606000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797609600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797613200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797616800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797620400000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797624000000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797627600000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797631200000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797634800000,
+      "requests": 0,
+      "errors_5xx": 0
+    },
+    {
+      "timestamp": 1797638400000,
+      "requests": 0,
+      "errors_5xx": 0
+    }
+  ]
+}

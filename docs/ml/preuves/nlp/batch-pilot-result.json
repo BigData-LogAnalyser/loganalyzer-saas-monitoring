@@ -1,0 +1,96 @@
+{
+  "environment": "laboratoire-ml",
+  "index": "loganalyzer-logs-ml-test-volume-v1",
+  "plan_sha256": "56c38c0860342b1bebaadf3b47d0fb1fa1a8e8898a130883fc4c8330c16ff21f",
+  "policy_id": "balanced-70-20-7f1c416e83a9ceed",
+  "started_at": "2026-12-18T23:20:03.616093+00:00",
+  "results": [
+    {
+      "id": "ml-test-volume-v1:52760",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52761",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52762",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52763",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52764",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52765",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52766",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52767",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52768",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52769",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52770",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52771",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52772",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52773",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52774",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52775",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52776",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52777",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52778",
+      "status": "already_analyzed"
+    },
+    {
+      "id": "ml-test-volume-v1:52779",
+      "status": "already_analyzed"
+    }
+  ],
+  "duration_seconds": 0.144,
+  "counts": {
+    "already_analyzed": 20
+  },
+  "selected": 20,
+  "examined": 20,
+  "finished_at": "2026-12-18T23:20:03.760486+00:00"
+}

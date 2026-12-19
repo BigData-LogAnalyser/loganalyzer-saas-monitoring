@@ -1,0 +1,106 @@
+{
+  "environment": "laboratoire-ml",
+  "index": "loganalyzer-logs-ml-test-volume-v1",
+  "logs_without_analysis": 56753,
+  "nlp_mapping_present": false,
+  "services": [
+    {
+      "key": "report-service",
+      "doc_count": 23277
+    },
+    {
+      "key": "project-service",
+      "doc_count": 18935
+    },
+    {
+      "key": "task-service",
+      "doc_count": 14541
+    }
+  ],
+  "examples": [
+    {
+      "id": "ml-test-volume-v1:52760",
+      "document": {
+        "@timestamp": "2026-11-28T12:34:48.568Z",
+        "service": {
+          "name": "task-service"
+        },
+        "event": {
+          "ingested": "2026-12-16T10:45:38.448746577Z",
+          "kind": "event",
+          "action": "task-created",
+          "id": "ml-test-volume-v1:52760",
+          "dataset": "saas.business"
+        },
+        "message": "Action task-created effectuée"
+      }
+    },
+    {
+      "id": "ml-test-volume-v1:52761",
+      "document": {
+        "@timestamp": "2026-11-28T12:34:50.827Z",
+        "service": {
+          "name": "report-service"
+        },
+        "event": {
+          "duration": 55000000,
+          "ingested": "2026-12-16T10:45:38.448755453Z",
+          "kind": "event",
+          "id": "ml-test-volume-v1:52761",
+          "dataset": "saas.database"
+        },
+        "message": "Requête SQL exécutée"
+      }
+    },
+    {
+      "id": "ml-test-volume-v1:52762",
+      "document": {
+        "@timestamp": "2026-11-28T12:34:59.056Z",
+        "service": {
+          "name": "report-service"
+        },
+        "event": {
+          "duration": 118000000,
+          "ingested": "2026-12-16T10:45:38.448764662Z",
+          "kind": "event",
+          "id": "ml-test-volume-v1:52762",
+          "dataset": "saas.http"
+        },
+        "message": "Requête HTTP traitée"
+      }
+    },
+    {
+      "id": "ml-test-volume-v1:52763",
+      "document": {
+        "@timestamp": "2026-11-28T12:35:13.516Z",
+        "service": {
+          "name": "task-service"
+        },
+        "event": {
+          "duration": 124000000,
+          "ingested": "2026-12-16T10:45:38.448774313Z",
+          "kind": "event",
+          "id": "ml-test-volume-v1:52763",
+          "dataset": "saas.http"
+        },
+        "message": "Requête HTTP traitée"
+      }
+    },
+    {
+      "id": "ml-test-volume-v1:52764",
+      "document": {
+        "@timestamp": "2026-11-28T12:35:22.534Z",
+        "service": {
+          "name": "task-service"
+        },
+        "message": "Traitement applicatif terminé",
+        "event": {
+          "ingested": "2026-12-16T10:45:38.448783636Z",
+          "kind": "event",
+          "id": "ml-test-volume-v1:52764",
+          "dataset": "saas.application"
+        }
+      }
+    }
+  ]
+}

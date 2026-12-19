@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ipv4-user",
+    "message": "Connexion refusée pour utilisateur=demo_user depuis 192.0.2.10",
+    "expected_entities": {
+      "ips": [
+        "192.0.2.10"
+      ],
+      "emails": [],
+      "usernames": [
+        "demo_user"
+      ],
+      "urls": []
+    }
+  },
+  {
+    "id": "email-url",
+    "message": "Échec de notification à demo@example.org via https://api.example.org/notifications",
+    "expected_entities": {
+      "ips": [],
+      "emails": [
+        "demo@example.org"
+      ],
+      "usernames": [],
+      "urls": [
+        "https://api.example.org/notifications"
+      ]
+    }
+  },
+  {
+    "id": "ipv6-user",
+    "message": "Session ouverte pour utilisateur=test_user depuis 2001:db8::25",
+    "expected_entities": {
+      "ips": [
+        "2001:db8::25"
+      ],
+      "emails": [],
+      "usernames": [
+        "test_user"
+      ],
+      "urls": []
+    }
+  },
+  {
+    "id": "no-entity",
+    "message": "Traitement du rapport terminé",
+    "expected_entities": {
+      "ips": [],
+      "emails": [],
+      "usernames": [],
+      "urls": []
+    }
+  }
+]

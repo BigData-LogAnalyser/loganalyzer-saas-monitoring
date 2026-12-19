@@ -1,0 +1,141 @@
+{
+  "created_at": "2026-12-18T11:47:11.793371+00:00",
+  "training_events": 360,
+  "distinct_training_formulations": 12,
+  "validation_known_messages": 120,
+  "validation_unknown_messages_excluded": 40,
+  "classes": [
+    "auth_failure",
+    "auth_success",
+    "connector_retry",
+    "notification_failure",
+    "report_ready",
+    "sql_slow"
+  ],
+  "classification_metrics": {
+    "auth_failure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "auth_success": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "connector_retry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "notification_failure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "report_ready": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "sql_slow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "parameters": {
+    "C": 1.0,
+    "max_iter": 2000,
+    "random_state": 39
+  },
+  "corpus_sha256": {
+    "train.jsonl": "22d43d46df46f47e8ae1b11b61ff5371a48762a3ed6cbe5bc8c87f7d86a80205",
+    "train-truth.jsonl": "73ab12d0df49889ffa32ca38630cbca7d1e83a33876dc65963246dbbcc3ba55e",
+    "validation.jsonl": "5a177bc552ad1dba6449b38ab6dda3ea0338a4d93b373420792fd25f60620a35",
+    "validation-truth.jsonl": "2344a591dd190046ea2facd5877d53b4c09721dbfba61877d6705113939473ee"
+  },
+  "encoder_files_sha256": {
+    "1_Pooling/config.json": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710",
+    "README.md": "1e98ea05b0de579fcaad3d625b62ea55647142ed674d5f5ebf1440e4bbbb6f23",
+    "config.json": "b0619732342ea95512d1a73a76198ce0da9d6e3194f5394e7dc0d3ebe25e6315",
+    "config_sentence_transformers.json": "2957b40d1eab0a14293127a5ac805b85d4287d97d2343e4e3cf141a7804fd5fa",
+    "model.safetensors": "7f4f89d628f87ade0e0b57c40affb6402cd77abc8110584d8d35dc86da514ee8",
+    "modules.json": "e4068aab8a95663636c4c28044a95eafdb6492387397ec8283d8f8b31078d645",
+    "sentence_bert_config.json": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8",
+    "tokenizer.json": "cad551d5600a84242d0973327029452a1e3672ba6313c2a3c3d69c4310e12719",
+    "tokenizer_config.json": "52202d0e04ff99028314e47c17f34b434d464d5329439874caedaefa9408e047"
+  },
+  "normalization_sha256": "74856bcadc11bb6646a4e06d5f05f5e4510c82b1c5f8757d39f9ad34e3890a90",
+  "script_sha256": "f303628e2f6e55174ad202c274f7af9afa6a97992a31bd01d9388d5c3820c220",
+  "limitation": "La validation connue reprend les formulations apprises. Elle ne démontre pas la généralisation aux reformulations."
+}
