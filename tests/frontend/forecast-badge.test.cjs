@@ -43,6 +43,7 @@ async function openPage(t, options = {}) {
       "loganalyzer:forecast-seen:" + options.seenId, "1"
     );
   }
+  if (options.setup) options.setup(dom.window);
   await new Script(script, {
     filename: path.join(root, "app/static/ml/forecast-badge.js")
   }).runInContext(dom.getInternalVMContext());
@@ -108,4 +109,62 @@ test("une lecture impossible ne produit aucune fausse alerte", async t => {
   assert.equal(
     window.document.querySelectorAll(".forecast-warning-badge").length, 0
   );
+});
+
+test("une prévision future ne produit aucun badge", async t => {
+  const window = await openPage(t, {
+    state: {forecast_start_ms: Date.now() + 3600000}
+  });
+  assert.equal(window.document.querySelectorAll(".forecast-warning-badge").length, 0);
+});
+
+test("une lecture locale impossible permet quand même de marquer comme vue", async t => {
+  const window = await openPage(t, {
+    setup(window) {
+      window.Storage.prototype.getItem = () => {
+        throw new window.Error("Stockage indisponible");
+      };
+      window.Storage.prototype.setItem = () => {
+        throw new window.Error("Stockage indisponible");
+      };
+    }
+  });
+  const button = window.document.querySelector(".forecast-alert-read");
+  assert.equal(button.disabled, false);
+  button.click();
+  assert.equal(button.disabled, true);
+  for (const badge of window.document.querySelectorAll(".forecast-warning-badge")) {
+    assert.equal(badge.hidden, true);
+  }
+});
+
+test("une lecture depuis un autre onglet masque les badges", async t => {
+  const window = await openPage(t);
+  const key = "loganalyzer:forecast-seen:test-alert-1";
+  window.localStorage.setItem(key, "1");
+  window.dispatchEvent(new window.StorageEvent("storage", {key: "autre-cle"}));
+  assert.equal(window.document.querySelector(".forecast-warning-badge").hidden, false);
+  window.dispatchEvent(new window.StorageEvent("storage", {key}));
+  for (const badge of window.document.querySelectorAll(".forecast-warning-badge")) {
+    assert.equal(badge.hidden, true);
+  }
+});
+
+test("le contrôle périodique masque une alerte devenue ancienne", async t => {
+  let tick;
+  const window = await openPage(t, {
+    setup(window) {
+      window.setInterval = callback => {
+        tick = callback;
+        return 1;
+      };
+    }
+  });
+  assert.equal(window.document.querySelector(".forecast-warning-badge").hidden, false);
+  const original = window.Date.now;
+  window.Date.now = () => original() + 7200000;
+  tick();
+  for (const badge of window.document.querySelectorAll(".forecast-warning-badge")) {
+    assert.equal(badge.hidden, true);
+  }
 });
