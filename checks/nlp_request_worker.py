@@ -10,6 +10,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import fcntl
 import hashlib
+import json
 from pathlib import Path
 import sys
 import time
@@ -106,14 +107,55 @@ def verify_request_target(index):
         raise RuntimeError("Mapping NLP absent de l’index demandé.")
 
 
-def auto_enqueue(service):
-    """Découvrir les logs déjà indexés du service de test, sans les analyser ici.
+def auto_import_start():
+    """Conserver la première activation, sans la déplacer au redémarrage."""
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    path = RUN_DIR / "auto-imports-start.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        data = {"cluster": EXPECTED_CLUSTER, "start": now()}
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(
+            json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8",
+        )
+        temporary.replace(path)
+    if not isinstance(data, dict) or data.get("cluster") != EXPECTED_CLUSTER:
+        raise ValueError("État d’automatisation incompatible avec ce cluster.")
+    start = data.get("start")
+    if not isinstance(start, str):
+        raise ValueError("Date d’activation incorrecte.")
+    if datetime.fromisoformat(start.replace("Z", "+00:00")).utcoffset() is None:
+        raise ValueError("La date d’activation doit préciser son fuseau.")
+    return start
+
+
+def auto_enqueue(service=None, *, ingested_since=None, max_new=100):
+    """Découvrir les nouveaux logs importés, sans les analyser ici.
 
     Le parcours scroll visite toutes les pages. Une demande existante, y compris
     une erreur, n'est pas recréée automatiquement. Cela évite les boucles d'échec.
     """
     if call("/").get("cluster_name") != EXPECTED_CLUSTER:
         raise RuntimeError("Cluster différent de l’environnement NLP autorisé.")
+    if service is None and ingested_since is None:
+        raise ValueError("Une date d’activation est requise pour tous les services.")
+    if type(max_new) is not int or not 1 <= max_new <= 1000:
+        raise ValueError("La limite doit être un entier entre 1 et 1000.")
+    filters = [
+        {"exists": {"field": "loganalyzer.upload_id"}},
+        {"exists": {"field": "message"}},
+    ]
+    if service is not None:
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", service):
+            raise ValueError("Nom de service incorrect.")
+        filters.append({"term": {"service.name": service}})
+    if ingested_since is not None:
+        moment = datetime.fromisoformat(ingested_since.replace("Z", "+00:00"))
+        if moment.utcoffset() is None:
+            raise ValueError("La date de départ doit préciser son fuseau.")
+        filters.append({"range": {"event.ingested": {"gte": ingested_since}}})
+
     scroll_id = None
     created = 0
     verified = set()
@@ -122,11 +164,7 @@ def auto_enqueue(service):
             "/loganalyzer-logs-*/_search?scroll=1m&allow_partial_search_results=false",
             {"size": 100, "sort": ["_doc"], "_source": False,
              "query": {"bool": {
-                 "filter": [
-                     {"term": {"service.name": service}},
-                     {"exists": {"field": "loganalyzer.upload_id"}},
-                     {"exists": {"field": "message"}},
-                 ],
+                 "filter": filters,
                  "must_not": [{"exists": {"field": "loganalyzer.nlp.policy_id"}}],
              }}}, "POST",
         )
@@ -151,9 +189,13 @@ def auto_enqueue(service):
                 try:
                     call(f"/{QUEUE}/_create/{key}?refresh=wait_for", job, "PUT")
                     created += 1
+                    if created >= max_new:
+                        break
                 except HTTPError as error:
                     if error.code != 409:
                         raise
+            if created >= max_new:
+                break
             if not scroll_id:
                 raise RuntimeError("Pagination Elasticsearch absente.")
             response = call("/_search/scroll", {
@@ -163,7 +205,8 @@ def auto_enqueue(service):
         if scroll_id:
             call("/_search/scroll", {"scroll_id": [scroll_id]}, "DELETE")
     if created:
-        print(f"Import automatique — {created} demande(s) ajoutée(s) pour {service}.", flush=True)
+        scope = service or "tous les services"
+        print(f"Import automatique — {created} demande(s) ajoutée(s) pour {scope}.", flush=True)
     return created
 
 
@@ -216,8 +259,15 @@ def main():
                         help="Créer uniquement la file de demandes")
     parser.add_argument("--once", action="store_true",
                         help="Traiter au plus dix demandes puis quitter")
-    parser.add_argument("--auto-service",
-                        help="Analyser automatiquement les imports de ce service de test ML")
+    automatic = parser.add_mutually_exclusive_group()
+    automatic.add_argument(
+        "--auto-service",
+        help="Analyser automatiquement les imports du service choisi",
+    )
+    automatic.add_argument(
+        "--auto-imports", action="store_true",
+        help="Analyser les nouveaux imports de tous les services",
+    )
     args = parser.parse_args()
     if args.auto_service and not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", args.auto_service):
         parser.error("Nom de service incorrect.")
@@ -234,11 +284,16 @@ def main():
         from ml.enrichment import NlpEnricher, canonical
         verify_target = verify_worker_environment
         verify_target()
+        activation = auto_import_start() if args.auto_imports else None
+        if activation:
+            print("Automatisation des imports depuis :", activation, flush=True)
         enricher = NlpEnricher(BASE)
         print("Programme NLP prêt — Ctrl+C pour arrêter.", flush=True)
         try:
             while True:
-                if args.auto_service:
+                if args.auto_imports:
+                    auto_enqueue(ingested_since=activation)
+                elif args.auto_service:
                     auto_enqueue(args.auto_service)
                 response = call(f"/{QUEUE}/_search", {
                     "size": 10, "seq_no_primary_term": True,

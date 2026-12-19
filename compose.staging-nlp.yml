@@ -8,8 +8,7 @@ services:
     command:
       - python
       - checks/nlp_request_worker.py
-      - --auto-service
-      - "${NLP_AUTO_SERVICE:?Service pilote staging manquant}"
+      - --auto-imports
     environment:
       NLP_EXPECTED_CLUSTER: loganalyzer-staging
       NLP_ELASTICSEARCH_URL: http://elasticsearch:9200

@@ -169,3 +169,21 @@ validées sur des données réelles.
 
 La généralisation reste à vérifier sur le staging après fusion et déploiement.
 L’analyse automatique de tout l’historique n’est pas activée.
+
+## Analyse automatique des nouveaux imports — tous services
+
+- Découverte des nouveaux logs selon event.ingested, leur date
+  d’arrivée dans Elasticsearch, et non la date de l’événement.
+- Date de première activation conservée après redémarrage.
+- Tous les services concernés dans le staging.
+- Maximum de 100 nouvelles demandes par passage.
+- Les logs déjà analysés sont exclus de la découverte.
+- Les demandes existantes ne sont pas recréées automatiquement.
+- L’historique antérieur à l’activation reste accessible par
+  analyse ponctuelle ; son traitement massif n’est pas déclenché.
+- Validation ciblée locale : 29 tests réussis.
+- Import réel de plusieurs services à vérifier après déploiement.
+
+La liste des catégories de vérification humaine reste complète.
+Les choix humains sont séparés des prédictions et ne déclenchent
+pas automatiquement un apprentissage.
