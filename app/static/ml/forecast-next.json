@@ -1,0 +1,165 @@
+{
+  "synthetic": true,
+  "service": "ml-forecast-demo",
+  "upload_id": "f154c5f0-46f9-412d-8014-8abcfb096ab2",
+  "source_verified": true,
+  "source_documents": 16800,
+  "source_sha256": "ac1c177c867f160dbc63da796fdf6069fc8cfc52237a2b1262dab96868e3cc4d",
+  "generated_at": "2026-12-19T01:32:38.229961+00:00",
+  "forecast_start": "2026-12-19T01:00:00+00:00",
+  "forecast_end_exclusive": "2026-12-20T01:00:00+00:00",
+  "total_expected": 102.59951447086542,
+  "model_validated_for_this_source": false,
+  "limitations": [
+    "Démonstration sur des données synthétiques.",
+    "Modèle existant réutilisé sans nouvel entraînement.",
+    "Qualité non mesurée sur ce nouveau service.",
+    "Aucune notification externe autorisée par ce calcul."
+  ],
+  "predictions": [
+    {
+      "timestamp": 1797642000000,
+      "predicted": 2.0262294268926357,
+      "lower": 0,
+      "upper": 4.820068100121533
+    },
+    {
+      "timestamp": 1797645600000,
+      "predicted": 2.03629810344571,
+      "lower": 0,
+      "upper": 4.830136776674608
+    },
+    {
+      "timestamp": 1797649200000,
+      "predicted": 2.192367713989029,
+      "lower": 0,
+      "upper": 4.986206387217926
+    },
+    {
+      "timestamp": 1797652800000,
+      "predicted": 2.5105743985993008,
+      "lower": 0,
+      "upper": 5.304413071828199
+    },
+    {
+      "timestamp": 1797656400000,
+      "predicted": 2.9096776988852926,
+      "lower": 0.11583902565639503,
+      "upper": 5.703516372114191
+    },
+    {
+      "timestamp": 1797660000000,
+      "predicted": 3.400089600936515,
+      "lower": 0.6062509277076176,
+      "upper": 6.193928274165413
+    },
+    {
+      "timestamp": 1797663600000,
+      "predicted": 3.8509880908286993,
+      "lower": 1.0571494175998017,
+      "upper": 6.644826764057597
+    },
+    {
+      "timestamp": 1797667200000,
+      "predicted": 4.556339339577255,
+      "lower": 1.7625006663483571,
+      "upper": 7.350178012806152
+    },
+    {
+      "timestamp": 1797670800000,
+      "predicted": 5.243547875178552,
+      "lower": 2.4497092019496547,
+      "upper": 8.03738654840745
+    },
+    {
+      "timestamp": 1797674400000,
+      "predicted": 5.823314384471708,
+      "lower": 3.02947571124281,
+      "upper": 8.617153057700605
+    },
+    {
+      "timestamp": 1797678000000,
+      "predicted": 6.257003104810692,
+      "lower": 3.463164431581794,
+      "upper": 9.05084177803959
+    },
+    {
+      "timestamp": 1797681600000,
+      "predicted": 6.4692176734842715,
+      "lower": 3.675379000255374,
+      "upper": 9.263056346713169
+    },
+    {
+      "timestamp": 1797685200000,
+      "predicted": 6.570727077962364,
+      "lower": 3.7768884047334668,
+      "upper": 9.364565751191261
+    },
+    {
+      "timestamp": 1797688800000,
+      "predicted": 6.4697586189342005,
+      "lower": 3.675919945705303,
+      "upper": 9.263597292163098
+    },
+    {
+      "timestamp": 1797692400000,
+      "predicted": 6.227220012234148,
+      "lower": 3.4333813390052503,
+      "upper": 9.021058685463046
+    },
+    {
+      "timestamp": 1797696000000,
+      "predicted": 5.87796442483898,
+      "lower": 3.084125751610083,
+      "upper": 8.671803098067878
+    },
+    {
+      "timestamp": 1797699600000,
+      "predicted": 5.517970623122684,
+      "lower": 2.7241319498937866,
+      "upper": 8.311809296351582
+    },
+    {
+      "timestamp": 1797703200000,
+      "predicted": 5.131823293052231,
+      "lower": 2.3379846198233336,
+      "upper": 7.925661966281129
+    },
+    {
+      "timestamp": 1797706800000,
+      "predicted": 4.435202893734584,
+      "lower": 1.6413642205056869,
+      "upper": 7.229041566963482
+    },
+    {
+      "timestamp": 1797710400000,
+      "predicted": 3.8383835088770653,
+      "lower": 1.0445448356481677,
+      "upper": 6.632222182105963
+    },
+    {
+      "timestamp": 1797714000000,
+      "predicted": 3.337107552518852,
+      "lower": 0.5432688792899545,
+      "upper": 6.130946225747749
+    },
+    {
+      "timestamp": 1797717600000,
+      "predicted": 2.952811671994537,
+      "lower": 0.15897299876563942,
+      "upper": 5.7466503452234345
+    },
+    {
+      "timestamp": 1797721200000,
+      "predicted": 2.5777978273510262,
+      "lower": 0,
+      "upper": 5.371636500579924
+    },
+    {
+      "timestamp": 1797724800000,
+      "predicted": 2.3870995551450838,
+      "lower": 0,
+      "upper": 5.180938228373981
+    }
+  ]
+}

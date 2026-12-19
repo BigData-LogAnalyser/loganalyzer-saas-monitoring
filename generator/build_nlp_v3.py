@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "app"))
 
-from ml.text import normalize_message
-from validation import validate_event
+from ml.text import normalize_message  # noqa: E402 - import après préparation de sys.path
+from validation import validate_event  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml/data/nlp-v3"

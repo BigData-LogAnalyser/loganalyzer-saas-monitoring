@@ -4,11 +4,11 @@ Démarrer avec le Python venv-nlp-semantic. Un verrou empêche deux instances
 sur le même poste. Une demande interrompue est reprise au redémarrage.
 """
 import argparse
+import re
 from copy import deepcopy
 from datetime import datetime, timezone
 import fcntl
 import hashlib
-import json
 from pathlib import Path
 import sys
 import time
@@ -18,8 +18,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "checks"))
-from setup_ml import call
-from ml.source_document import without_search_fields
+from setup_ml import call  # noqa: E402 - import après préparation de sys.path
+from ml.source_document import without_search_fields  # noqa: E402 - import après préparation de sys.path
 
 QUEUE = "loganalyzer-ml-nlp-requests-v1"
 INDEX = "loganalyzer-logs-2099.01.02"
@@ -72,9 +72,7 @@ def save_job(hit, job):
     )
 
 
-
 # SCRUM39_AUTO_IMPORTS_V1
-import re
 
 
 def verify_request_target(index):

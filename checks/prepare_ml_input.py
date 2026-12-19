@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
 
-from validation import validate_event
+from validation import validate_event  # noqa: E402 - import après préparation de sys.path
 
 
 def main():

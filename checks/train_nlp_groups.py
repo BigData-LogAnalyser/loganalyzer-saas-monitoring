@@ -13,7 +13,7 @@ from sklearn.metrics import adjusted_rand_score
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ml.messages import assign_groups, fit_groups
+from ml.messages import assign_groups, fit_groups  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml"

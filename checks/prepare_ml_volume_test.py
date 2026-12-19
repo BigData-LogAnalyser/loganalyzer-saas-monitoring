@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
 sys.path.insert(0, str(ROOT / "generator"))
 
-from validation import validate_event
-from generate_ml import normal_events
+from validation import validate_event  # noqa: E402 - import après préparation de sys.path
+from generate_ml import normal_events  # noqa: E402 - import après préparation de sys.path
 
 
 def date(value):

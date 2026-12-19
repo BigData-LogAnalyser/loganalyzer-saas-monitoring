@@ -50,7 +50,7 @@ jobs:
           python -m pip freeze > reports/dependencies.txt
       - name: Contrôler le code
         run: |
-          python -m flake8 app tracker generator live_worker tests checks ci \
+          python -m flake8 app tracker generator live_worker tests checks ci ml \
             --count --statistics --tee --output-file=reports/flake8.txt
       - name: Conserver le rapport de lint
         if: ${{ always() && steps.dependencies.outcome == 'success' }}

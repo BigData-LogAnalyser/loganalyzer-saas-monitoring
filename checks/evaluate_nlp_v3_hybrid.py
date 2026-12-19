@@ -1,6 +1,5 @@
 """Évaluer le candidat équilibré et la décision hybride en développement."""
 
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -13,8 +12,8 @@ from sentence_transformers import SentenceTransformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ml.log_decision import analyze_log
-from ml.text import normalize_message
+from ml.log_decision import analyze_log  # noqa: E402 - import après préparation de sys.path
+from ml.text import normalize_message  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml"

@@ -27,6 +27,10 @@
   <a href="{{ url_for('search_history.history_page') }}">Historique des recherches</a>
   <a href="{{ url_for('kibana.kibana_page') }}">Visualisations Kibana</a>
   <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
 </nav>
     <p class="sidebar-note">Analyse des logs et de l’activité SaaS</p>
   </aside>
@@ -50,6 +54,10 @@
   <a href="{{ url_for('search_history.history_page') }}">Historique des recherches</a>
   <a href="{{ url_for('kibana.kibana_page') }}">Visualisations Kibana</a>
   <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
 </nav>
     </details>
 <main id="main-content">
@@ -237,5 +245,5 @@
 <script src="{{ url_for('static', filename='log_details.js') }}" defer></script>
 <script src="{{ url_for('static', filename='search_ui.js') }}" defer></script>
 <script src="{{ url_for('static', filename='compact_filters.js') }}" defer></script>
-</body>
+<script src="/static/ml/forecast-badge.js" defer></script></body>
 </html>

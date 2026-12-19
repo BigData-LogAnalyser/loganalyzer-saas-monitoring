@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ml.message_policy import decide_message
+from ml.message_policy import decide_message  # noqa: E402 - import après préparation de sys.path
 
 
 def main():

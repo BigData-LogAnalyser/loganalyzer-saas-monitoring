@@ -1,6 +1,6 @@
 """Évaluer les ralentissements HTTP et SQL sur la validation."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 import json
 from pathlib import Path
 

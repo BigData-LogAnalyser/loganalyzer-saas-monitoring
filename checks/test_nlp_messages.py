@@ -12,8 +12,8 @@ import joblib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ml.entities import extract_entities
-from ml.messages import assign_groups
+from ml.entities import extract_entities  # noqa: E402 - import après préparation de sys.path
+from ml.messages import assign_groups  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml"

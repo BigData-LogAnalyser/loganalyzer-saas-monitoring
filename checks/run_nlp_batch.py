@@ -5,7 +5,6 @@ Puis : python checks/run_nlp_batch.py --apply (avec venv-nlp-semantic).
 La sélection est conservée ; les logs déjà analysés sont ignorés à la reprise.
 """
 import argparse
-from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -18,8 +17,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "checks"))
-from setup_ml import call
-from ml.source_document import without_search_fields
+from setup_ml import call  # noqa: E402 - import après préparation de sys.path
+from ml.source_document import without_search_fields  # noqa: E402 - import après préparation de sys.path
 
 INDEX = "loganalyzer-logs-ml-test-volume-v1"
 LIMIT = 20

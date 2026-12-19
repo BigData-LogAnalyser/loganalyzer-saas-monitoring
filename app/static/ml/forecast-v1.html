@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévision des erreurs — laboratoire ML</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#243447;font:16px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:30px 22px}header{margin-bottom:24px}.badge{display:inline-block;background:#dbeafe;color:#164ea1;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:650}h1{font-size:clamp(25px,4vw,36px);margin:12px 0 8px;line-height:1.2}h2{font-size:20px;margin:0 0 12px}.muted{color:#586b80}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}.card,section{background:white;border:1px solid #dce4ee;border-radius:15px;padding:22px}.value{font-size:30px;font-weight:750;color:#174d9b}.label{font-size:14px}.note{background:#eaf1fc;padding:15px 18px;border-radius:10px;margin:16px 0}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.legend span:before{content:"";display:inline-block;width:24px;height:4px;background:var(--c);vertical-align:middle;margin-right:7px}.chart-wrap{overflow-x:auto}svg{display:block;width:100%;min-width:650px;height:auto}#tooltip{min-height:60px;background:#f2f6fc;border-radius:8px;padding:12px;margin-top:10px;font-variant-numeric:tabular-nums}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e0e7f0;padding:10px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}section{margin-bottom:20px}summary{cursor:pointer;font-weight:650}a{color:#1757aa}button{font:inherit;padding:7px 11px;border:1px solid #b5c7df;border-radius:7px;background:white;cursor:pointer}.controls{display:flex;gap:8px;margin-top:10px}ul{padding-left:22px}svg text{font-family:system-ui,sans-serif;fill:#53677d;font-size:12px}@media(max-width:700px){.cards{grid-template-columns:1fr}.card,section{padding:16px}main{padding:20px 12px}}
+</style><link rel="stylesheet" href="/static/dashboard.css">
+<style>
+.forecast-workspace{min-width:0;flex:1}
+main.forecast-main{width:100%;max-width:1180px;margin:0 auto;padding:30px 22px;min-width:0}
+#forecast-app-shell .sidebar a{color:#c8d8e8}
+#forecast-app-shell .sidebar .brand{color:white}
+#forecast-app-shell .sidebar nav a[aria-current="page"]{background:#1464e9;color:white;font-weight:650}
+#forecast-app-shell .mobile-navigation a[aria-current="page"]{font-weight:700}
+@media(max-width:700px){main.forecast-main{padding:20px 12px}}
+</style>
+<style id="forecast-tabs-style">
+#forecast-tabs{
+  display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;
+  padding:0;background:transparent
+}
+#forecast-tabs a{
+  display:inline-block;padding:10px 16px;border:1px solid #c5d3e3;
+  border-radius:8px;background:white;color:#24435f;text-decoration:none
+}
+#forecast-tabs a[aria-current="page"]{
+  background:#1464e9;color:white;border-color:#1464e9;font-weight:650
+}
+#forecast-tabs a:focus-visible{outline:3px solid #79b8ff;outline-offset:3px}
+</style>
+</head><body><a class="skip-link" href="#main-content">Aller au contenu</a><div class="app-shell" id="forecast-app-shell"><aside class="sidebar">
+    <a class="brand" href="/dashboard">
+      LogAnalyzer<span>Monitoring SaaS</span>
+    </a>
+<nav aria-label="Navigation principale">
+  <a href="/dashboard">Tableau de bord</a>
+  <a href="/">Importer des logs</a>
+  <a href="/logs">Rechercher des logs</a>
+  <a href="/files">Fichiers importés</a>
+  <a href="/search-history">Historique des recherches</a>
+  <a href="/kibana">Visualisations Kibana</a>
+  <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html" aria-current="page">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
+</nav>
+    <p class="sidebar-note">Analyse des logs et de l’activité SaaS</p>
+  </aside><div class="workspace forecast-workspace"><details class="mobile-navigation">
+      <summary>Menu de navigation</summary>
+<nav aria-label="Navigation mobile">
+  <a href="/dashboard">Tableau de bord</a>
+  <a href="/">Importer des logs</a>
+  <a href="/logs">Rechercher des logs</a>
+  <a href="/files">Fichiers importés</a>
+  <a href="/search-history">Historique des recherches</a>
+  <a href="/kibana">Visualisations Kibana</a>
+  <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html" aria-current="page">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
+</nav>
+    </details><main class="forecast-main" id="main-content"><nav id="forecast-tabs" aria-label="Vues de prévision"><a href="/static/ml/forecast-next.html">Prévisions sur 24 heures</a><a href="/static/ml/forecast-v1.html" aria-current="page">Résultats du test</a></nav>
+<header><span class="badge">Laboratoire ML · SCRUM-39</span><h1>Prévoir les erreurs du serveur</h1><p>Évaluation sur une journée historique cachée au modèle.</p><p class="muted" id="period"></p></header>
+<div class="cards"><div class="card"><div class="label">Écart moyen · méthode simple</div><div class="value" id="baseline-mae"></div><div class="muted">erreurs par heure</div></div><div class="card"><div class="label">Écart moyen · modèle candidat</div><div class="value" id="ridge-mae"></div><div class="muted">erreurs par heure</div></div><div class="card"><div class="label">Réduction de l’écart moyen</div><div class="value" id="gain"></div><div class="muted">sur cette journée de test uniquement</div></div></div>
+<section><h2>Prévisions et erreurs réellement observées</h2><p>Chaque point représente une heure : 6,22 signifie environ 6 erreurs prévues pendant cette heure.</p><p>Le modèle devait prévoir les 24 heures suivantes en une seule fois, sans recevoir leurs valeurs réelles.</p><div class="legend"><span style="--c:#172f4c">Erreurs observées</span><span style="--c:#176bdf">Modèle candidat</span><span style="--c:#bc650c">Même heure la veille</span><span style="--c:#b8d2f5">Fourchette du choix retenu</span></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 1050 440" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Nombre d’erreurs HTTP 5xx par heure</title><desc id="chart-description">Comparaison des erreurs observées, de la méthode simple et du modèle candidat. Les valeurs exactes sont disponibles dans le tableau.</desc></svg></div><div id="tooltip" aria-live="polite"></div><div class="controls"><button id="previous" type="button">Heure précédente</button><button id="next" type="button">Heure suivante</button></div><p class="muted">Survole le graphique ou utilise les boutons pour consulter une heure.</p><div class="note" id="coverage"></div></section>
+<section><h2>Comment lire ce résultat ?</h2><p>Une courbe proche des valeurs observées donne une meilleure estimation. La zone bleue représente une fourchette indicative, pas une promesse.</p><p id="choice"></p><p>Le statut 5xx signale une erreur de réponse du serveur. Le modèle prévoit un nombre d’erreurs ; il n’identifie ni leur cause ni le moment exact d’une panne.</p><ul><li>Seulement sept jours de données générées.</li><li>Une seule journée pour le test final et une seule pour calibrer la fourchette.</li><li>Une fourchette très large couvre plus facilement les valeurs réelles.</li><li>Ces résultats ne garantissent pas les performances sur une application réelle.</li></ul></section>
+<section><details><summary>Voir les 24 valeurs exactes et la méthode</summary><p>Le modèle apprend sur les premiers jours. Nous utilisons les jours suivants pour le régler, préparer sa fourchette d’estimation et vérifier ses prévisions sur une journée gardée à part.</p><p>La zone bleue montre une marge autour de la prévision. Elle aide à lire l’estimation, mais le nombre réel d’erreurs peut sortir de cette zone.</p><div class="table-wrap"><table><thead><tr><th>Heure UTC</th><th>Observé</th><th>Veille</th><th>Modèle</th><th>Borne basse</th><th>Borne haute</th></tr></thead><tbody id="values"></tbody></table></div></details></section>
+<p class="muted">Page issue des preuves enregistrées. Aucun réentraînement et aucune prévision en direct. Version forecast-v1.</p>
+</main></div></div><script src="/static/ml/forecast-v1.js" defer></script><script src="/static/ml/forecast-badge.js" defer></script></body></html>

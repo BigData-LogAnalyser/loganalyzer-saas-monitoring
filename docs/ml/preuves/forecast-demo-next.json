@@ -1,0 +1,117 @@
+{
+  "synthetic": true,
+  "service": "ml-forecast-demo",
+  "upload_id": "f154c5f0-46f9-412d-8014-8abcfb096ab2",
+  "source_verified": true,
+  "source_documents": 16800,
+  "source_sha256": "ac1c177c867f160dbc63da796fdf6069fc8cfc52237a2b1262dab96868e3cc4d",
+  "generated_at": "2026-12-19T01:32:38.229961+00:00",
+  "forecast_start": "2026-12-19T01:00:00+00:00",
+  "forecast_end_exclusive": "2026-12-20T01:00:00+00:00",
+  "total_expected": 102.59951447086542,
+  "model_validated_for_this_source": false,
+  "limitations": [
+    "Démonstration sur des données synthétiques.",
+    "Modèle existant réutilisé sans nouvel entraînement.",
+    "Qualité non mesurée sur ce nouveau service.",
+    "Aucune notification externe autorisée par ce calcul."
+  ],
+  "predictions": [
+    {
+      "timestamp": 1797642000000,
+      "predicted": 2.0262294268926357
+    },
+    {
+      "timestamp": 1797645600000,
+      "predicted": 2.03629810344571
+    },
+    {
+      "timestamp": 1797649200000,
+      "predicted": 2.192367713989029
+    },
+    {
+      "timestamp": 1797652800000,
+      "predicted": 2.5105743985993008
+    },
+    {
+      "timestamp": 1797656400000,
+      "predicted": 2.9096776988852926
+    },
+    {
+      "timestamp": 1797660000000,
+      "predicted": 3.400089600936515
+    },
+    {
+      "timestamp": 1797663600000,
+      "predicted": 3.8509880908286993
+    },
+    {
+      "timestamp": 1797667200000,
+      "predicted": 4.556339339577255
+    },
+    {
+      "timestamp": 1797670800000,
+      "predicted": 5.243547875178552
+    },
+    {
+      "timestamp": 1797674400000,
+      "predicted": 5.823314384471708
+    },
+    {
+      "timestamp": 1797678000000,
+      "predicted": 6.257003104810692
+    },
+    {
+      "timestamp": 1797681600000,
+      "predicted": 6.4692176734842715
+    },
+    {
+      "timestamp": 1797685200000,
+      "predicted": 6.570727077962364
+    },
+    {
+      "timestamp": 1797688800000,
+      "predicted": 6.4697586189342005
+    },
+    {
+      "timestamp": 1797692400000,
+      "predicted": 6.227220012234148
+    },
+    {
+      "timestamp": 1797696000000,
+      "predicted": 5.87796442483898
+    },
+    {
+      "timestamp": 1797699600000,
+      "predicted": 5.517970623122684
+    },
+    {
+      "timestamp": 1797703200000,
+      "predicted": 5.131823293052231
+    },
+    {
+      "timestamp": 1797706800000,
+      "predicted": 4.435202893734584
+    },
+    {
+      "timestamp": 1797710400000,
+      "predicted": 3.8383835088770653
+    },
+    {
+      "timestamp": 1797714000000,
+      "predicted": 3.337107552518852
+    },
+    {
+      "timestamp": 1797717600000,
+      "predicted": 2.952811671994537
+    },
+    {
+      "timestamp": 1797721200000,
+      "predicted": 2.5777978273510262
+    },
+    {
+      "timestamp": 1797724800000,
+      "predicted": 2.3870995551450838
+    }
+  ]
+}

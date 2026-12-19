@@ -1,7 +1,6 @@
 """Enrichissement périodique limité à un index de démonstration ML."""
 
 import argparse
-from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -15,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "checks"))
 
-from ml.enrichment import NlpEnricher, canonical
-from ml.source_document import without_search_fields
-from setup_ml import call
+from ml.enrichment import NlpEnricher, canonical  # noqa: E402 - import après préparation de sys.path
+from ml.source_document import without_search_fields  # noqa: E402 - import après préparation de sys.path
+from setup_ml import call  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml"

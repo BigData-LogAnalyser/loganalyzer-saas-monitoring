@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévisions sur 24 heures — LogAnalyzer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#243447;font:16px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:30px 22px}header{margin-bottom:24px}.badge{display:inline-block;background:#dbeafe;color:#164ea1;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:650}h1{font-size:clamp(25px,4vw,36px);margin:12px 0 8px;line-height:1.2}h2{font-size:20px;margin:0 0 12px}.muted{color:#586b80}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}.card,section{background:white;border:1px solid #dce4ee;border-radius:15px;padding:22px}.value{font-size:30px;font-weight:750;color:#174d9b}.label{font-size:14px}.note{background:#eaf1fc;padding:15px 18px;border-radius:10px;margin:16px 0}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.legend span:before{content:"";display:inline-block;width:24px;height:4px;background:var(--c);vertical-align:middle;margin-right:7px}.chart-wrap{overflow-x:auto}svg{display:block;width:100%;min-width:650px;height:auto}#tooltip{min-height:60px;background:#f2f6fc;border-radius:8px;padding:12px;margin-top:10px;font-variant-numeric:tabular-nums}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e0e7f0;padding:10px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}section{margin-bottom:20px}summary{cursor:pointer;font-weight:650}a{color:#1757aa}button{font:inherit;padding:7px 11px;border:1px solid #b5c7df;border-radius:7px;background:white;cursor:pointer}.controls{display:flex;gap:8px;margin-top:10px}ul{padding-left:22px}svg text{font-family:system-ui,sans-serif;fill:#53677d;font-size:12px}@media(max-width:700px){.cards{grid-template-columns:1fr}.card,section{padding:16px}main{padding:20px 12px}}
+</style><link rel="stylesheet" href="/static/dashboard.css">
+<style>
+.forecast-workspace{min-width:0;flex:1}
+main.forecast-main{width:100%;max-width:1180px;margin:0 auto;padding:30px 22px;min-width:0}
+#forecast-app-shell .sidebar a{color:#c8d8e8}
+#forecast-app-shell .sidebar .brand{color:white}
+#forecast-app-shell .sidebar nav a[aria-current="page"]{background:#1464e9;color:white;font-weight:650}
+#forecast-app-shell .mobile-navigation a[aria-current="page"]{font-weight:700}
+@media(max-width:700px){main.forecast-main{padding:20px 12px}}
+</style>
+<style id="forecast-tabs-style">
+#forecast-tabs{
+  display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;
+  padding:0;background:transparent
+}
+#forecast-tabs a{
+  display:inline-block;padding:10px 16px;border:1px solid #c5d3e3;
+  border-radius:8px;background:white;color:#24435f;text-decoration:none
+}
+#forecast-tabs a[aria-current="page"]{
+  background:#1464e9;color:white;border-color:#1464e9;font-weight:650
+}
+#forecast-tabs a:focus-visible{outline:3px solid #79b8ff;outline-offset:3px}
+</style>
+</head><body><a class="skip-link" href="#main-content">Aller au contenu</a><div class="app-shell" id="forecast-app-shell"><aside class="sidebar">
+    <a class="brand" href="/dashboard">
+      LogAnalyzer<span>Monitoring SaaS</span>
+    </a>
+<nav aria-label="Navigation principale">
+  <a href="/dashboard">Tableau de bord</a>
+  <a href="/">Importer des logs</a>
+  <a href="/logs">Rechercher des logs</a>
+  <a href="/files">Fichiers importés</a>
+  <a href="/search-history">Historique des recherches</a>
+  <a href="/kibana">Visualisations Kibana</a>
+  <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html" aria-current="page">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
+</nav>
+    <p class="sidebar-note">Analyse des logs et de l’activité SaaS</p>
+  </aside><div class="workspace forecast-workspace"><details class="mobile-navigation">
+      <summary>Menu de navigation</summary>
+<nav aria-label="Navigation mobile">
+  <a href="/dashboard">Tableau de bord</a>
+  <a href="/">Importer des logs</a>
+  <a href="/logs">Rechercher des logs</a>
+  <a href="/files">Fichiers importés</a>
+  <a href="/search-history">Historique des recherches</a>
+  <a href="/kibana">Visualisations Kibana</a>
+  <a href="/live">Logs en direct</a>
+
+  <a href="/static/ml/forecast-next.html" aria-current="page">Prévision des erreurs</a>
+
+  <a href="/static/ml/anomalies.html">Anomalies ML</a>
+</nav>
+    </details><main class="forecast-main" id="main-content"><nav id="forecast-tabs" aria-label="Vues de prévision"><a href="/static/ml/forecast-next.html" aria-current="page">Prévisions sur 24 heures</a><a href="/static/ml/forecast-v1.html">Résultats du test</a></nav>
+<header>
+  <span class="badge">Démonstration sur données synthétiques</span>
+  <h1>Erreurs prévues sur 24 heures</h1>
+  <p>Du 19/12/2026 à 01:00 UTC au 20/12/2026 à 01:00 UTC.</p>
+  <p>Service : <strong>ml-forecast-demo</strong></p>
+</header><section id="forecast-alert" role="status"><h2>Alerte préventive inactive</h2><p>Évaluation limitée à une démonstration ; utilisation réelle non validée. Aucune notification envoyée.</p><p>Seuil de démonstration : 10 erreurs prévues sur une heure.</p></section>
+<section>
+  <h2>Environ 102,6 erreurs prévues sur cette période</h2>
+  <p>Ces estimations utilisent les 168 heures importées et vérifiées.</p>
+  <p>Le modèle a été évalué sur une journée de ce service.
+     Cette démonstration ne valide pas son utilisation en production.</p>
+</section>
+<section>
+  <h2>Nombre d’erreurs prévu pour chaque heure</h2>
+  <p>La courbe montre une estimation, pas des erreurs déjà observées.</p>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 1000 310" role="img"
+         aria-label="Prévisions horaires ; valeurs disponibles dans le tableau">
+      <line x1="60" x2="940" y1="250.0" y2="250.0" stroke="#dce4ee"/><text x="10" y="254.0">0.0</text><line x1="60" x2="940" y1="200.0" y2="200.0" stroke="#dce4ee"/><text x="10" y="204.0">2.8</text><line x1="60" x2="940" y1="150.0" y2="150.0" stroke="#dce4ee"/><text x="10" y="154.0">5.6</text><line x1="60" x2="940" y1="100.0" y2="100.0" stroke="#dce4ee"/><text x="10" y="104.0">8.4</text><line x1="60" x2="940" y1="50.0" y2="50.0" stroke="#dce4ee"/><text x="10" y="54.0">11.2</text>
+      <polygon points="60.00,164.21 98.26,164.04 136.52,161.26 174.78,155.59 213.04,148.49 251.30,139.76 289.57,131.74 327.83,119.18 366.09,106.95 404.35,96.64 442.61,88.92 480.87,85.14 519.13,83.33 557.39,85.13 595.65,89.45 633.91,95.66 672.17,102.07 710.43,108.94 748.70,121.34 786.96,131.96 825.22,140.88 863.48,147.72 901.74,154.40 940.00,157.79 940.00,250.00 901.74,250.00 863.48,247.17 825.22,240.33 786.96,231.41 748.70,220.79 710.43,208.39 672.17,201.52 633.91,195.11 595.65,188.89 557.39,184.58 519.13,182.78 480.87,184.59 442.61,188.36 404.35,196.08 366.09,206.40 327.83,218.63 289.57,231.19 251.30,239.21 213.04,247.94 174.78,250.00 136.52,250.00 98.26,250.00 60.00,250.00" fill="#d9e8fb" stroke="none"/>
+      <polyline points="60.00,213.94 98.26,213.76 136.52,210.98 174.78,205.32 213.04,198.21 251.30,189.49 289.57,181.46 327.83,168.91 366.09,156.68 404.35,146.36 442.61,138.64 480.87,134.86 519.13,133.06 557.39,134.85 595.65,139.17 633.91,145.39 672.17,151.79 710.43,158.67 748.70,171.06 786.96,181.69 825.22,190.61 863.48,197.45 901.74,204.12 940.00,207.52" fill="none" stroke="#176bdf" stroke-width="3"/>
+      <text x="60.0" y="280">01:00</text><text x="174.7826086956522" y="280">04:00</text><text x="289.5652173913044" y="280">07:00</text><text x="404.3478260869565" y="280">10:00</text><text x="519.1304347826087" y="280">13:00</text><text x="633.9130434782609" y="280">16:00</text><text x="748.695652173913" y="280">19:00</text><text x="863.4782608695652" y="280">22:00</text>
+      <text x="60" y="25">Erreurs prévues par heure</text>
+      <text x="940" y="305" text-anchor="end">Heure UTC</text>
+    </svg>
+  </div>
+  <p>La zone bleu clair montre une marge autour de l’estimation.
+     Elle est calculée sur une journée de démonstration ;
+     le nombre réel d’erreurs peut sortir de cette zone.</p>
+</section>
+<section>
+  <h2>Prévisions heure par heure</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Début de l’heure</th><th>Erreurs prévues</th></tr></thead>
+    <tbody><tr><td>19/12/2026 à 01:00 UTC</td><td>2,03</td></tr><tr><td>19/12/2026 à 02:00 UTC</td><td>2,04</td></tr><tr><td>19/12/2026 à 03:00 UTC</td><td>2,19</td></tr><tr><td>19/12/2026 à 04:00 UTC</td><td>2,51</td></tr><tr><td>19/12/2026 à 05:00 UTC</td><td>2,91</td></tr><tr><td>19/12/2026 à 06:00 UTC</td><td>3,40</td></tr><tr><td>19/12/2026 à 07:00 UTC</td><td>3,85</td></tr><tr><td>19/12/2026 à 08:00 UTC</td><td>4,56</td></tr><tr><td>19/12/2026 à 09:00 UTC</td><td>5,24</td></tr><tr><td>19/12/2026 à 10:00 UTC</td><td>5,82</td></tr><tr><td>19/12/2026 à 11:00 UTC</td><td>6,26</td></tr><tr><td>19/12/2026 à 12:00 UTC</td><td>6,47</td></tr><tr><td>19/12/2026 à 13:00 UTC</td><td>6,57</td></tr><tr><td>19/12/2026 à 14:00 UTC</td><td>6,47</td></tr><tr><td>19/12/2026 à 15:00 UTC</td><td>6,23</td></tr><tr><td>19/12/2026 à 16:00 UTC</td><td>5,88</td></tr><tr><td>19/12/2026 à 17:00 UTC</td><td>5,52</td></tr><tr><td>19/12/2026 à 18:00 UTC</td><td>5,13</td></tr><tr><td>19/12/2026 à 19:00 UTC</td><td>4,44</td></tr><tr><td>19/12/2026 à 20:00 UTC</td><td>3,84</td></tr><tr><td>19/12/2026 à 21:00 UTC</td><td>3,34</td></tr><tr><td>19/12/2026 à 22:00 UTC</td><td>2,95</td></tr><tr><td>19/12/2026 à 23:00 UTC</td><td>2,58</td></tr><tr><td>20/12/2026 à 00:00 UTC</td><td>2,39</td></tr></tbody>
+  </table></div>
+</section>
+<section id="forecast-evaluation"><h2>Vérification sur une journée passée</h2><p>Nous avons caché les résultats de cette journée au modèle pendant son calcul, puis comparé ses prévisions aux vraies valeurs.</p><p>Écart moyen de la méthode « même heure la veille » : <strong>1,04 erreur par heure</strong>.</p><p>Écart moyen du modèle : <strong>0,96 erreur par heure</strong>.</p><p>Le modèle fait légèrement mieux sur cette journée.</p><p>Ce résultat concerne une journée de démonstration. Il ne garantit pas la qualité des prochaines prévisions.</p></section></main></div></div><script src="/static/ml/forecast-badge.js" defer></script></body></html>

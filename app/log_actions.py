@@ -116,7 +116,6 @@ def register_log_actions(app):
         response.headers["Cache-Control"] = "no-store"
         return response
 
-
     @actions.get("/api/v1/log-groups/<string:group_id>")
     def get_log_group(group_id):
         if (
@@ -210,8 +209,6 @@ def register_log_actions(app):
         response.headers["Cache-Control"] = "no-store"
         return response
 
-
-
     # SCRUM39_NLP_REQUESTS_V1
     import hashlib
     from datetime import datetime, timezone
@@ -230,7 +227,7 @@ def register_log_actions(app):
         if (set(request.args) != {"index"}
             or len(request.args.getlist("index")) != 1
             or request.args.get("index") != demo_index
-            or not log_id.strip() or len(log_id) > 200):
+                or not log_id.strip() or len(log_id) > 200):
             return json_error("INVALID_PARAMETER", "Seul l’index de démonstration est autorisé.", 400)
         if request.method == "POST":
             # Une requête JSON ne peut pas être soumise par un formulaire tiers.
@@ -278,7 +275,9 @@ def register_log_actions(app):
             return json_error("REQUEST_CONFLICT", "Une demande existe déjà. Actualisez son état.", 409)
         except (ApiError, TransportError, KeyError):
             current_app.logger.exception("Demande NLP indisponible")
-            return json_error("NLP_UNAVAILABLE", "Analyse indisponible : vérifiez le programme NLP et le log demandé.", 503)
+            return json_error(
+                "NLP_UNAVAILABLE", "Analyse indisponible : vérifiez le programme NLP et le log demandé.", 503
+            )
 
         response = jsonify(status=job["status"], error=job.get("error"),
                            requested_at=job.get("requested_at"),
@@ -286,5 +285,103 @@ def register_log_actions(app):
         response.status_code = 202 if request.method == "POST" else 200
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    # SCRUM39_ANOMALY_SOURCES
+
+    @actions.get("/api/v1/ml/anomaly-sources")
+    def anomaly_sources():
+        import json
+        from pathlib import Path
+
+        if (
+            set(request.args) != {"job", "record", "page"}
+            or any(len(request.args.getlist(key)) != 1 for key in request.args)
+        ):
+            return json_error("INVALID_PARAMETER", "Paramètres incorrects.", 400)
+
+        record_text = request.args["record"]
+        page_text = request.args["page"]
+        if (
+            not re.fullmatch(r"[0-9]{1,6}", record_text)
+            or not re.fullmatch(r"[1-9][0-9]{0,2}", page_text)
+        ):
+            return json_error("INVALID_PARAMETER", "Numéro incorrect.", 400)
+
+        page = int(page_text)
+        if page > 200:
+            return json_error("INVALID_PARAMETER", "Page hors limites.", 400)
+
+        try:
+            catalog = json.loads(
+                (Path(current_app.static_folder) / "ml/anomalies.json")
+                .read_text(encoding="utf-8")
+            )
+            job = next(
+                (item for item in catalog["jobs"]
+                 if item["job_id"] == request.args["job"]),
+                None,
+            )
+            position = int(record_text)
+            if job is None or position >= len(job["records"]):
+                return json_error("NOT_FOUND", "Résultat introuvable.", 404)
+
+            if len(job["datafeeds"]) != 1:
+                return json_error("SOURCE_UNAVAILABLE", "Provenance ambiguë.", 503)
+
+            record = job["records"][position]
+            feed = job["datafeeds"][0]
+            if record.get("partition_field_name") != "service.name":
+                return json_error("SOURCE_UNAVAILABLE", "Analyse non prise en charge.", 503)
+
+            start = record["timestamp"]
+            end = start + record["bucket_span"] * 1000
+            filters = [
+                feed.get("query", {"match_all": {}}),
+                {"range": {"@timestamp": {"gte": start, "lt": end}}},
+                {"term": {"service.name": record["partition_field_value"]}},
+            ]
+
+            with elasticsearch_client() as client:
+                if client.info().get("cluster_name") != "loganalyzer-ml":
+                    return json_error("WRONG_CLUSTER", "Vue réservée au laboratoire.", 503)
+                result = client.search(
+                    index=feed["indices"],
+                    query={"bool": {"filter": filters}},
+                    from_=(page - 1) * 50,
+                    size=50,
+                    sort=[{"@timestamp": "asc"}],
+                    track_total_hits=True,
+                    allow_partial_search_results=False,
+                    timeout="5s",
+                )
+
+            if result.get("timed_out") or result.get("_shards", {}).get("failed", 0):
+                raise RuntimeError("Lecture incomplète.")
+
+            total = result["hits"]["total"]
+            if total["relation"] != "eq":
+                raise RuntimeError("Total incomplet.")
+            response = jsonify(
+                source_kind=(
+                    "Mesures HTTP regroupées"
+                    if job["job_id"] == "loganalyzer-http-error-rate-5m-v2"
+                    else "Logs sources"
+                ),
+                start=start,
+                end_exclusive=end,
+                service=record["partition_field_value"],
+                total=total["value"],
+                page=page,
+                page_size=50,
+                items=[
+                    {"index": hit["_index"], "id": hit["_id"], "document": hit["_source"]}
+                    for hit in result["hits"]["hits"]
+                ],
+            )
+            response.headers["Cache-Control"] = "no-store"
+            return response
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, ApiError, TransportError):
+            current_app.logger.exception("Lecture des sources ML impossible")
+            return json_error("SOURCE_UNAVAILABLE", "Sources temporairement indisponibles.", 503)
 
     app.register_blueprint(actions)

@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
 sys.path.insert(0, str(ROOT / "generator"))
 
-from validation import validate_event
-from generate_ml import normal_events
-from import_ml import send_batch
-from setup_ml import call
+from validation import validate_event  # noqa: E402 - import après préparation de sys.path
+from generate_ml import normal_events  # noqa: E402 - import après préparation de sys.path
+from import_ml import send_batch  # noqa: E402 - import après préparation de sys.path
+from setup_ml import call  # noqa: E402 - import après préparation de sys.path
 
 
 BASE = Path.home() / ".local/state/loganalyzer/ml"

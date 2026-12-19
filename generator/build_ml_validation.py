@@ -10,8 +10,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 
-from validation import validate_event
-from generate_ml import make_rng, normal_events
+from validation import validate_event  # noqa: E402 - import après préparation de sys.path
+from generate_ml import make_rng, normal_events  # noqa: E402 - import après préparation de sys.path
 
 
 def parse_date(value):

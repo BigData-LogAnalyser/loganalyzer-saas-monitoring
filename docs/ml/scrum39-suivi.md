@@ -51,3 +51,37 @@ Chaque étape doit préciser :
 
 Les données d'évaluation doivent être séparées des données
 utilisées pour entraîner ou régler les modèles.
+
+## Bilan de validation du 19 décembre 2026
+
+### Vérifications réussies
+
+- Lint Python incluant ml : aucune erreur.
+- Tests Python hors intégration et e2e : 533 réussis.
+- Tests JavaScript : 20 réussis.
+- Intégration Docker : 7 tests réussis et 12 scénarios
+  d'ingestion réussis ; nettoyage confirmé.
+- API NLP : 15 tests sur les paramètres, les états,
+  les demandes répétées et les erreurs.
+- Worker NLP : 9 tests sur la reprise d'une demande running,
+  les erreurs, les conflits et la protection des sources.
+- MongoDB : connexion et contrôles rapides ; attente non reproduite.
+- Import automatique pilote : 3 logs importés et analysés,
+  avec vérification des empreintes sources.
+- Prévision : modèle ridge et graphique réalisés au laboratoire ;
+  réduction de MAE de 23,04 % sur une journée synthétique de test.
+
+### Limites et travaux restants
+
+- Les tests locaux ne constituent pas une exécution GitHub Actions.
+- Les tests du worker utilisent des services simulés ;
+  un arrêt réel du processus reste à vérifier.
+- Automatisation limitée au service pilote ml-import-service.
+- Les analyses historiques conservent leur identifiant de politique.
+- Dashboard des anomalies et notifications à compléter ou vérifier.
+- Alertes préventives de tendance à réaliser.
+- Détection de nouveauté et amélioration continue à compléter.
+- Déploiement staging et production du module ML à terminer.
+- Matrice exigences / critères / preuves et captures à consolider.
+
+Les sections précédentes décrivent le cadrage initial.

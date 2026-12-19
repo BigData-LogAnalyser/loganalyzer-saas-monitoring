@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "checks"))
 
-from ml.recurrence import group_document
-from setup_ml import call
+from ml.recurrence import group_document  # noqa: E402 - import après préparation de sys.path
+from setup_ml import call  # noqa: E402 - import après préparation de sys.path
 
 
 TARGETS = {

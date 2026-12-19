@@ -9,10 +9,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import joblib
-import sklearn
+import joblib  # noqa: E402 - import après préparation de sys.path
+import sklearn  # noqa: E402 - import après préparation de sys.path
 
-from ml.text import make_vectorizer, normalize_message
+from ml.text import make_vectorizer, normalize_message  # noqa: E402 - import après préparation de sys.path
 
 
 def main():

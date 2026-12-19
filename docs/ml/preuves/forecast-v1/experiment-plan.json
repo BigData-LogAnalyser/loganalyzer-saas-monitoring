@@ -1,0 +1,42 @@
+{
+  "environment": "laboratoire-ml",
+  "index": "loganalyzer-logs-ml-test-volume-v1",
+  "target": "Nombre d’erreurs HTTP 5xx par heure",
+  "horizon_hours": 24,
+  "series_sha256": "e9a71e2c1b59b5bc09fba3ab594177705b3938702be0de7dad993da01a64b5b5",
+  "split": {
+    "training": [
+      0,
+      96
+    ],
+    "validation": [
+      96,
+      120
+    ],
+    "calibration": [
+      120,
+      144
+    ],
+    "final_test": [
+      144,
+      168
+    ]
+  },
+  "baseline": "Valeur de la même heure la veille",
+  "candidate": "Régression ridge sur retards, moyennes passées et heure UTC",
+  "alpha_candidates": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selection_metric": "MAE de validation",
+  "forecast_mode": "24 heures récursives ; aucune valeur future injectée",
+  "numpy_version": "2.5.5",
+  "limitations": [
+    "Sept jours seulement ; aucune validation d’une saisonnalité hebdomadaire.",
+    "Corpus synthétique : les résultats ne prouvent pas une utilité en production.",
+    "Zéro compté ne distingue pas absence d’erreur et absence de collecte.",
+    "Bande d’incertitude indicative, calibrée sur une seule journée."
+  ]
+}

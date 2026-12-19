@@ -132,7 +132,7 @@ def analyze_log(document, model_category=None, rejection_reason=None):
             break
     if (model_topic is not None
         and result["topic"] in {"authentication", "database", "business", "http"}
-        and model_topic != result["topic"]):
+            and model_topic != result["topic"]):
         result["reasons"].append("model_topic_conflict")
         if not rejection_reason:
             result["decision"] = "review_required"
