@@ -15,10 +15,19 @@ URL = "/api/v1/ml/message-review"
 QUERY = {"index": "loganalyzer-logs-2099.01.01", "event_id": "event-1"}
 
 
-@pytest.fixture
-def reviews_api(monkeypatch):
-    monkeypatch.setenv("NLP_DEMO_REQUESTS_ENABLED", "1")
-    monkeypatch.setenv("MONGODB_DATABASE", "loganalyzer_ml")
+@pytest.fixture(params=["laboratory", "staging"])
+def reviews_api(monkeypatch, request):
+    staging = request.param == "staging"
+    monkeypatch.setenv(
+        "NLP_EXPECTED_CLUSTER",
+        "loganalyzer-staging" if staging else "loganalyzer-ml",
+    )
+    monkeypatch.setenv("NLP_REVIEWS_ENABLED", "1" if staging else "0")
+    monkeypatch.setenv("NLP_DEMO_REQUESTS_ENABLED", "0" if staging else "1")
+    monkeypatch.setenv(
+        "MONGODB_DATABASE",
+        "loganalyzer_staging" if staging else "loganalyzer_ml",
+    )
 
     source = {
         "message": "Notification non envoyée",
@@ -33,7 +42,9 @@ def reviews_api(monkeypatch):
     }
     backend = MagicMock()
     backend.__enter__.return_value = backend
-    backend.info.return_value = {"cluster_name": "loganalyzer-ml"}
+    backend.info.return_value = {
+        "cluster_name": "loganalyzer-staging" if staging else "loganalyzer-ml",
+    }
     backend.search.return_value = {
         "timed_out": False, "_shards": {"failed": 0},
         "hits": {
@@ -163,3 +174,71 @@ def test_production_database_is_not_modified(reviews_api, monkeypatch):
     assert client.get(URL, query_string=QUERY).status_code == 404
     backend.search.assert_not_called()
     assert not rows
+
+
+def test_reviews_use_the_database_of_their_environment(reviews_api):
+    client, rows, _, backend, _ = reviews_api
+    response = client.post(URL, query_string=QUERY, json=payload(client))
+    assert response.status_code == 200
+    staging = backend.info.return_value["cluster_name"] == "loganalyzer-staging"
+    expected_database = "loganalyzer_staging" if staging else "loganalyzer_ml"
+    mongo = pymongo.MongoClient()
+    mongo.__getitem__.assert_called_with(expected_database)
+    saved = next(iter(rows.values()))
+    assert saved["eligible_for_training"] is False
+    assert saved["scope"] == (
+        "staging_without_authenticated_reviewer"
+        if staging else "laboratory_without_authenticated_reviewer"
+    )
+
+
+def test_review_flag_disabled_prevents_backend_access(reviews_api, monkeypatch):
+    client, rows, _, backend, _ = reviews_api
+    monkeypatch.setenv("NLP_REVIEWS_ENABLED", "0")
+    monkeypatch.setenv("NLP_DEMO_REQUESTS_ENABLED", "0")
+    assert client.get(URL, query_string=QUERY).status_code == 404
+    backend.info.assert_not_called()
+    assert not rows
+
+
+def test_reviews_refuse_the_wrong_elasticsearch_cluster(reviews_api):
+    client, rows, collection, backend, _ = reviews_api
+    backend.info.return_value = {"cluster_name": "unexpected"}
+    assert client.get(URL, query_string=QUERY).status_code == 503
+    collection.insert_one.assert_not_called()
+    assert not rows
+
+
+def test_review_database_must_match_the_expected_cluster(reviews_api, monkeypatch):
+    client, rows, _, backend, _ = reviews_api
+    staging = backend.info.return_value["cluster_name"] == "loganalyzer-staging"
+    monkeypatch.setenv(
+        "MONGODB_DATABASE",
+        "loganalyzer_ml" if staging else "loganalyzer_staging",
+    )
+    assert client.get(URL, query_string=QUERY).status_code == 404
+    backend.info.assert_not_called()
+    assert not rows
+
+
+def test_production_remains_disabled_even_with_review_flag(reviews_api, monkeypatch):
+    client, rows, _, backend, _ = reviews_api
+    monkeypatch.setenv("NLP_REVIEWS_ENABLED", "1")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-production")
+    monkeypatch.setenv("MONGODB_DATABASE", "loganalyzer_production")
+    assert client.get(URL, query_string=QUERY).status_code == 404
+    backend.info.assert_not_called()
+    assert not rows
+
+
+def test_new_choice_preserves_review_history(reviews_api):
+    client, rows, _, _, source = reviews_api
+    original = deepcopy(source)
+    first = payload(client)
+    assert client.post(URL, query_string=QUERY, json=first).status_code == 200
+    second = payload(client, category="undetermined")
+    assert client.post(URL, query_string=QUERY, json=second).status_code == 200
+    assert len(rows) == 2
+    saved = client.get(URL, query_string=QUERY).json["review"]
+    assert saved["category"] == "undetermined"
+    assert source == original
