@@ -140,20 +140,23 @@ def test_concurrent_creation_returns_conflict(analysis_api):
     assert response.json["error"]["code"] == "REQUEST_CONFLICT"
 
 
+@pytest.mark.parametrize("cluster", [
+    "loganalyzer-staging", "loganalyzer-production",
+])
 @pytest.mark.parametrize("service", [
     "task-service", "report-service", "autre-service",
 ])
-def test_staging_queues_a_dated_log_from_any_service(
-    analysis_api, monkeypatch, service,
+def test_environment_queues_a_dated_log_from_any_service(
+    analysis_api, monkeypatch, service, cluster,
 ):
     import hashlib
 
     client, backend = analysis_api
     monkeypatch.setenv("NLP_REQUESTS_ENABLED", "1")
-    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-staging")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", cluster)
     monkeypatch.delenv("NLP_DEMO_REQUESTS_ENABLED", raising=False)
-    backend.info.return_value = {"cluster_name": "loganalyzer-staging"}
-    staging_queue = "loganalyzer-staging-nlp-requests-v1"
+    backend.info.return_value = {"cluster_name": cluster}
+    staging_queue = cluster + "-nlp-requests-v1"
     target = "loganalyzer-logs-2026.12.14"
     backend.indices.get_mapping.return_value = {
         staging_queue: {"mappings": {
@@ -221,3 +224,31 @@ def test_detail_exposes_analysis_only_when_missing(
     )
     assert response.status_code == 200
     assert response.json["analysis_available"] is (not has_analysis)
+
+
+@pytest.mark.parametrize("actual_cluster", [
+    "loganalyzer-ml", "loganalyzer-staging",
+])
+def test_production_api_refuses_other_clusters(
+    analysis_api, monkeypatch, actual_cluster,
+):
+    client, backend = analysis_api
+    monkeypatch.setenv("NLP_REQUESTS_ENABLED", "1")
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-production")
+    monkeypatch.delenv("NLP_DEMO_REQUESTS_ENABLED", raising=False)
+    backend.info.return_value = {"cluster_name": actual_cluster}
+    response = client.post(URL, json={})
+    assert response.status_code == 503
+    backend.index.assert_not_called()
+
+
+def test_production_analysis_requires_explicit_activation(
+    analysis_api, monkeypatch,
+):
+    client, backend = analysis_api
+    monkeypatch.setenv("NLP_EXPECTED_CLUSTER", "loganalyzer-production")
+    monkeypatch.delenv("NLP_REQUESTS_ENABLED", raising=False)
+    monkeypatch.delenv("NLP_DEMO_REQUESTS_ENABLED", raising=False)
+    assert client.post(URL, json={}).status_code == 404
+    backend.info.assert_not_called()
+    backend.index.assert_not_called()

@@ -1,0 +1,42 @@
+services:
+  nlp_worker:
+    image: "${NLP_RUNTIME_IMAGE:?Image NLP manquante}"
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    user: "${NLP_UID:?UID manquant}:${NLP_GID:?GID manquant}"
+    command:
+      - python
+      - checks/nlp_request_worker.py
+      - --auto-imports
+    environment:
+      NLP_EXPECTED_CLUSTER: loganalyzer-production
+      NLP_ELASTICSEARCH_URL: http://elasticsearch:9200
+      NLP_ASSETS_DIR: /assets
+      NLP_RUN_DIR: /state
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    mem_limit: 2g
+    cpus: 2
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    volumes:
+      - type: bind
+        source: "${NLP_MODEL_DIR:?Dossier des modèles manquant}"
+        target: /assets
+        read_only: true
+      - type: bind
+        source: "${NLP_RUN_DIR_HOST:?Dossier runtime production manquant}"
+        target: /state
+    networks:
+      - production_existing
+
+networks:
+  production_existing:
+    external: true
+    name: "${NLP_PRODUCTION_NETWORK:?Réseau production manquant}"

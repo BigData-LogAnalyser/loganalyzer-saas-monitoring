@@ -94,6 +94,9 @@ else
   echo "Nouvelle tentative unique de téléchargement et de vérification." >&2
   verify_images || { echo "Déploiement bloqué." >&2; exit 1; }
 fi
+if [[ $target == production ]]; then
+  python3 ci/production_nlp.py preflight "$revision"
+fi
 if [[ $1 == verify ]]; then exit 0; fi
 
 # Les fichiers utilisés au démarrage doivent correspondre aux images.
@@ -129,5 +132,7 @@ http=(curl --noproxy '*' -sS --max-time 60)
 "${compose[@]}" ps -a
 if [[ $target == staging ]]; then
   python3 ci/staging_nlp.py deploy "$revision"
+else
+  python3 ci/production_nlp.py deploy "$revision"
 fi
 echo "$target opérationnel sur http://localhost:$WEB_PORT et $KIBANA_PUBLIC_URL"

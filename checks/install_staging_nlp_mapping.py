@@ -1,4 +1,4 @@
-"""Préparer le mapping des futurs index staging, sans modifier les logs."""
+"""Préparer le mapping NLP de la destination, sans modifier les logs."""
 import argparse
 import json
 from pathlib import Path
@@ -40,8 +40,8 @@ def normalized_mapping(value):
     return result
 
 
-if call("/").get("cluster_name") != "loganalyzer-staging":
-    raise SystemExit("Cluster staging requis.")
+if call("/").get("cluster_name") != expected_cluster:
+    raise SystemExit("Cluster différent de la destination demandée.")
 
 endpoint = "/_index_template/loganalyzer-logs-v1"
 original = call(endpoint)["index_templates"][0]["index_template"]
@@ -61,7 +61,7 @@ if normalized_mapping(existing) == normalized_mapping(mapping):
 else:
     fields["nlp"] = mapping
     if not apply:
-        print("APERÇU : ajout du mapping NLP aux futurs index staging.")
+        print("APERÇU : ajout du mapping NLP aux futurs index.")
     else:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         backup = Path("/state") / ("template-before-nlp-" + stamp + ".json")
@@ -75,7 +75,7 @@ else:
         stored = call(endpoint)["index_templates"][0]["index_template"]
         if normalized_mapping(stored) != normalized_mapping(updated):
             raise SystemExit("Vérification du template échouée.")
-        print("INSTALLÉ : mapping des futurs index staging.")
+        print("INSTALLÉ : mapping des futurs index.")
         print("Sauvegarde :", backup)
 
 # Préparer également les anciens index de logs, sans réécrire leurs documents.
@@ -126,21 +126,28 @@ print("Aucun document réécrit ; aucune analyse déclenchée.")
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument(
+        "--environment", choices=["staging", "production"],
+        default="staging",
+        help="Destination ; staging par défaut",
+    )
     args = parser.parse_args()
     path = ROOT / "elasticsearch/mappings/nlp-v1.json"
     mapping = json.loads(path.read_text(encoding="utf-8"))
     if not {"policy_id", "source_sha256"} <= mapping.get("properties", {}).keys():
         raise SystemExit("Mapping NLP incomplet.")
 
-    # Le nom du conteneur et le contrôle du cluster limitent cette commande
-    # au staging. Aucune destination production n’est acceptée.
+    # Le conteneur et le cluster doivent correspondre à la destination.
+    # Sans --apply, aucune écriture Elasticsearch n’est effectuée.
     code = (
-        "mapping = " + repr(mapping) + "\n"
+        "expected_cluster = " + repr("loganalyzer-" + args.environment) + "\n"
+        + "mapping = " + repr(mapping) + "\n"
         + "apply = " + repr(args.apply) + "\n"
         + REMOTE
     )
     subprocess.run([
-        "docker", "exec", "-i", "loganalyzer-staging-nlp_worker-1",
+        "docker", "exec", "-i",
+        "loganalyzer-" + args.environment + "-nlp_worker-1",
         "python", "-",
     ], input=code, text=True, check=True)
 

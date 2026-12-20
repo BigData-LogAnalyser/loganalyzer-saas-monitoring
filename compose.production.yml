@@ -1,5 +1,9 @@
 services:
   webapp:
+    environment:
+      NLP_REQUESTS_ENABLED: "1"
+      NLP_REVIEWS_ENABLED: "0"
+      NLP_EXPECTED_CLUSTER: loganalyzer-production
     build: !reset null
     image: ghcr.io/bigdata-loganalyser/loganalyzer-webapp:${PRODUCTION_REVISION:?Révision manquante}
   tracker:

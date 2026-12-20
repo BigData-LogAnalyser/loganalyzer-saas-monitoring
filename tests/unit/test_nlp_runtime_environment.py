@@ -28,6 +28,7 @@ def load_worker(monkeypatch, cluster):
     (None, "loganalyzer-ml-nlp-requests-v1"),
     ("loganalyzer-ml", "loganalyzer-ml-nlp-requests-v1"),
     ("loganalyzer-staging", "loganalyzer-staging-nlp-requests-v1"),
+    ("loganalyzer-production", "loganalyzer-production-nlp-requests-v1"),
 ])
 def test_queue_isolated_by_environment(monkeypatch, cluster, expected):
     module = load_worker(monkeypatch, cluster)
@@ -93,3 +94,30 @@ def test_staging_rejects_missing_mapping(monkeypatch):
     ))
     with pytest.raises(RuntimeError, match="Mapping NLP absent"):
         module.verify_request_target(index)
+
+
+@pytest.mark.parametrize("actual_cluster", [
+    "loganalyzer-ml",
+    "loganalyzer-staging",
+])
+def test_production_worker_refuses_other_clusters(monkeypatch, actual_cluster):
+    module = load_worker(monkeypatch, "loganalyzer-production")
+    calls = []
+
+    def backend(path):
+        calls.append(path)
+        return {"cluster_name": actual_cluster}
+
+    monkeypatch.setattr(module, "call", backend)
+    with pytest.raises(RuntimeError, match="Cluster différent"):
+        module.verify_worker_environment()
+    assert calls == ["/"]
+
+
+def test_production_worker_accepts_its_own_cluster(monkeypatch):
+    module = load_worker(monkeypatch, "loganalyzer-production")
+    monkeypatch.setattr(module, "call", lambda path: {
+        "cluster_name": "loganalyzer-production",
+    })
+    module.verify_worker_environment()
+    assert module.QUEUE == "loganalyzer-production-nlp-requests-v1"

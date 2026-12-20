@@ -38,7 +38,7 @@ if [[ $1 == deploy && ${2:-} != "$sha" ]]; then fail "Confirmer le SHA complet d
 src="$cd_state/releases/$sha"
 validate_copy() {
   [[ -d "$1/.git" && ! -L $1 ]] || fail "Copie absente : $1"
-  [[ $(git -C "$1" rev-parse HEAD) == "$sha" ]] || fail "Révision différente."
+  [[ $(git -C "$1" rev-parse HEAD) == "${2:-$sha}" ]] || fail "Révision différente."
   local changes
   changes=$(git -C "$1" status --porcelain --ignored)
   [[ -z $changes ]] || fail "Copie modifiée : $1"
@@ -57,13 +57,31 @@ for service in redis mongodb elasticsearch kafka logstash kibana webapp tracker 
         fail "Image différente du staging pour $service." ;;
   esac
 done
+# Vérifier aussi le quatrième composant applicatif du staging.
+python3 - "$sha" <<'CHECK_NLP'
+import json
+import subprocess
+import sys
+from ci import staging_nlp
+
+revision = sys.argv[1]
+tag = "ghcr.io/bigdata-loganalyser/loganalyzer-nlp:" + revision
+expected = json.loads(subprocess.check_output(
+    ["docker", "image", "inspect", tag], text=True,
+))[0]["Id"]
+actual = staging_nlp.inspect("loganalyzer-staging-nlp_worker-1")
+if actual["Image"] != expected:
+    raise SystemExit("Image NLP différente de la version staging attendue.")
+staging_nlp.wait_ready(revision)
+print("Worker NLP staging vérifié.")
+CHECK_NLP
 curl --noproxy '*' -fsS --max-time 15 http://127.0.0.1:18000/health |
   python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("status") != "ok")'
 bash "$src/ci/stack.sh" production verify "$sha"
 available=$(awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)
 echo "RAM disponible : $available Mio"
-# Environ 8 Gio de limites cumulées et 2 Gio de marge pour la démonstration.
-(( available >= 10240 )) || fail "Moins de 10 Gio disponibles. Libérer de la RAM puis réessayer."
+# Budget précédent, plus 2 Gio pour le worker NLP.
+(( available >= 12288 )) || fail "Moins de 12 Gio disponibles. Libérer de la RAM puis réessayer."
 if [[ $1 == check ]]; then echo "Précontrôles réussis. Aucun conteneur démarré."; exit 0; fi
 
 release="$prod/releases/$sha"
@@ -84,9 +102,56 @@ validate_copy "$release"
     chmod 644 "$file"
   done
 )
+# Vérifier la copie précédente avant toute modification des services.
+previous_sha=""
+previous_release=""
+if [[ -s "$prod/current" ]]; then
+  previous_sha=$(cat "$prod/current")
+  [[ $previous_sha =~ ^[0-9a-f]{40}$ ]] || fail "Ancienne révision invalide."
+  previous_release="$prod/releases/$previous_sha"
+  validate_copy "$previous_release" "$previous_sha"
+  bash "$previous_release/ci/stack.sh" production verify "$previous_sha"
+fi
+[[ ! -e "$prod/pending" && ! -e "$prod/rollback-failed" ]] ||
+  fail "État de production à examiner avant une nouvelle promotion."
+
 # La copie de production est autonome. Libérer le timer du staging.
 flock -u 9
 printf '%s\n' "$sha" > "$prod/pending"
-bash "$release/ci/stack.sh" production deploy "$sha"
-mv "$prod/pending" "$prod/current"
-echo "Promotion réussie $sha"
+
+if bash "$release/ci/stack.sh" production deploy "$sha"; then
+  mv "$prod/pending" "$prod/current"
+  echo "Promotion réussie $sha"
+  exit 0
+fi
+
+echo "Promotion échouée ; récupération de la production." >&2
+printf '%s\n' "$sha" > "$prod/failed"
+touch "$prod/rollback-failed"
+
+if [[ -z $previous_sha ]]; then
+  # Première installation : arrêter uniquement les conteneurs de production.
+  containers=$(docker ps -q --filter label=com.docker.compose.project=loganalyzer-production)
+  if [[ -n $containers ]]; then
+    printf '%s\n' "$containers" | xargs -r docker stop -t 60
+  fi
+  rm -f "$prod/pending" "$prod/rollback-failed"
+  fail "Première installation interrompue ; données conservées."
+fi
+
+# Une ancienne version sans intégration NLP ne doit pas conserver
+# le nouveau worker en fonctionnement après restauration.
+if [[ ! -f "$previous_release/ci/production_nlp.py" ]]; then
+  names=$(docker container ls -a --format '{{.Names}}')
+  if grep -qx 'loganalyzer-production-nlp_worker-1' <<< "$names"; then
+    docker rm -f loganalyzer-production-nlp_worker-1
+  fi
+fi
+
+printf '%s\n' "$previous_sha" > "$prod/pending"
+if bash "$previous_release/ci/stack.sh" production deploy "$previous_sha"; then
+  rm -f "$prod/pending" "$prod/rollback-failed"
+  fail "Version précédente restaurée : $previous_sha. Promotion non validée."
+fi
+
+fail "Restauration échouée : intervention nécessaire. Marqueurs conservés."
