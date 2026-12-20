@@ -1,0 +1,30 @@
+{
+  "environment": "staging",
+  "filename": "nlp-measure-20261220T003826Z.jsonl",
+  "revision": "7d68fc9246433ba024932232c327ff5256ffa29c",
+  "analyzed": 20,
+  "worker_stable": true,
+  "ingestion_to_analysis_seconds": {
+    "minimum": 22.507,
+    "mean": 42.942,
+    "median": 43.006,
+    "p95_nearest_rank": 61.154,
+    "maximum": 63.166
+  },
+  "observation": {
+    "samples_during_processing": 27,
+    "period_fully_covered": true,
+    "cpu_mean_sampled_percent": 2.111,
+    "cpu_max_sampled_percent": 8.47,
+    "memory_min_mib": 676.3,
+    "memory_max_mib": 678.5
+  },
+  "limitations": [
+    "Un seul import de 20 messages synthétiques courts.",
+    "Modèle déjà chargé ; démarrage à froid non mesuré.",
+    "CPU et mémoire échantillonnés ; pics brefs potentiellement manqués.",
+    "Le suivi lui-même consomme des ressources dans le conteneur NLP.",
+    "Les délais incluent l’attente et ne représentent pas le calcul seul.",
+    "Aucun coût financier ni capacité maximale déduits de cet essai."
+  ]
+}
