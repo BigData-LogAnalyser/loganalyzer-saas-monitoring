@@ -159,3 +159,159 @@ def test_modified_asset_is_refused(deployer):
     asset.write_bytes(b"modified model")
     with pytest.raises(RuntimeError, match="modifié"):
         deployer.verify_assets()
+
+
+@pytest.mark.parametrize("restore", [False, True])
+def test_prepare_verifies_image_and_controls_download(
+    deployer, monkeypatch, restore,
+):
+    monkeypatch.setattr(deployer, "verify_assets", Mock())
+    if restore:
+        monkeypatch.setenv("LOGANALYZER_RESTORE", "1")
+    else:
+        monkeypatch.delenv("LOGANALYZER_RESTORE", raising=False)
+    runner = Mock()
+    monkeypatch.setattr(deployer.subprocess, "run", runner)
+    inspector = Mock(return_value={
+        "Id": "sha256:verified",
+        "Config": {"Labels": {"org.opencontainers.image.revision": NEW}},
+    })
+    monkeypatch.setattr(deployer, "inspect", inspector)
+
+    assert deployer.prepare(NEW) == "sha256:verified"
+    inspector.assert_called_once_with(
+        "ghcr.io/bigdata-loganalyser/loganalyzer-nlp:" + NEW
+    )
+    if restore:
+        runner.assert_not_called()
+    else:
+        command = runner.call_args.args[0]
+        assert command[-3:] == [
+            "docker", "pull",
+            "ghcr.io/bigdata-loganalyser/loganalyzer-nlp:" + NEW,
+        ]
+
+
+def test_prepare_rejects_wrong_image_revision(deployer, monkeypatch):
+    monkeypatch.setattr(deployer, "verify_assets", Mock())
+    monkeypatch.setenv("LOGANALYZER_RESTORE", "1")
+    monkeypatch.setattr(deployer, "inspect", lambda name: {
+        "Id": "sha256:wrong",
+        "Config": {"Labels": {"org.opencontainers.image.revision": OLD}},
+    })
+    with pytest.raises(RuntimeError, match="Révision"):
+        deployer.prepare(NEW)
+
+
+@pytest.mark.parametrize("present", [False, True])
+def test_previous_container_lookup(deployer, monkeypatch, present):
+    names = deployer.CONTAINER + "\n" if present else "another-container\n"
+    runner = Mock(return_value=SimpleNamespace(stdout=names))
+    inspector = Mock(return_value={"Image": "previous-image"})
+    monkeypatch.setattr(deployer.subprocess, "run", runner)
+    monkeypatch.setattr(deployer, "inspect", inspector)
+
+    result = deployer.previous_container()
+    if present:
+        assert result == {"Image": "previous-image"}
+        inspector.assert_called_once_with(deployer.CONTAINER)
+    else:
+        assert result is None
+        inspector.assert_not_called()
+
+
+def test_inspect_decodes_docker_metadata(deployer, monkeypatch):
+    reader = Mock(return_value='[{"Id": "container-id"}]')
+    monkeypatch.setattr(deployer.subprocess, "check_output", reader)
+    assert deployer.inspect("example") == {"Id": "container-id"}
+    assert reader.call_args.args[0] == ["docker", "inspect", "example"]
+
+
+def test_mapping_runs_before_worker_in_a_separate_container(
+    deployer, monkeypatch,
+):
+    directory = deployer.ROOT / "elasticsearch/mappings"
+    directory.mkdir(parents=True)
+    (directory / "nlp-v1.json").write_text(json.dumps({
+        "properties": {
+            "policy_id": {"type": "keyword"},
+            "source_sha256": {"type": "keyword"},
+        },
+    }))
+    runner = Mock()
+    monkeypatch.setattr(deployer.subprocess, "run", runner)
+
+    deployer.install_mapping("sha256:verified")
+
+    command = runner.call_args.args[0]
+    assert command[:4] == ["docker", "run", "--rm", "-i"]
+    assert command[-2:] == ["sha256:verified", "-"]
+    assert command[command.index("--network") + 1] == deployer.NETWORK
+    assert "--read-only" in command
+    assert f"type=bind,source={deployer.RUNTIME},target=/state" in command
+    code = runner.call_args.kwargs["input"]
+    assert "expected_cluster = 'loganalyzer-production'" in code
+    assert "apply = True" in code
+    compile(code, "<production-mapping>", "exec")
+
+
+def test_incomplete_mapping_does_not_launch_container(deployer, monkeypatch):
+    directory = deployer.ROOT / "elasticsearch/mappings"
+    directory.mkdir(parents=True)
+    (directory / "nlp-v1.json").write_text('{"properties": {}}')
+    runner = Mock()
+    monkeypatch.setattr(deployer.subprocess, "run", runner)
+    with pytest.raises(RuntimeError, match="Mapping NLP incomplet"):
+        deployer.install_mapping("sha256:verified")
+    runner.assert_not_called()
+
+
+def test_readiness_is_checked_again_after_initial_cycles(deployer, monkeypatch):
+    ready = Mock()
+    pause = Mock()
+    monkeypatch.setattr(deployer.staging_nlp, "CONTAINER", "temporary-test-value")
+    monkeypatch.setattr(deployer.staging_nlp, "wait_ready", ready)
+    monkeypatch.setattr(deployer.time, "sleep", pause)
+
+    deployer.wait_ready(NEW)
+
+    assert ready.call_count == 2
+    assert all(call.args == (NEW,) for call in ready.call_args_list)
+    pause.assert_called_once_with(6)
+    assert deployer.staging_nlp.CONTAINER == deployer.CONTAINER
+
+
+@pytest.mark.parametrize("action", ["preflight", "deploy"])
+def test_command_dispatch(deployer, monkeypatch, action):
+    import sys
+
+    monkeypatch.setattr(sys, "argv", ["production_nlp.py", action, NEW])
+    authorize = Mock()
+    prepare = Mock(return_value="sha256:verified")
+    deploy = Mock()
+    monkeypatch.setattr(deployer, "authorize", authorize)
+    monkeypatch.setattr(deployer, "prepare", prepare)
+    monkeypatch.setattr(deployer, "deploy", deploy)
+
+    deployer.main()
+
+    prepare.assert_called_once_with(NEW)
+    if action == "deploy":
+        authorize.assert_called_once_with(NEW)
+        deploy.assert_called_once_with(NEW, "sha256:verified")
+    else:
+        authorize.assert_not_called()
+        deploy.assert_not_called()
+
+
+def test_invalid_revision_never_prepares_image(deployer, monkeypatch):
+    import sys
+
+    monkeypatch.setattr(sys, "argv", [
+        "production_nlp.py", "deploy", "invalid",
+    ])
+    prepare = Mock()
+    monkeypatch.setattr(deployer, "prepare", prepare)
+    with pytest.raises(SystemExit):
+        deployer.main()
+    prepare.assert_not_called()
