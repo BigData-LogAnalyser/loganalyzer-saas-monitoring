@@ -119,7 +119,7 @@ def register_log_actions(app):
                 )
                 and os.environ.get(
                     "NLP_EXPECTED_CLUSTER", "loganalyzer-ml"
-                ) in {"loganalyzer-ml", "loganalyzer-staging"}
+                ) in {"loganalyzer-ml", "loganalyzer-staging", "loganalyzer-production"}
                 and re.fullmatch(
                     r"loganalyzer-logs-\d{4}\.\d{2}\.\d{2}", hit["_index"]
                 ) is not None
@@ -232,6 +232,7 @@ def register_log_actions(app):
     queues = {
         "loganalyzer-ml": "loganalyzer-ml-nlp-requests-v1",
         "loganalyzer-staging": "loganalyzer-staging-nlp-requests-v1",
+        "loganalyzer-production": "loganalyzer-production-nlp-requests-v1",
     }
 
     def nlp_request_key(index, log_id):

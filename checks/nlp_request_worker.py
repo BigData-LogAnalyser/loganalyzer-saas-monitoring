@@ -29,6 +29,7 @@ EXPECTED_CLUSTER = os.environ.get(
 QUEUES = {
     "loganalyzer-ml": "loganalyzer-ml-nlp-requests-v1",
     "loganalyzer-staging": "loganalyzer-staging-nlp-requests-v1",
+    "loganalyzer-production": "loganalyzer-production-nlp-requests-v1",
 }
 if EXPECTED_CLUSTER not in QUEUES:
     raise RuntimeError("Environnement NLP non autorisé.")
